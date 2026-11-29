@@ -371,7 +371,7 @@
             "step": {
                 "button": {
                     "title": "Attivi il pulsante di recesso di Shopware",
-                    "help": "In Impostazioni > Dati principali attivi il pulsante di recesso e scelga la pagina con il modulo di recesso, per ogni storefront."
+                    "help": "In Impostazioni > Dati principali, nella sezione «Legal and compliance», attivi «Show \"Revoke a contract\" button in footer» e salvi. La pagina di Shopware con il modulo è già scelta in «Shop pages» («Shop page layout for revocation request»). Con «All Sales Channels» scelto in alto, vale per ogni storefront."
                 },
                 "placement": {
                     "title": "Controlli che i clienti trovino il pulsante di recesso",
@@ -466,6 +466,10 @@
                     "good": "Una persona responsabile nell'UE è inserita nelle impostazioni di Shopproof e viene mostrata con i suoi prodotti.",
                     "bad": "Non è ancora inserita una persona responsabile nell'UE. Inserisca nome e indirizzo nelle impostazioni di Shopproof («Sicurezza dei prodotti») e Shopproof li mostrerà con ogni prodotto.",
                     "todo": "Da verificare personalmente. Shopproof non può vederlo dal suo negozio."
+                },
+                "importStatus": {
+                    "good": "La riga sugli oneri di importazione è impostata. I clienti nell'UE la vedono sotto il prezzo, nel carrello e in cima alla pagina di checkout.",
+                    "bad": "Non c'è ancora una riga sugli oneri di importazione. Nelle impostazioni di Shopproof (Note sui prezzi) scelga se IVA all'importazione e dazi si pagano al checkout o possono essere dovuti alla consegna. Shopproof la mostrerà sotto il prezzo e nel carrello."
                 },
                 "source": "Fonte: {basis}.",
                 "official": "Testo ufficiale",
@@ -782,6 +786,32 @@
             "text": "Mantieni aggiornate le regole: Shopproof cerca nuove regole una volta al giorno, senza inviare dati del negozio, dei clienti o degli ordini. Può disattivarlo nelle impostazioni del plugin (Aggiornamenti delle regole).",
             "button": "Mantieni aggiornate le regole",
             "failed": "Non è stato possibile salvare. Riprovi."
+        },
+        "configStart": {
+            "text": "La maggior parte dei negozi inizia dalla pagina Shopproof: controlla il negozio, attiva con un clic ciò che serve e la guida nel resto. Le impostazioni qui sotto servono a cambiare in seguito singoli dettagli.",
+            "button": "Apri la pagina Shopproof"
+        },
+        "salesTactics": {
+            "title": "Plugin di vendita",
+            "intro": "Il diritto UE vieta conti alla rovescia e offerte « solo oggi » non veri, numeri di scorte o di vendite inventati e recensioni presentate come recensioni di acquirenti quando non lo sono. Shopproof cerca tra i suoi plugin attivi i plugin noti di conto alla rovescia, pop-up di vendite e importazione di recensioni. Usarne uno va bene: conta solo se ciò che mostra è vero.",
+            "none": "Nessun plugin noto di conto alla rovescia, pop-up di vendite o importazione di recensioni è attivo.",
+            "limits": "Shopproof conosce solo alcuni plugin, e anche un tema o un page builder può mostrare timer. Se il suo negozio mostra un conto alla rovescia, numeri di scorte, pop-up di vendite o recensioni importate, valgono le stesse domande. Aiuto tecnico, non consulenza legale.",
+            "worth": "Da controllare",
+            "notDecided": "Shopproof non decide se ciò che mostrano questi plugin è vero: controlli ciascuno. Aiuto tecnico, non consulenza legale.",
+            "reviewNotice": "Imposta l'avviso sulla verifica delle recensioni",
+            "checking": "Controllo dei suoi plugin...",
+            "notChecked": "Non verificato: Shopproof non è riuscito a leggere l'elenco dei suoi plugin in questo momento. Ricarichi la pagina tra un minuto.",
+            "line": "{name} ({kind})",
+            "kind": {
+                "urgency": "plugin di conto alla rovescia o di scorte",
+                "social_proof": "pop-up di vendite recenti",
+                "reviews": "plugin di importazione recensioni"
+            },
+            "question": {
+                "urgency": "Ogni timer finisce quando l'offerta finisce davvero, e ogni « ultimi pezzi » corrisponde alle sue scorte? Un timer che riparte per ogni visitatore, o un'offerta che continua dopo la fine del timer, è vietato nell'UE (regola EU-UC-01).",
+                "social_proof": "I pop-up mostrano solo ordini reali del suo negozio, con orari reali? Vendite o numeri di visitatori inventati ingannano i clienti (regola EU-UC-01).",
+                "reviews": "Le recensioni copiate da un fornitore o da un altro sito non devono sembrare recensioni dei suoi acquirenti, e il negozio deve dire se e come verifica le recensioni (regola EU-UC-02)."
+            }
         }
     }
 }

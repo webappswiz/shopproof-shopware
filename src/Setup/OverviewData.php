@@ -4,6 +4,7 @@ namespace Shopproof\Compliance\Setup;
 
 use Doctrine\DBAL\Connection;
 use Shopproof\Compliance\Controller\RulesController;
+use Shopproof\Compliance\Notes\ImportLine;
 use Shopproof\Compliance\Placement\LinkCheck;
 use Shopproof\Compliance\Placement\PlacementResult;
 use Shopproof\Compliance\ProofLog\ProofLog;
@@ -86,7 +87,8 @@ final class OverviewData
             $file,
             NonEuChecklist::abroad($this->config->get(NonEuChecklist::CONFIG), $this->config->get(NonEuChecklist::PRO_CONFIG)),
             trim($this->config->getString(self::CONFIG . 'safetyResponsibleName')) !== ''
-                && trim($this->config->getString(self::CONFIG . 'safetyResponsibleAddress')) !== ''
+                && trim($this->config->getString(self::CONFIG . 'safetyResponsibleAddress')) !== '',
+            ImportLine::choice($this->config->getString(self::CONFIG . ImportLine::CONFIG)) !== ''
         );
 
         // "Switch on what your shop needs": what one press would switch on, and the last press while it can be undone.

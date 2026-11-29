@@ -63,6 +63,7 @@ final class AssistantTools
         'withdrawalCreditLine' => true,
         'withdrawalOrderDate' => true,
         'withdrawalComment' => true,
+        'withdrawalFloat' => true,
         'itemPicker' => true,
         'excludeDigital' => true,
         'exclusionNote' => true,

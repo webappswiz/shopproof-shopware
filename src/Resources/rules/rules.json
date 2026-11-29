@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.19.0",
+  "version": "0.20.0",
   "disclaimer": "Technical information to help shops comply. Not legal advice.",
   "strings": {
     "AT": {
@@ -1332,6 +1332,44 @@
       "verification": "verified_official",
       "plugin_feature": "non_eu_setup",
       "notes": "Checked 22 Nov 2026 against the Official Journal texts (Publications Office Cellar): Reg. 2026/2108 Art. 20(2) Union handling fee of a fixed amount per item for release for free circulation of goods sold in distance sales; Art. 20(5) payable by the debtor of the customs debt at import, or the person who would be; Art. 20(6) non-refundable; Art. 20(4) lower amount for customs warehouses for distance sales applies from 1 July 2028 (Art. 287(5)); Art. 287(4) Art. 20(2) applies 10 days after the delegated act enters into force. Delegated Reg. 2026/2152 (OJ L 22.10.2026) Art. 1 EUR 2 per item, Art. 2 applies from 1 November 2026. Implementing Reg. 2026/2403 adjusts the declaration data for the fee. Separate from the EUR 3 duty in EU-NE-03; both can apply to the same item.",
+      "review_required": false
+    },
+    {
+      "id": "EU-UC-01",
+      "jurisdiction": "EU",
+      "area": "pricing",
+      "requirement": "No false countdowns, limited-time offers or stock claims",
+      "shop_must": "Not state falsely that a product or offer is only available for a very limited time to push an immediate decision: a countdown must end when the offer really ends and must not restart for each visitor or page view, and stock messages such as 'only 3 left' or 'selling fast' must match real stock",
+      "where_in_shop": "Product pages, cart and checkout, banners and pop-ups, including countdown timer, scarcity and sales pop-up apps",
+      "applies_to": "All traders selling to consumers",
+      "exemptions": "A real deadline or real stock may be shown; only false or misleading claims are banned",
+      "effective_from": "2007-12-12",
+      "status": "in_force",
+      "legal_basis": "Directive 2005/29/EC (Unfair Commercial Practices Directive), Annex I point 7, and Art. 6(1)(b) (availability of the product)",
+      "source_url": "https://eur-lex.europa.eu/eli/dir/2005/29/oj",
+      "confidence": "high",
+      "verification": "verified_official",
+      "plugin_feature": "sales_tactics",
+      "notes": "Checked 29 Nov 2026 against the Official Journal text (OJ L 149, 11.6.2005) from the Publications Office (publications.europa.eu, CELEX 32005L0029), because eur-lex.europa.eu blocks automated readers. Annex I point 7: falsely stating that a product will only be available for a very limited time, or only on particular terms for a very limited time, to elicit an immediate decision. Art. 6(1)(b) names availability among the main characteristics a practice must not mislead about. Art. 19: Member States apply the measures by 12 December 2007. The free sales tactics check names countdown, scarcity and sales pop-up apps found on the shop as worth checking, never as a breach (decision 0055).",
+      "review_required": false
+    },
+    {
+      "id": "EU-UC-02",
+      "jurisdiction": "EU",
+      "area": "legal_info",
+      "requirement": "Consumer reviews: say how they are checked, no fake or imported reviews passed off as buyers' reviews",
+      "shop_must": "Where the shop shows consumer reviews, say whether and how it checks that they come from people who used or bought the product; not state that reviews come from buyers without reasonable and proportionate steps to check this; and not post, buy or misrepresent reviews, for example reviews imported from a supplier's or marketplace's listing shown as reviews of your own shop",
+      "where_in_shop": "Product pages and review sections, including review apps that import reviews from other sites",
+      "applies_to": "All traders selling to consumers that show consumer reviews",
+      "exemptions": "Shops that show no consumer reviews",
+      "effective_from": "2022-05-28",
+      "status": "in_force",
+      "legal_basis": "Directive 2005/29/EC, Art. 7(6) and Annex I points 23b and 23c, inserted by Directive (EU) 2019/2161, Art. 3(4)(b) and (7)(b)",
+      "source_url": "https://eur-lex.europa.eu/eli/dir/2019/2161/oj",
+      "confidence": "high",
+      "verification": "verified_official",
+      "plugin_feature": "review_notice",
+      "notes": "Checked 29 Nov 2026 against the Official Journal text (OJ L 328, 18.12.2019) from the Publications Office (publications.europa.eu, CELEX 32019L2161), because eur-lex.europa.eu blocks automated readers. Art. 7(6): where a trader gives access to consumer reviews, information about whether and how it ensures they come from consumers who used or bought the product is material. Annex I point 23b: stating that reviews come from such consumers without reasonable and proportionate steps to check. Point 23c: submitting or commissioning false consumer reviews or endorsements, or misrepresenting consumer reviews. Art. 7(2): Member States apply the measures from 28 May 2022. The review check notice already covers the information duty; the free sales tactics check names review import apps found on the shop as worth checking, never as a breach (decision 0055).",
       "review_required": false
     },
     {

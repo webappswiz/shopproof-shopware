@@ -24,8 +24,10 @@ Shopware.Component.register('shopproof-placement', () => import('../../component
 Shopware.Component.register('shopproof-contact', () => import('../../component/shopproof-contact'));
 Shopware.Component.register('shopproof-assistant', () => import('../../component/shopproof-assistant'));
 Shopware.Component.register('shopproof-green-claims', () => import('../../component/shopproof-green-claims'));
+Shopware.Component.register('shopproof-sales-tactics', () => import('../../component/shopproof-sales-tactics'));
 Shopware.Component.register('shopproof-marketplaces', () => import('../../component/shopproof-marketplaces'));
 Shopware.Component.register('shopproof-a11y-statement', () => import('../../component/shopproof-a11y-statement'));
+Shopware.Component.register('shopproof-config-start', () => import('../../component/shopproof-config-start'));
 
 Shopware.Module.register('shopproof-overview', {
     type: 'plugin',

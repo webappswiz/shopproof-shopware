@@ -1,0 +1,2 @@
+const o=`{% block shopproof_config_start %} <div class="shopproof-config-start"> <p>{{ $tc('shopproof.configStart.text') }}</p> <router-link :to="{ name: 'shopproof.overview.index' }" class="sw-button sw-button--primary"> {{ $tc('shopproof.configStart.button') }} </router-link> </div> {% endblock %}`,t=Shopware.Component.wrapComponentConfig({template:o,props:{value:{type:null,required:!1,default:null}}});export{t as default};
+//# sourceMappingURL=index-BqouIv1v.js.map

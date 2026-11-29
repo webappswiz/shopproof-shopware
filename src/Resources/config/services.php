@@ -20,6 +20,7 @@ use Shopproof\Compliance\Command\SettingsImportCommand;
 use Shopproof\Compliance\Command\SetupCheckCommand;
 use Shopproof\Compliance\Controller\ContactController;
 use Shopproof\Compliance\Controller\GreenClaimsController;
+use Shopproof\Compliance\Controller\SalesTacticsController;
 use Shopproof\Compliance\Controller\MarketplaceController;
 use Shopproof\Compliance\Controller\OverviewController;
 use Shopproof\Compliance\Support\SupportMessage;
@@ -39,6 +40,7 @@ use Shopproof\Compliance\Controller\WithdrawalStatusController;
 use Shopproof\Compliance\Controller\ReturnsController;
 use Shopproof\Compliance\Controller\WithdrawalItemsController;
 use Shopproof\Compliance\Notes\GreenClaims;
+use Shopproof\Compliance\Notes\SalesTactics;
 use Shopproof\Compliance\Notes\CheckoutBoxesSubscriber;
 use Shopproof\Compliance\Notes\CartFieldsSubscriber;
 use Shopproof\Compliance\Notes\DepositCacheSubscriber;
@@ -241,6 +243,13 @@ return static function (ContainerConfigurator $container): void {
         ->args([__DIR__ . '/green-claims.json']);
 
     $services->set(GreenClaimsController::class)
+        ->public()
+        ->call('setContainer', [service('service_container')]);
+
+    $services->set(SalesTactics::class)
+        ->args([__DIR__ . '/sales-tactics.json']);
+
+    $services->set(SalesTacticsController::class)
         ->public()
         ->call('setContainer', [service('service_container')]);
 

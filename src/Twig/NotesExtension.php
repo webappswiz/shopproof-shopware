@@ -7,6 +7,7 @@ use Shopproof\Compliance\Notes\DeliveryLine;
 use Shopproof\Compliance\Notes\DeliveryLineFacts;
 use Shopproof\Compliance\Notes\Deposit;
 use Shopproof\Compliance\Notes\FoodInformation;
+use Shopproof\Compliance\Notes\ImportLine;
 use Shopproof\Compliance\Notes\NotesCartProcessor;
 use Shopproof\Compliance\Notes\NotesSettings;
 use Shopproof\Compliance\Notes\NotesTexts;
@@ -57,6 +58,7 @@ final class NotesExtension extends AbstractExtension
             new TwigFunction('shopproof_check_error', $this->checkError(...)),
             new TwigFunction('shopproof_review_notice', $this->reviewNotice(...)),
             new TwigFunction('shopproof_delivery_line', $this->deliveryLine(...)),
+            new TwigFunction('shopproof_import_line', $this->importLine(...)),
         ];
     }
 
@@ -271,7 +273,21 @@ final class NotesExtension extends AbstractExtension
         }
         $facts = $this->delivery->collect($channel, $context->getLanguageId());
 
-        return DeliveryLine::text($facts['countries'], $this->settings->string('deliveryNote', $channel), $facts['payments'], $this->texts, $this->lang($context));
+        return DeliveryLine::text($facts['countries'], $this->settings->string('deliveryNote', $channel), $facts['payments'], $this->texts, $this->lang($context), $facts['everywhere']);
+    }
+
+    /**
+     * The import charges line (decision 0054), or '' while the setting is off.
+     */
+    public function importLine(mixed $context): string
+    {
+        if (!$context instanceof SalesChannelContext) {
+            return '';
+        }
+        $customer = $context->getCustomer();
+        $country = $customer === null ? null : $context->getShippingLocation()->getCountry()->getIso();
+
+        return ImportLine::text($this->settings->string(ImportLine::CONFIG, $context->getSalesChannelId()), $country, $this->texts, $this->lang($context));
     }
 
     private function lang(SalesChannelContext $context): string

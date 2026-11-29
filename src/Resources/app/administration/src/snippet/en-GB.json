@@ -371,7 +371,7 @@
             "step": {
                 "button": {
                     "title": "Switch on Shopware's withdrawal button",
-                    "help": "Under Settings > Basic information, turn on the withdrawal button and choose the page with the withdrawal form, for every storefront."
+                    "help": "Under Settings > Basic information, in \"Legal and compliance\", turn on \"Show \"Revoke a contract\" button in footer\" and save. Shopware's own page with the form is already chosen under \"Shop pages\" (\"Shop page layout for revocation request\"). With \"All Sales Channels\" chosen at the top, this covers every storefront."
                 },
                 "placement": {
                     "title": "Check that customers can find the withdrawal button",
@@ -466,6 +466,10 @@
                     "good": "An EU responsible person is entered in the Shopproof settings and shown with your products.",
                     "bad": "No EU responsible person entered yet. Enter the name and address in the Shopproof settings (Product safety), and Shopproof shows them with every product.",
                     "todo": "Check yourself. Shopproof cannot see this from your shop."
+                },
+                "importStatus": {
+                    "good": "The import charges line is set. Shoppers in the EU see it below the price, in the cart and at the top of the checkout page.",
+                    "bad": "No import charges line yet. In the Shopproof settings (Price notes), choose whether import VAT and customs are paid at checkout or may be due on delivery. Shopproof then shows it below the price and in the cart."
                 },
                 "source": "Source: {basis}.",
                 "official": "Official text",
@@ -782,6 +786,32 @@
             "text": "Keep rules up to date: Shopproof checks once a day for new rules. It sends no shop, customer or order data. You can turn it off in the plugin settings (Rule updates).",
             "button": "Keep rules up to date",
             "failed": "This could not be saved. Please try again."
+        },
+        "configStart": {
+            "text": "Most shops start on the Shopproof page: it checks your shop, switches on what your shop needs with one press and walks you through the rest. The settings below are for changing single details later.",
+            "button": "Open the Shopproof page"
+        },
+        "salesTactics": {
+            "title": "Sales apps",
+            "intro": "EU law bans countdowns and \"only today\" offers that are not true, made-up stock or sales numbers, and reviews passed off as buyers' reviews when they are not. Shopproof looks among your active plugins for known countdown, recent sales pop up and review import plugins. Using one is fine: the question is only whether what it shows is true.",
+            "none": "No known countdown, recent sales or review import plugin is active.",
+            "limits": "Shopproof knows only some plugins, and a theme or a page builder can show timers too. If your shop shows a countdown, stock numbers, sales pop ups or imported reviews, the same questions apply. Technical help, not legal advice.",
+            "worth": "Worth checking",
+            "notDecided": "Shopproof does not decide whether what these plugins show is true: please check each one. Technical help, not legal advice.",
+            "reviewNotice": "Set up the review check notice",
+            "checking": "Checking your plugins...",
+            "notChecked": "Not checked: Shopproof could not read your plugin list just now. Reload the page in a minute.",
+            "line": "{name} ({kind})",
+            "kind": {
+                "urgency": "countdown or stock plugin",
+                "social_proof": "recent sales pop up",
+                "reviews": "review import plugin"
+            },
+            "question": {
+                "urgency": "Does every timer end when the offer really ends, and does every \"only a few left\" match your stock? A timer that starts again for each visitor, or an offer that goes on after the timer runs out, is banned in the EU (rule EU-UC-01).",
+                "social_proof": "Do the pop ups show only real orders from your shop, with real times? Made-up sales or visitor numbers mislead shoppers (rule EU-UC-01).",
+                "reviews": "Reviews copied from a supplier or another site must not look like reviews from your own buyers, and the shop must say whether and how it checks reviews (rule EU-UC-02)."
+            }
         }
     }
 }

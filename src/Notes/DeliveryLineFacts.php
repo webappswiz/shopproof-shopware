@@ -13,7 +13,13 @@ use Shopware\Core\Defaults;
  */
 class DeliveryLineFacts
 {
-    /** @var array<string, array{countries: list<string>, payments: list<string>}> */
+    /**
+     * Every country Shopware knows, switched on or not. "Worldwide" is measured against this, not
+     * against the countries the merchant switched on (an EU-only shop switches on just the EU ones).
+     */
+    public const ALL_COUNTRIES_SQL = 'SELECT COUNT(*) FROM country';
+
+    /** @var array<string, array{countries: list<string>, payments: list<string>, everywhere: bool}> */
     private array $cache = [];
 
     public function __construct(private readonly Connection $connection)
@@ -21,7 +27,7 @@ class DeliveryLineFacts
     }
 
     /**
-     * @return array{countries: list<string>, payments: list<string>}
+     * @return array{countries: list<string>, payments: list<string>, everywhere: bool}
      */
     public function collect(string $salesChannelId, string $languageId): array
     {
@@ -58,9 +64,21 @@ class DeliveryLineFacts
             $types
         );
 
+        $count = $this->connection->fetchOne(self::ALL_COUNTRIES_SQL);
+        $all = is_numeric($count) ? (int) $count : 0;
+
         return $this->cache[$key] = [
+            'everywhere' => self::everywhere(\count($countries), $all),
             'countries' => array_values(array_filter(array_map(static fn (mixed $v): string => \is_string($v) ? $v : '', $countries), static fn (string $v): bool => $v !== '')),
             'payments' => array_values(array_filter(array_map(static fn (mixed $v): string => \is_string($v) ? $v : '', $payments), static fn (string $v): bool => $v !== '')),
         ];
+    }
+
+    /**
+     * Whether the storefront's countries are every country Shopware knows.
+     */
+    public static function everywhere(int $channelCountries, int $allCountries): bool
+    {
+        return $allCountries > 0 && $channelCountries >= $allCountries;
     }
 }

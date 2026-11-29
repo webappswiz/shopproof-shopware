@@ -30,7 +30,8 @@ final class SettingsFile
         }
         foreach ($xml->xpath('//component') ?: [] as $component) {
             $name = trim((string) $component->name);
-            if ($name !== '') {
+            // Shopproof's own components (the "Start here" card) hold no setting.
+            if ($name !== '' && !str_starts_with((string) ($component['name'] ?? ''), 'shopproof-')) {
                 $this->skipped[] = $name;
             }
         }

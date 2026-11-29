@@ -1,0 +1,8 @@
+{% block shopproof_config_start %}
+<div class="shopproof-config-start">
+    <p>{{ $tc('shopproof.configStart.text') }}</p>
+    <router-link :to="{ name: 'shopproof.overview.index' }" class="sw-button sw-button--primary">
+        {{ $tc('shopproof.configStart.button') }}
+    </router-link>
+</div>
+{% endblock %}

@@ -6,7 +6,8 @@ namespace Shopproof\Compliance\Notes;
  * The delivery and payment line (Art. 8(3) of Directive 2011/83/EU; § 312j(1) BGB in Germany):
  * shop websites say at the latest at the start of the ordering process whether there are delivery
  * restrictions and which payment methods they take. One short line in the storefront language:
- * the countries the storefront delivers to (a count when there are more than 12), the shop's own
+ * the countries the storefront delivers to (a count when there are more than 12, "worldwide" when it
+ * delivers to every country the shop has), the shop's own
  * words on restrictions, and the active payment methods. Same wording as the Shopify app and the
  * WooCommerce plugin. Pure, unit tested alone.
  */
@@ -17,12 +18,16 @@ final class DeliveryLine
     /**
      * @param list<string> $countries country names in the storefront language
      * @param list<string> $payments  payment method names in the storefront language
+     * @param bool         $everywhere whether these are all the active countries of the shop
      */
-    public static function text(array $countries, string $note, array $payments, NotesTexts $texts, string $lang): string
+    public static function text(array $countries, string $note, array $payments, NotesTexts $texts, string $lang, bool $everywhere = false): string
     {
         $parts = [];
         $countries = self::clean($countries);
-        if (\count($countries) > self::MAX_LISTED) {
+        if (\count($countries) > self::MAX_LISTED && $everywhere) {
+            // "We deliver to 250 countries" left shoppers guessing (stranger walkthrough, 27 Nov 2026).
+            $parts[] = $texts->text('notices.deliverWorld', $lang);
+        } elseif (\count($countries) > self::MAX_LISTED) {
             $parts[] = $texts->text('notices.deliverCount', $lang, ['count' => (string) \count($countries)]);
         } elseif ($countries !== []) {
             $parts[] = $texts->text('notices.deliverTo', $lang) . ' ' . implode(', ', $countries) . '.';

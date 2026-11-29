@@ -371,7 +371,7 @@
             "step": {
                 "button": {
                     "title": "Activer le bouton de rétractation de Shopware",
-                    "help": "Sous Paramètres > Données de base, activez le bouton de rétractation et choisissez la page contenant le formulaire de rétractation, pour chaque storefront."
+                    "help": "Sous Paramètres > Données de base, dans « Legal and compliance », activez « Show \"Revoke a contract\" button in footer » et enregistrez. La page de Shopware avec le formulaire est déjà choisie sous « Shop pages » (« Shop page layout for revocation request »). Avec « All Sales Channels » choisi en haut, cela vaut pour chaque storefront."
                 },
                 "placement": {
                     "title": "Vérifier que les clients trouvent le bouton de rétractation",
@@ -466,6 +466,10 @@
                     "good": "Une personne responsable dans l'UE est saisie dans les réglages Shopproof et affichée avec vos produits.",
                     "bad": "Aucune personne responsable dans l'UE n'est encore saisie. Saisissez le nom et l'adresse dans les réglages Shopproof (« Sécurité des produits »), et Shopproof les affiche avec chaque produit.",
                     "todo": "À vérifier vous-même. Shopproof ne peut pas le voir depuis votre boutique."
+                },
+                "importStatus": {
+                    "good": "La ligne sur les frais d'importation est définie. Les clients de l'UE la voient sous le prix, dans le panier et en haut de la page de commande.",
+                    "bad": "Pas encore de ligne sur les frais d'importation. Dans les réglages de Shopproof (Mentions de prix), indiquez si la TVA à l'importation et la douane sont payées à la commande ou peuvent être dues à la livraison. Shopproof l'affiche alors sous le prix et dans le panier."
                 },
                 "source": "Source : {basis}.",
                 "official": "Texte officiel",
@@ -782,6 +786,32 @@
             "text": "Garder les règles à jour : Shopproof cherche de nouvelles règles une fois par jour, sans envoyer de données de boutique, de clients ni de commandes. Vous pouvez le désactiver dans les réglages du plugin (Mises à jour des règles).",
             "button": "Garder les règles à jour",
             "failed": "L'enregistrement a échoué. Veuillez réessayer."
+        },
+        "configStart": {
+            "text": "La plupart des boutiques commencent par la page Shopproof : elle vérifie votre boutique, active d'un seul clic ce dont elle a besoin et vous guide pour le reste. Les paramètres ci-dessous servent à modifier plus tard un détail précis.",
+            "button": "Ouvrir la page Shopproof"
+        },
+        "salesTactics": {
+            "title": "Extensions de vente",
+            "intro": "Le droit de l'UE interdit les comptes à rebours et les offres « aujourd'hui seulement » qui ne sont pas vrais, les chiffres de stock ou de ventes inventés, et les avis présentés comme des avis d'acheteurs alors qu'ils n'en sont pas. Shopproof cherche parmi vos extensions actives les extensions connues de compte à rebours, de pop-ups de ventes et d'import d'avis. En utiliser une est permis : la seule question est de savoir si ce qu'elle affiche est vrai.",
+            "none": "Aucune extension connue de compte à rebours, de pop-ups de ventes ou d'import d'avis n'est active.",
+            "limits": "Shopproof ne connaît que certaines extensions, et un thème ou un constructeur de pages peut aussi afficher des minuteurs. Si votre boutique affiche un compte à rebours, des chiffres de stock, des pop-ups de ventes ou des avis importés, les mêmes questions se posent. Aide technique, pas un conseil juridique.",
+            "worth": "À vérifier",
+            "notDecided": "Shopproof ne décide pas si ce qu'affichent ces extensions est vrai : vérifiez chacune. Aide technique, pas un conseil juridique.",
+            "reviewNotice": "Configurer l'avis sur la vérification des avis",
+            "checking": "Vérification de vos extensions...",
+            "notChecked": "Non vérifié : Shopproof n'a pas pu lire la liste de vos extensions pour le moment. Rechargez la page dans une minute.",
+            "line": "{name} ({kind})",
+            "kind": {
+                "urgency": "extension de compte à rebours ou de stock",
+                "social_proof": "pop-up de ventes récentes",
+                "reviews": "extension d'import d'avis"
+            },
+            "question": {
+                "urgency": "Chaque minuteur se termine-t-il quand l'offre se termine vraiment, et chaque « plus que quelques-uns » correspond-il à votre stock ? Un minuteur qui redémarre pour chaque visiteur, ou une offre qui continue après la fin du minuteur, est interdit dans l'UE (règle EU-UC-01).",
+                "social_proof": "Les pop-ups montrent-ils uniquement de vraies commandes de votre boutique, avec de vraies heures ? Des ventes ou des nombres de visiteurs inventés trompent les clients (règle EU-UC-01).",
+                "reviews": "Les avis copiés d'un fournisseur ou d'un autre site ne doivent pas ressembler à des avis de vos propres acheteurs, et la boutique doit dire si et comment elle vérifie les avis (règle EU-UC-02)."
+            }
         }
     }
 }

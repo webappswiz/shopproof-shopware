@@ -1,0 +1,113 @@
+{
+  "_note": "Built from packages/widgets/data/sales-tactics.json; do not edit by hand.",
+  "kinds": {
+    "urgency": {
+      "rule": "EU-UC-01"
+    },
+    "social_proof": {
+      "rule": "EU-UC-01"
+    },
+    "reviews": {
+      "rule": "EU-UC-02"
+    }
+  },
+  "woocommerce": [
+    {
+      "slug": "sales-countdown-timer",
+      "name": "Countix Sales Countdown Timer",
+      "kind": "urgency"
+    },
+    {
+      "slug": "finale-woocommerce-sales-countdown-timer-discount",
+      "name": "Finale Lite",
+      "kind": "urgency"
+    },
+    {
+      "slug": "hurrytimer",
+      "name": "HurryTimer",
+      "kind": "urgency"
+    },
+    {
+      "slug": "wpc-countdown-timer",
+      "name": "WPC Countdown Timer",
+      "kind": "urgency"
+    },
+    {
+      "slug": "woo-notification",
+      "name": "Notivo Notification",
+      "kind": "social_proof"
+    },
+    {
+      "slug": "live-sales-notifications-for-woocommerce",
+      "name": "PiWeb Live sales notification",
+      "kind": "social_proof"
+    },
+    {
+      "slug": "notificationx",
+      "name": "NotificationX",
+      "kind": "social_proof"
+    },
+    {
+      "slug": "trustpulse-api",
+      "name": "TrustPulse",
+      "kind": "social_proof"
+    },
+    {
+      "slug": "wiser-notify",
+      "name": "WiserNotify",
+      "kind": "social_proof"
+    },
+    {
+      "slug": "wpc-smart-notification",
+      "name": "WPC Smart Notifications",
+      "kind": "social_proof"
+    },
+    {
+      "slug": "woo-virtual-reviews",
+      "name": "Faview Virtual Reviews",
+      "kind": "reviews"
+    },
+    {
+      "slug": "ali2woo-lite",
+      "name": "AliNext (imports AliExpress reviews)",
+      "kind": "reviews"
+    }
+  ],
+  "name_patterns": {
+    "urgency": [
+      "countdown",
+      "count down timer",
+      "countdown-timer",
+      "scarcity",
+      "urgency timer",
+      "verknappung",
+      "countdown-zähler"
+    ],
+    "social_proof": [
+      "sales pop",
+      "sales popup",
+      "sales pop-up",
+      "sales notification",
+      "sales notifications",
+      "recent sales",
+      "live sales",
+      "fomo",
+      "social proof",
+      "kaufbenachrichtigung",
+      "kaufbenachrichtigungen",
+      "verkaufsbenachrichtigung",
+      "verkaufs-popup"
+    ],
+    "reviews": [
+      "import reviews",
+      "review import",
+      "reviews import",
+      "review importer",
+      "reviews importer",
+      "virtual reviews",
+      "aliexpress reviews",
+      "bewertungen importieren",
+      "bewertungsimport"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{% block shopproof_sales_tactics %}
+<mt-card
+    id="shopproof-sales-tactics"
+    position-identifier="shopproof-overview-sales-tactics"
+    :title="$t('shopproof.salesTactics.title')"
+>
+    <p>{{ $t('shopproof.salesTactics.intro') }}</p>
+    <p v-if="loading">{{ $t('shopproof.salesTactics.checking') }}</p>
+    <p v-else-if="failed" role="status">{{ $t('shopproof.salesTactics.notChecked') }}</p>
+    <template v-else-if="result.found.length === 0">
+        <p>{{ $t('shopproof.salesTactics.none') }}</p>
+        <p>{{ $t('shopproof.salesTactics.limits') }}</p>
+    </template>
+    <template v-else>
+        <p role="status">
+            <strong>{{ $t('shopproof.salesTactics.worth') }}</strong>
+            {{ $t('shopproof.salesTactics.notDecided') }}
+        </p>
+        <ul class="shopproof-overview__checks">
+            <li v-for="found in result.found" :key="found.id">
+                <strong>{{ line(found) }}</strong>
+                {{ $t(`shopproof.salesTactics.question.${found.kind}`) }}
+                <router-link
+                    v-if="found.kind === 'reviews'"
+                    :to="{ name: 'sw.extension.config', params: { namespace: 'ShopproofCompliance' } }"
+                >{{ $t('shopproof.salesTactics.reviewNotice') }}</router-link>
+            </li>
+        </ul>
+    </template>
+</mt-card>
+{% endblock %}

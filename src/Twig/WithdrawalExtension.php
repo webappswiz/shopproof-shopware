@@ -44,6 +44,7 @@ final class WithdrawalExtension extends AbstractExtension
             new TwigFunction('shopproof_withdrawal_picker', $this->pickerOn(...)),
             new TwigFunction('shopproof_withdrawal_comment', $this->commentMode(...)),
             new TwigFunction('shopproof_withdrawal_days', $this->days(...)),
+            new TwigFunction('shopproof_withdrawal_float', $this->float(...)),
         ];
     }
 
@@ -91,6 +92,21 @@ final class WithdrawalExtension extends AbstractExtension
         }
 
         return $this->wording->labels($context->getSalesChannelId(), self::lang($context));
+    }
+
+    /**
+     * The floating withdrawal button's corner (decision 0052): right or left, '' while it is off
+     * (the default) or on the checkout.
+     */
+    public function float(?SalesChannelContext $context): string
+    {
+        $side = $this->config->getString(self::CONFIG . 'withdrawalFloat', $context?->getSalesChannelId());
+        if (!\in_array($side, ['right', 'left'], true)) {
+            return '';
+        }
+        $route = $this->requests->getMainRequest()?->attributes->get('_route');
+
+        return \is_string($route) && str_starts_with($route, 'frontend.checkout') ? '' : $side;
     }
 
     /**

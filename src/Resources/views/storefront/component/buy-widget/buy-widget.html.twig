@@ -50,4 +50,11 @@
             <p class="shopproof-defects small"><strong>{{ shopproofDefects.label }}</strong> {{ shopproofDefects.text|nl2br }}</p>
         {% endif %}
     {% endblock %}
+    {% block shopproof_buy_widget_import %}
+        {# Import charges line for goods shipped from outside the EU (decision 0054). #}
+        {% set shopproofImportLine = shopproof_import_line(context) %}
+        {% if shopproofImportLine %}
+            <p class="shopproof-import-line small" data-shopproof-import>{{ shopproofImportLine }}</p>
+        {% endif %}
+    {% endblock %}
 {% endblock %}

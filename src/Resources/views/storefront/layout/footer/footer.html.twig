@@ -17,12 +17,16 @@
 
 {# Shopware's withdrawal button in the wording the shop chose; the national wording from the
    snippets stays when the setting is "Automatic". #}
+{# With the floating button on (decision 0052), a copy of the same button waits hidden; the
+   script moves it into the chosen corner and hides it while the footer button is on screen. #}
 {% block layout_footer_navigation_revocation_button %}
     {% set shopproofLabels = shopproof_withdrawal_labels(context ?? null) %}
-    {% if shopproofLabels %}
-        {{ parent()|shopproof_withdraw_label(shopproofLabels.withdraw) }}
-    {% else %}
-        {{ parent() }}
+    {% set shopproofButton %}{% if shopproofLabels %}{{ parent()|shopproof_withdraw_label(shopproofLabels.withdraw) }}{% else %}{{ parent() }}{% endif %}{% endset %}
+    {{ shopproofButton }}
+    {% set shopproofFloat = shopproof_withdrawal_float(context ?? null) %}
+    {% if shopproofFloat and 'href=' in shopproofButton %}
+        <div class="shopproof-float" data-side="{{ shopproofFloat }}" data-button-class="btn btn-primary" hidden>{{ shopproofButton }}</div>
+        <script src="{{ asset('bundles/shopproofcompliance/storefront/withdraw-float.js', 'asset') }}" defer></script>
     {% endif %}
 {% endblock %}
 

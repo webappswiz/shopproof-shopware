@@ -371,7 +371,7 @@
             "step": {
                 "button": {
                     "title": "Activar el botón de desistimiento de Shopware",
-                    "help": "En Ajustes > Datos maestros, active el botón de desistimiento y elija la página con el formulario de desistimiento, para cada escaparate."
+                    "help": "En Ajustes > Datos maestros, en «Legal and compliance», active «Show \"Revoke a contract\" button in footer» y guarde. La página de Shopware con el formulario ya está elegida en «Shop pages» («Shop page layout for revocation request»). Con «All Sales Channels» elegido arriba, vale para cada escaparate."
                 },
                 "placement": {
                     "title": "Comprobar que los clientes encuentran el botón de desistimiento",
@@ -466,6 +466,10 @@
                     "good": "Hay una persona responsable en la UE introducida en los ajustes de Shopproof que se muestra con sus productos.",
                     "bad": "Todavía no hay ninguna persona responsable en la UE introducida. Introduzca el nombre y la dirección en los ajustes de Shopproof (Seguridad de productos), y Shopproof los mostrará con cada producto.",
                     "todo": "Compruébelo usted. Shopproof no puede verlo desde su tienda."
+                },
+                "importStatus": {
+                    "good": "La línea de cargos de importación está configurada. Los clientes de la UE la ven bajo el precio, en el carrito y al principio de la página de pago.",
+                    "bad": "Aún no hay línea de cargos de importación. En los ajustes de Shopproof (Avisos de precio), elija si el IVA de importación y los aranceles se pagan al comprar o pueden cobrarse a la entrega. Shopproof lo mostrará bajo el precio y en el carrito."
                 },
                 "source": "Fuente: {basis}.",
                 "official": "Texto oficial",
@@ -782,6 +786,32 @@
             "text": "Mantener las normas al día: Shopproof busca normas nuevas una vez al día, sin enviar datos de la tienda, de clientes ni de pedidos. Puede desactivarlo en los ajustes del plugin (Actualizaciones de normas).",
             "button": "Mantener las normas al día",
             "failed": "No se ha podido guardar. Inténtelo de nuevo."
+        },
+        "configStart": {
+            "text": "La mayoría de las tiendas empiezan en la página de Shopproof: revisa su tienda, activa con un clic lo que necesita y le guía en el resto. Los ajustes de abajo sirven para cambiar más tarde detalles concretos.",
+            "button": "Abrir la página de Shopproof"
+        },
+        "salesTactics": {
+            "title": "Plugins de venta",
+            "intro": "El Derecho de la UE prohíbe las cuentas atrás y las ofertas «solo hoy» que no son ciertas, las cifras de existencias o de ventas inventadas y las reseñas presentadas como reseñas de compradores cuando no lo son. Shopproof busca entre sus plugins activos plugins conocidos de cuenta atrás, ventanas de ventas recientes e importación de reseñas. Usar uno está bien: la única pregunta es si lo que muestra es cierto.",
+            "none": "No hay activo ningún plugin conocido de cuenta atrás, ventanas de ventas o importación de reseñas.",
+            "limits": "Shopproof solo conoce algunos plugins, y un tema o un creador de páginas también puede mostrar temporizadores. Si su tienda muestra una cuenta atrás, cifras de existencias, ventanas de ventas o reseñas importadas, se aplican las mismas preguntas. Ayuda técnica, no asesoramiento legal.",
+            "worth": "Conviene revisarlo",
+            "notDecided": "Shopproof no decide si lo que muestran estos plugins es cierto: revise cada uno. Ayuda técnica, no asesoramiento legal.",
+            "reviewNotice": "Configurar el aviso sobre la verificación de reseñas",
+            "checking": "Revisando sus plugins...",
+            "notChecked": "No revisado: Shopproof no ha podido leer su lista de plugins en este momento. Vuelva a cargar la página dentro de un minuto.",
+            "line": "{name} ({kind})",
+            "kind": {
+                "urgency": "plugin de cuenta atrás o de existencias",
+                "social_proof": "ventana de ventas recientes",
+                "reviews": "plugin de importación de reseñas"
+            },
+            "question": {
+                "urgency": "¿Termina cada temporizador cuando la oferta termina de verdad, y cada «quedan pocas unidades» coincide con sus existencias? Un temporizador que vuelve a empezar para cada visitante, o una oferta que sigue después de que acabe el temporizador, está prohibido en la UE (regla EU-UC-01).",
+                "social_proof": "¿Las ventanas emergentes muestran solo pedidos reales de su tienda, con horas reales? Ventas o cifras de visitantes inventadas engañan a los clientes (regla EU-UC-01).",
+                "reviews": "Las reseñas copiadas de un proveedor o de otro sitio no deben parecer reseñas de sus propios compradores, y la tienda debe decir si comprueba las reseñas y cómo (regla EU-UC-02)."
+            }
         }
     }
 }

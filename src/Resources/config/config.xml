@@ -2,6 +2,18 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
     <card>
+        <title>Start here</title>
+        <title lang="de-DE">Hier starten</title>
+        <title lang="fr-FR">Commencer ici</title>
+        <title lang="it-IT">Inizi da qui</title>
+        <title lang="nl-NL">Begin hier</title>
+        <title lang="es-ES">Empiece aquí</title>
+        <title lang="pl-PL">Zacznij tutaj</title>
+        <component name="shopproof-config-start">
+            <name>configStart</name>
+        </component>
+    </card>
+    <card>
         <title>Countries</title>
         <title lang="de-DE">Länder</title>
         <title lang="fr-FR">Pays</title>
@@ -371,6 +383,29 @@
             <helpText lang="es-ES">Desactivado hasta que usted lo active. Los clientes la ven en su idioma, con un enlace a shopproof.app. El enlace no lleva seguimiento y no se envía nada a Shopproof salvo que un cliente haga clic en él.</helpText>
             <helpText lang="pl-PL">Wyłączone, dopóki tego nie włączysz. Klienci widzą ten wiersz w swoim języku, z linkiem do shopproof.app. Link nie zawiera śledzenia i nic nie jest wysyłane do Shopproof, chyba że klient go kliknie.</helpText>
             <defaultValue>false</defaultValue>
+        </input-field>
+        <input-field type="single-select">
+            <name>withdrawalFloat</name>
+            <label>Floating withdrawal button</label>
+            <label lang="de-DE">Schwebender Widerrufsbutton</label>
+            <label lang="fr-FR">Bouton de rétractation flottant</label>
+            <label lang="it-IT">Pulsante di recesso fluttuante</label>
+            <label lang="nl-NL">Zwevende herroepingsknop</label>
+            <label lang="es-ES">Botón de desistimiento flotante</label>
+            <label lang="pl-PL">Pływający przycisk odstąpienia</label>
+            <helpText>Optional: a copy of Shopware's withdrawal button in a corner of every page, in addition to the one in the footer. It steps aside while the footer button is on screen, never shows on the checkout or the withdrawal page and leaves room at the bottom of the page, so it never hides your content for good.</helpText>
+            <helpText lang="de-DE">Optional: eine Kopie des Widerrufsbuttons von Shopware in einer Ecke jeder Seite, zusätzlich zu dem im Footer. Er tritt zur Seite, solange der Button im Footer zu sehen ist, erscheint nie im Checkout oder auf der Widerrufsseite und lässt unten auf der Seite Platz, damit er Ihre Inhalte nie dauerhaft verdeckt.</helpText>
+            <helpText lang="fr-FR">Facultatif : une copie du bouton de rétractation de Shopware dans un coin de chaque page, en plus de celui du pied de page. Il s'efface tant que le bouton du pied de page est visible, n'apparaît jamais sur la page de paiement ni sur la page de rétractation et laisse de la place en bas de la page, pour ne jamais cacher durablement votre contenu.</helpText>
+            <helpText lang="it-IT">Facoltativo: una copia del pulsante di recesso di Shopware in un angolo di ogni pagina, in aggiunta a quello nel footer. Si fa da parte mentre il pulsante nel footer è visibile, non compare mai nel checkout o nella pagina di recesso e lascia spazio in fondo alla pagina, così non nasconde mai i Suoi contenuti in modo permanente.</helpText>
+            <helpText lang="nl-NL">Optioneel: een kopie van de herroepingsknop van Shopware in een hoek van elke pagina, naast die in de footer. Hij gaat opzij zolang de knop in de footer in beeld is, verschijnt nooit bij het afrekenen of op de herroepingspagina en laat onderaan de pagina ruimte, zodat hij uw inhoud nooit blijvend verbergt.</helpText>
+            <helpText lang="es-ES">Opcional: una copia del botón de desistimiento de Shopware en una esquina de cada página, además del que está en el pie de página. Se aparta mientras el botón del pie de página está a la vista, nunca aparece en la página de pago ni en la de desistimiento y deja espacio al final de la página, para no ocultar nunca su contenido de forma permanente.</helpText>
+            <helpText lang="pl-PL">Opcjonalnie: kopia przycisku odstąpienia Shopware w rogu każdej strony, oprócz tego w stopce. Usuwa się, gdy przycisk w stopce jest widoczny, nigdy nie pojawia się w kasie ani na stronie odstąpienia i zostawia miejsce na dole strony, więc nigdy na stałe nie zakrywa treści.</helpText>
+            <options>
+                <option><id>off</id><name>Off (recommended)</name><name lang="de-DE">Aus (empfohlen)</name><name lang="fr-FR">Désactivé (recommandé)</name><name lang="it-IT">Disattivato (consigliato)</name><name lang="nl-NL">Uit (aanbevolen)</name><name lang="es-ES">Desactivado (recomendado)</name><name lang="pl-PL">Wyłączony (zalecane)</name></option>
+                <option><id>right</id><name>Bottom right corner</name><name lang="de-DE">Unten rechts</name><name lang="fr-FR">Coin inférieur droit</name><name lang="it-IT">Angolo in basso a destra</name><name lang="nl-NL">Rechtsonder</name><name lang="es-ES">Esquina inferior derecha</name><name lang="pl-PL">Prawy dolny róg</name></option>
+                <option><id>left</id><name>Bottom left corner</name><name lang="de-DE">Unten links</name><name lang="fr-FR">Coin inférieur gauche</name><name lang="it-IT">Angolo in basso a sinistra</name><name lang="nl-NL">Linksonder</name><name lang="es-ES">Esquina inferior izquierda</name><name lang="pl-PL">Lewy dolny róg</name></option>
+            </options>
+            <defaultValue>off</defaultValue>
         </input-field>
         <input-field type="single-select">
             <name>withdrawalOrderDate</name>
@@ -956,6 +991,29 @@
             <options>
                 <option><id>shopware</id><name>Plus shipping (Shopware's own words, default)</name><name lang="de-DE">Zzgl. Versandkosten (die Worte von Shopware, Standard)</name><name lang="fr-FR">Hors frais de livraison (texte de Shopware, par défaut)</name><name lang="it-IT">Più spedizione (testo di Shopware, predefinito)</name><name lang="nl-NL">Excl. verzendkosten (de eigen tekst van Shopware, standaard)</name><name lang="es-ES">Más gastos de envío (texto propio de Shopware, predeterminado)</name><name lang="pl-PL">Plus koszty wysyłki (tekst Shopware, domyślnie)</name></option>
                 <option><id>free</id><name>Free shipping</name><name lang="de-DE">Versandkostenfrei</name><name lang="fr-FR">Livraison gratuite</name><name lang="it-IT">Spedizione gratuita</name><name lang="nl-NL">Gratis verzending</name><name lang="es-ES">Envío gratuito</name><name lang="pl-PL">Darmowa wysyłka</name></option>
+            </options>
+        </input-field>
+        <input-field type="single-select">
+            <name>importNote</name>
+            <label>Shipping from outside the EU: import charges</label>
+            <label lang="de-DE">Versand von außerhalb der EU: Einfuhrabgaben</label>
+            <label lang="fr-FR">Expédition depuis l'extérieur de l'UE : frais d'importation</label>
+            <label lang="it-IT">Spedizione da fuori dell'UE: oneri di importazione</label>
+            <label lang="nl-NL">Verzending van buiten de EU: invoerkosten</label>
+            <label lang="es-ES">Envío desde fuera de la UE: cargos de importación</label>
+            <label lang="pl-PL">Wysyłka spoza UE: opłaty importowe</label>
+            <helpText>If your goods ship from outside the EU, for example from a dropshipping supplier, shoppers in the EU must know before they buy whether import VAT or customs charges are due on delivery. One line in the storefront language shows below the price, in the cart and at the top of the checkout page. Shoppers known to be outside the EU and EEA do not see it. Technical help, not legal advice.</helpText>
+            <helpText lang="de-DE">Wenn Ihre Ware von außerhalb der EU versandt wird, etwa von einem Dropshipping-Lieferanten, muss die Kundschaft in der EU vor dem Kauf wissen, ob bei der Zustellung Einfuhrumsatzsteuer oder Zollabgaben anfallen. Eine Zeile in der Sprache der Storefront erscheint unter dem Preis, im Warenkorb und oben auf der Kassenseite. Kundschaft, von der bekannt ist, dass sie außerhalb von EU und EWR ist, sieht sie nicht. Technische Hilfe, keine Rechtsberatung.</helpText>
+            <helpText lang="fr-FR">Si vos produits sont expédiés depuis l'extérieur de l'UE, par exemple par un fournisseur en dropshipping, les clients de l'UE doivent savoir avant l'achat si la TVA à l'importation ou des frais de douane sont dus à la livraison. Une ligne dans la langue du storefront s'affiche sous le prix, dans le panier et en haut de la page de commande. Les clients dont on sait qu'ils sont hors de l'UE et de l'EEE ne la voient pas. Aide technique, pas un conseil juridique.</helpText>
+            <helpText lang="it-IT">Se la Sua merce viene spedita da fuori dell'UE, per esempio da un fornitore in dropshipping, i clienti nell'UE devono sapere prima dell'acquisto se alla consegna sono dovuti IVA all'importazione o dazi doganali. Una riga nella lingua dello storefront compare sotto il prezzo, nel carrello e in cima alla pagina di checkout. I clienti che risultano fuori dall'UE e dal SEE non la vedono. Aiuto tecnico, non consulenza legale.</helpText>
+            <helpText lang="nl-NL">Als uw goederen van buiten de EU worden verzonden, bijvoorbeeld door een dropshippingleverancier, moeten klanten in de EU vóór de aankoop weten of er bij levering invoerbtw of douanekosten verschuldigd zijn. Eén regel in de taal van de storefront staat onder de prijs, in de winkelwagen en bovenaan de afrekenpagina. Klanten van wie bekend is dat ze buiten de EU en de EER zijn, zien hem niet. Technische hulp, geen juridisch advies.</helpText>
+            <helpText lang="es-ES">Si sus productos se envían desde fuera de la UE, por ejemplo desde un proveedor de dropshipping, los clientes de la UE deben saber antes de comprar si a la entrega se cobran IVA de importación o aranceles. Una línea en el idioma del storefront se muestra bajo el precio, en el carrito y al principio de la página de pago. Los clientes que se sabe que están fuera de la UE y del EEE no la ven. Ayuda técnica, no asesoramiento legal.</helpText>
+            <helpText lang="pl-PL">Jeśli Twoje towary są wysyłane spoza UE, na przykład przez dostawcę w modelu dropshipping, klienci w UE muszą przed zakupem wiedzieć, czy przy doręczeniu trzeba zapłacić VAT z tytułu importu lub cło. Jedna linia w języku storefrontu pojawia się pod ceną, w koszyku i na górze strony kasy. Klienci, o których wiadomo, że są poza UE i EOG, jej nie widzą. Pomoc techniczna, nie porada prawna.</helpText>
+            <defaultValue>none</defaultValue>
+            <options>
+                <option><id>none</id><name>My goods ship from inside the EU, show nothing (default)</name><name lang="de-DE">Meine Ware wird aus der EU versandt, nichts anzeigen (Standard)</name><name lang="fr-FR">Mes produits sont expédiés depuis l'UE, ne rien afficher (par défaut)</name><name lang="it-IT">La mia merce parte dall'UE, non mostrare nulla (predefinito)</name><name lang="nl-NL">Mijn goederen worden vanuit de EU verzonden, niets tonen (standaard)</name><name lang="es-ES">Mis productos se envían desde la UE, no mostrar nada (predeterminado)</name><name lang="pl-PL">Moje towary są wysyłane z UE, nic nie pokazuj (domyślnie)</name></option>
+                <option><id>checkout</id><name>Import VAT and customs are paid at checkout (IOSS or delivered duty paid)</name><name lang="de-DE">Einfuhrumsatzsteuer und Zoll werden an der Kasse bezahlt (IOSS oder verzollt geliefert)</name><name lang="fr-FR">La TVA à l'importation et la douane sont payées à la commande (IOSS ou livraison droits acquittés)</name><name lang="it-IT">IVA all'importazione e dazi si pagano al checkout (IOSS o reso sdoganato)</name><name lang="nl-NL">Invoerbtw en douane worden bij het afrekenen betaald (IOSS of geleverd inclusief rechten)</name><name lang="es-ES">El IVA de importación y los aranceles se pagan al comprar (IOSS o entrega con derechos pagados)</name><name lang="pl-PL">VAT z tytułu importu i cło są płacone przy zamówieniu (IOSS lub dostawa z opłaconym cłem)</name></option>
+                <option><id>delivery</id><name>Import VAT, customs or carrier fees may be due on delivery</name><name lang="de-DE">Bei der Zustellung können Einfuhrumsatzsteuer, Zoll oder Gebühren des Zustellers anfallen</name><name lang="fr-FR">La TVA à l'importation, des frais de douane ou des frais du transporteur peuvent être dus à la livraison</name><name lang="it-IT">Alla consegna possono essere dovuti IVA all'importazione, dazi o commissioni del corriere</name><name lang="nl-NL">Bij levering kunnen invoerbtw, douanekosten of kosten van de vervoerder verschuldigd zijn</name><name lang="es-ES">A la entrega pueden cobrarse IVA de importación, aranceles o tasas del transportista</name><name lang="pl-PL">Przy doręczeniu może być należny VAT z tytułu importu, cło lub opłaty przewoźnika</name></option>
             </options>
         </input-field>
         <input-field type="bool">

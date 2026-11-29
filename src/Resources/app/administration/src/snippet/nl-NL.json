@@ -371,7 +371,7 @@
             "step": {
                 "button": {
                     "title": "De herroepingsknop van Shopware aanzetten",
-                    "help": "Zet onder Instellingen > Basisgegevens de herroepingsknop aan en kies de pagina met het herroepingsformulier, voor elke storefront."
+                    "help": "Zet onder Instellingen > Basisgegevens, bij “Legal and compliance”, “Show \"Revoke a contract\" button in footer” aan en sla op. De pagina van Shopware met het formulier is al gekozen onder “Shop pages” (“Shop page layout for revocation request”). Met “All Sales Channels” bovenaan gekozen geldt dit voor elke storefront."
                 },
                 "placement": {
                     "title": "Controleren of klanten de herroepingsknop kunnen vinden",
@@ -466,6 +466,10 @@
                     "good": "Er is een verantwoordelijke persoon in de EU ingevuld in de Shopproof-instellingen en die wordt getoond bij uw producten.",
                     "bad": "Nog geen verantwoordelijke persoon in de EU ingevuld. Vul de naam en het adres in bij de Shopproof-instellingen (Productveiligheid), dan toont Shopproof die bij elk product.",
                     "todo": "Zelf controleren. Shopproof kan dit niet zien vanuit uw winkel."
+                },
+                "importStatus": {
+                    "good": "De regel over invoerkosten is ingesteld. Klanten in de EU zien hem onder de prijs, in de winkelwagen en bovenaan de afrekenpagina.",
+                    "bad": "Nog geen regel over invoerkosten. Kies in de Shopproof-instellingen (Prijsvermeldingen) of invoerbtw en douane bij het afrekenen worden betaald of bij levering verschuldigd kunnen zijn. Shopproof toont dat dan onder de prijs en in de winkelwagen."
                 },
                 "source": "Bron: {basis}.",
                 "official": "Officiële tekst",
@@ -782,6 +786,32 @@
             "text": "Regels actueel houden: Shopproof zoekt één keer per dag naar nieuwe regels. Er worden geen winkel-, klant- of bestelgegevens verstuurd. U zet het uit in de plugin-instellingen (Regelupdates).",
             "button": "Regels actueel houden",
             "failed": "Dit kon niet worden opgeslagen. Probeer het opnieuw."
+        },
+        "configStart": {
+            "text": "De meeste shops beginnen op de Shopproof-pagina: die controleert uw shop, zet met één klik aan wat uw shop nodig heeft en leidt u door de rest. De instellingen hieronder zijn om later losse gegevens te wijzigen.",
+            "button": "Shopproof-pagina openen"
+        },
+        "salesTactics": {
+            "title": "Verkoopplugins",
+            "intro": "EU-recht verbiedt afteltimers en \"alleen vandaag\"-aanbiedingen die niet kloppen, verzonnen voorraad- of verkoopaantallen, en reviews die als reviews van kopers worden gepresenteerd terwijl ze dat niet zijn. Shopproof zoekt onder uw actieve plugins naar bekende plugins voor afteltimers, verkoop-pop-ups en het importeren van reviews. Zo'n plugin gebruiken mag: het gaat er alleen om of klopt wat hij toont.",
+            "none": "Er is geen bekende afteltimer-, verkoop-pop-up- of reviewimport-plugin actief.",
+            "limits": "Shopproof kent maar een deel van de plugins, en ook een thema of een pagebuilder kan timers tonen. Toont uw winkel een afteltimer, voorraadaantallen, verkoop-pop-ups of geïmporteerde reviews, dan gelden dezelfde vragen. Technische hulp, geen juridisch advies.",
+            "worth": "Het controleren waard",
+            "notDecided": "Shopproof beslist niet of klopt wat deze plugins tonen: controleer ze een voor een. Technische hulp, geen juridisch advies.",
+            "reviewNotice": "Melding over reviewcontrole instellen",
+            "checking": "Uw plugins worden gecontroleerd...",
+            "notChecked": "Niet gecontroleerd: Shopproof kon uw pluginlijst zojuist niet lezen. Laad de pagina over een minuut opnieuw.",
+            "line": "{name} ({kind})",
+            "kind": {
+                "urgency": "afteltimer- of voorraadplugin",
+                "social_proof": "pop-up met recente verkopen",
+                "reviews": "reviewimport-plugin"
+            },
+            "question": {
+                "urgency": "Loopt elke timer af wanneer de aanbieding echt afloopt, en klopt elk \"nog maar een paar\" met uw voorraad? Een timer die voor elke bezoeker opnieuw begint, of een aanbieding die doorloopt nadat de timer is afgelopen, is in de EU verboden (regel EU-UC-01).",
+                "social_proof": "Tonen de pop-ups alleen echte bestellingen uit uw winkel, met echte tijden? Verzonnen verkopen of bezoekersaantallen misleiden klanten (regel EU-UC-01).",
+                "reviews": "Reviews die van een leverancier of een andere site zijn overgenomen, mogen er niet uitzien als reviews van uw eigen kopers, en de winkel moet zeggen of en hoe hij reviews controleert (regel EU-UC-02)."
+            }
         }
     }
 }

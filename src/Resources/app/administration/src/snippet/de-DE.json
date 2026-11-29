@@ -371,7 +371,7 @@
             "step": {
                 "button": {
                     "title": "Widerrufsbutton von Shopware einschalten",
-                    "help": "Schalten Sie unter Einstellungen > Stammdaten den Widerrufsbutton ein und wählen Sie die Seite mit dem Widerrufsformular, für jeden Storefront."
+                    "help": "Schalten Sie unter Einstellungen > Stammdaten im Bereich \"Recht und Datenschutz\" die Option \"Button \"Vertrag widerrufen\" im Footer anzeigen\" ein und speichern Sie. Die Seite mit dem Formular von Shopware ist unter \"Shopseiten\" (\"Shopseiten-Layout für Widerrufsantrag Seite\") schon gewählt. Mit \"Alle Verkaufskanäle\" oben gilt das für jeden Storefront."
                 },
                 "placement": {
                     "title": "Prüfen, ob Kunden den Widerrufsbutton finden",
@@ -466,6 +466,10 @@
                     "good": "Eine verantwortliche Person in der EU ist in den Shopproof-Einstellungen eingetragen und wird bei Ihren Produkten angezeigt.",
                     "bad": "Noch keine verantwortliche Person in der EU eingetragen. Tragen Sie Name und Anschrift in den Shopproof-Einstellungen (Produktsicherheit) ein, dann zeigt Shopproof sie bei jedem Produkt.",
                     "todo": "Selbst prüfen. Shopproof kann das in Ihrem Shop nicht sehen."
+                },
+                "importStatus": {
+                    "good": "Die Zeile zu Einfuhrabgaben ist festgelegt. Kundschaft in der EU sieht sie unter dem Preis, im Warenkorb und oben auf der Kassenseite.",
+                    "bad": "Noch keine Zeile zu Einfuhrabgaben. Wählen Sie in den Shopproof-Einstellungen (Preisangaben), ob Einfuhrumsatzsteuer und Zoll an der Kasse bezahlt werden oder bei der Zustellung anfallen können. Shopproof zeigt das dann unter dem Preis und im Warenkorb."
                 },
                 "source": "Quelle: {basis}.",
                 "official": "Amtlicher Text",
@@ -782,6 +786,32 @@
             "text": "Regeln aktuell halten: Shopproof sucht einmal am Tag nach neuen Regeln. Dabei werden keine Shop-, Kunden- oder Bestelldaten gesendet. Abschalten können Sie das in den Plugin-Einstellungen (Regel-Updates).",
             "button": "Regeln aktuell halten",
             "failed": "Das konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+        },
+        "configStart": {
+            "text": "Die meisten Shops beginnen auf der Shopproof-Seite: Sie prüft Ihren Shop, schaltet mit einem Klick ein, was Ihr Shop braucht, und führt Sie durch den Rest. Die Einstellungen unten sind dafür da, später einzelne Angaben zu ändern.",
+            "button": "Shopproof-Seite öffnen"
+        },
+        "salesTactics": {
+            "title": "Verkaufs-Plugins",
+            "intro": "EU-Recht verbietet Countdowns und „nur heute“-Angebote, die nicht stimmen, erfundene Bestands- oder Verkaufszahlen und Bewertungen, die als Käuferbewertungen ausgegeben werden, obwohl sie keine sind. Shopproof sucht unter Ihren aktiven Plugins nach bekannten Countdown-, Verkaufs-Pop-up- und Bewertungsimport-Plugins. Ein solches Plugin zu nutzen ist in Ordnung: Es kommt nur darauf an, ob stimmt, was es zeigt.",
+            "none": "Kein bekanntes Countdown-, Verkaufs-Pop-up- oder Bewertungsimport-Plugin ist aktiv.",
+            "limits": "Shopproof kennt nur einige Plugins, und auch ein Theme oder ein Page Builder kann Timer zeigen. Wenn Ihr Shop einen Countdown, Bestandszahlen, Verkaufs-Pop-ups oder importierte Bewertungen zeigt, gelten dieselben Fragen. Technische Hilfe, keine Rechtsberatung.",
+            "worth": "Prüfen lohnt sich",
+            "notDecided": "Shopproof entscheidet nicht, ob stimmt, was diese Plugins zeigen: Bitte prüfen Sie jedes einzeln. Technische Hilfe, keine Rechtsberatung.",
+            "reviewNotice": "Hinweis zur Bewertungsprüfung einrichten",
+            "checking": "Ihre Plugins werden geprüft ...",
+            "notChecked": "Nicht geprüft: Shopproof konnte Ihre Plugin-Liste gerade nicht lesen. Laden Sie die Seite in einer Minute neu.",
+            "line": "{name} ({kind})",
+            "kind": {
+                "urgency": "Countdown- oder Bestands-Plugin",
+                "social_proof": "Verkaufs-Pop-up",
+                "reviews": "Bewertungsimport-Plugin"
+            },
+            "question": {
+                "urgency": "Endet jeder Timer, wenn das Angebot wirklich endet, und stimmt jedes „nur noch wenige“ mit Ihrem Bestand überein? Ein Timer, der für jeden Besucher neu startet, oder ein Angebot, das nach Ablauf des Timers weiterläuft, ist in der EU verboten (Regel EU-UC-01).",
+                "social_proof": "Zeigen die Pop-ups nur echte Bestellungen aus Ihrem Shop, mit echten Zeiten? Erfundene Verkäufe oder Besucherzahlen täuschen Kunden (Regel EU-UC-01).",
+                "reviews": "Bewertungen, die von einem Lieferanten oder einer anderen Website übernommen wurden, dürfen nicht wie Bewertungen Ihrer eigenen Käufer aussehen, und der Shop muss sagen, ob und wie er Bewertungen prüft (Regel EU-UC-02)."
+            }
         }
     }
 }

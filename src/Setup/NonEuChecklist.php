@@ -49,7 +49,7 @@ final class NonEuChecklist
      *
      * @return array{items: list<array{id: string, state: string, requirement: string, shopMust: string, source: string, basis: string}>, open: int, total: int}|null
      */
-    public static function build(?array $file, bool $abroad, bool $responsibleSet): ?array
+    public static function build(?array $file, bool $abroad, bool $responsibleSet, bool $importLineSet = false): ?array
     {
         if (!$abroad) {
             return null;
@@ -60,8 +60,14 @@ final class NonEuChecklist
                 continue;
             }
             $id = RulesFile::text($rule, 'id');
-            // Only the responsible person can be checked here; the rest need a person, never "done".
-            $state = $id === 'EU-NE-01' ? ($responsibleSet ? 'good' : 'bad') : 'todo';
+            // The responsible person and the import charges line (decision 0054) can be checked here;
+            // the rest need a person, never "done". Shopware's shipping methods always carry a
+            // delivery time, so EU-NE-04 needs only the line.
+            $state = match ($id) {
+                'EU-NE-01' => $responsibleSet ? 'good' : 'bad',
+                'EU-NE-04' => $importLineSet ? 'good' : 'bad',
+                default => 'todo',
+            };
             $items[] = [
                 'id' => $id,
                 'state' => $state,

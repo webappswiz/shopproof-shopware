@@ -28,6 +28,12 @@ class ShopproofRulesService extends ApiService {
             .then((response) => ApiService.handleResponse(response));
     }
 
+    getSalesTactics() {
+        return this.httpClient
+            .get(`${this.getApiBasePath()}/sales-tactics`, { headers: this.getBasicHeaders() })
+            .then((response) => ApiService.handleResponse(response));
+    }
+
     fillEbayFile(csv) {
         return this.httpClient
             .post(`${this.getApiBasePath()}/marketplace/ebay`, { csv }, { headers: this.getBasicHeaders() })

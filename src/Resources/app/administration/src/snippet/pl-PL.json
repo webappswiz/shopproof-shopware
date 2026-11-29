@@ -371,7 +371,7 @@
             "step": {
                 "button": {
                     "title": "Włącz przycisk odstąpienia Shopware",
-                    "help": "W sekcji Ustawienia > Dane podstawowe włącz przycisk odstąpienia i wybierz stronę z formularzem odstąpienia, dla każdej witryny sklepu."
+                    "help": "W sekcji Ustawienia > Dane podstawowe, w części „Legal and compliance”, proszę włączyć „Show \"Revoke a contract\" button in footer” i zapisać. Strona Shopware z formularzem jest już wybrana w „Shop pages” („Shop page layout for revocation request”). Przy wybranym u góry „All Sales Channels” dotyczy to każdej witryny sklepu."
                 },
                 "placement": {
                     "title": "Sprawdź, czy klienci mogą znaleźć przycisk odstąpienia",
@@ -466,6 +466,10 @@
                     "good": "Osoba odpowiedzialna w UE jest wpisana w ustawieniach Shopproof i wyświetlana przy produktach.",
                     "bad": "Nie wpisano jeszcze osoby odpowiedzialnej w UE. Wpisz nazwę i adres w ustawieniach Shopproof (Bezpieczeństwo produktów), a Shopproof pokaże je przy każdym produkcie.",
                     "todo": "Sprawdź samodzielnie. Shopproof nie może tego zobaczyć w sklepie."
+                },
+                "importStatus": {
+                    "good": "Linia o opłatach importowych jest ustawiona. Klienci w UE widzą ją pod ceną, w koszyku i na górze strony kasy.",
+                    "bad": "Brak jeszcze linii o opłatach importowych. W ustawieniach Shopproof (Informacje o cenie) wybierz, czy VAT z tytułu importu i cło są płacone przy zamówieniu, czy mogą być należne przy doręczeniu. Shopproof pokaże to wtedy pod ceną i w koszyku."
                 },
                 "source": "Źródło: {basis}.",
                 "official": "Oficjalny tekst",
@@ -782,6 +786,32 @@
             "text": "Utrzymuj aktualne przepisy: Shopproof raz dziennie sprawdza nowe przepisy i nie wysyła danych sklepu, klientów ani zamówień. Można to wyłączyć w ustawieniach wtyczki (Aktualizacje przepisów).",
             "button": "Utrzymuj aktualne przepisy",
             "failed": "Nie udało się zapisać. Proszę spróbować ponownie."
+        },
+        "configStart": {
+            "text": "Większość sklepów zaczyna od strony Shopproof: sprawdza sklep, jednym kliknięciem włącza to, czego sklep potrzebuje, i prowadzi przez resztę. Ustawienia poniżej służą do późniejszej zmiany pojedynczych danych.",
+            "button": "Otwórz stronę Shopproof"
+        },
+        "salesTactics": {
+            "title": "Wtyczki sprzedażowe",
+            "intro": "Prawo UE zakazuje nieprawdziwych odliczań i ofert „tylko dziś”, zmyślonych stanów magazynowych lub liczb sprzedaży oraz opinii przedstawianych jako opinie kupujących, gdy nimi nie są. Shopproof szuka wśród aktywnych wtyczek znanych wtyczek odliczania, okienek ostatnich sprzedaży i importu opinii. Korzystanie z nich jest w porządku: liczy się tylko, czy to, co pokazują, jest prawdą.",
+            "none": "Nie jest aktywna żadna znana wtyczka odliczania, okienek sprzedaży ani importu opinii.",
+            "limits": "Shopproof zna tylko niektóre wtyczki, a liczniki może pokazywać też motyw lub kreator stron. Jeśli sklep pokazuje odliczanie, stany magazynowe, okienka sprzedaży lub importowane opinie, obowiązują te same pytania. Pomoc techniczna, nie porada prawna.",
+            "worth": "Warto sprawdzić",
+            "notDecided": "Shopproof nie rozstrzyga, czy to, co pokazują te wtyczki, jest prawdą: sprawdź każdą z nich. Pomoc techniczna, nie porada prawna.",
+            "reviewNotice": "Skonfiguruj informację o sprawdzaniu opinii",
+            "checking": "Sprawdzanie wtyczek...",
+            "notChecked": "Nie sprawdzono: Shopproof nie mógł teraz odczytać listy wtyczek. Odśwież stronę za minutę.",
+            "line": "{name} ({kind})",
+            "kind": {
+                "urgency": "wtyczka odliczania lub stanów magazynowych",
+                "social_proof": "okienko ostatnich sprzedaży",
+                "reviews": "wtyczka importu opinii"
+            },
+            "question": {
+                "urgency": "Czy każdy licznik kończy się, gdy oferta naprawdę się kończy, i czy każde „zostało tylko kilka” zgadza się ze stanem magazynowym? Licznik, który zaczyna się od nowa dla każdego odwiedzającego, lub oferta, która trwa dalej po końcu licznika, jest w UE zakazana (reguła EU-UC-01).",
+                "social_proof": "Czy okienka pokazują tylko prawdziwe zamówienia ze sklepu, z prawdziwymi godzinami? Zmyślone sprzedaże lub liczby odwiedzających wprowadzają klientów w błąd (reguła EU-UC-01).",
+                "reviews": "Opinie skopiowane od dostawcy lub z innej strony nie mogą wyglądać jak opinie własnych kupujących, a sklep musi podać, czy i jak sprawdza opinie (reguła EU-UC-02)."
+            }
         }
     }
 }
