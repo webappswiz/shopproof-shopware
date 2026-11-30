@@ -31,14 +31,32 @@ class WeeklyLinkCheck
         if ($channels === []) {
             return null;
         }
+        $result = self::tally($channels, $collected['labels'], $now, fn (string $url): ?string => StorefrontPage::get($this->client, $this->logger, $url));
+        $this->config->set(LinkCheck::CONFIG, $result);
+
+        return $result;
+    }
+
+    /**
+     * Count the home and product pages of each storefront: a page that did not open or could not
+     * be read is not checked, never missing. Pure apart from $open.
+     *
+     * @param list<array{paths: list<string>, pages: list<array{key: string, url: string}>}> $channels
+     * @param list<string> $labels
+     * @param callable(string): ?string $open the page HTML, or null when it did not open
+     *
+     * @return array{time: int, found: int, missing: int, unchecked: int}
+     */
+    public static function tally(array $channels, array $labels, int $now, callable $open): array
+    {
         $result = ['time' => $now, 'found' => 0, 'missing' => 0, 'unchecked' => 0];
         foreach ($channels as $channel) {
             foreach ($channel['pages'] as $page) {
                 if (!\in_array($page['key'], ['home', 'product'], true)) {
                     continue;
                 }
-                $html = StorefrontPage::get($this->client, $this->logger, $page['url']);
-                $found = $html === null ? null : LinkCheck::hasLink($html, $channel['paths'], $collected['labels']);
+                $html = $open($page['url']);
+                $found = $html === null ? null : LinkCheck::hasLink($html, $channel['paths'], $labels, $page['url']);
                 if ($found === null) {
                     ++$result['unchecked'];
                 } elseif ($found) {
@@ -48,7 +66,6 @@ class WeeklyLinkCheck
                 }
             }
         }
-        $this->config->set(LinkCheck::CONFIG, $result);
 
         return $result;
     }

@@ -7,9 +7,10 @@ use Psr\Log\LoggerInterface;
 
 /**
  * Opens one storefront page as a visitor would, for the weekly link check. Redirects are followed
- * by hand, at most 3, and only on the same host: the same scheme and port, or the step from http on
- * port 80 to https on port 443 that most shops make. Any other target counts as not opened, so the
- * check never opens another server.
+ * by hand, at most 3, and only on the shop's own host: the same scheme and port, or the step from
+ * http on port 80 to https on port 443 that most shops make. The host may gain or lose a leading
+ * "www." (shop.de to www.shop.de), which is the same shop. Any other target counts as not opened,
+ * so the check never opens another server.
  */
 final class StorefrontPage
 {
@@ -61,20 +62,29 @@ final class StorefrontPage
         return null;
     }
 
-    /** Whether a redirect stays on the shop: the same origin, or http:80 to https:443 on the same host. */
+    /**
+     * Whether a redirect stays on the shop: the same origin, or http:80 to https:443, on the same
+     * host or the same host with or without a leading "www.".
+     */
     public static function sameShop(string $from, string $to): bool
     {
-        $a = self::origin($from);
-        $b = self::origin($to);
+        $a = self::origin(self::bare($from));
+        $b = self::origin(self::bare($to));
         if ($a === null || $b === null) {
             return false;
         }
         if ($a === $b) {
             return true;
         }
-        $host = strtolower((string) parse_url($from, \PHP_URL_HOST));
+        $host = (string) parse_url($a, \PHP_URL_HOST);
 
         return $a === 'http://' . $host . ':80' && $b === 'https://' . $host . ':443';
+    }
+
+    /** The address with its host lowercased and without a leading "www.", for comparing origins. */
+    private static function bare(string $url): string
+    {
+        return (string) preg_replace_callback('#^([a-z][a-z0-9+.-]*://)([^/?\#:]+)#i', static fn (array $m): string => $m[1] . preg_replace('/^www\./', '', strtolower($m[2])), $url);
     }
 
     /** Scheme, host and port of an absolute http(s) address, null for anything else. */
