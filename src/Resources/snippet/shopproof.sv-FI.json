@@ -52,6 +52,8 @@
             "responsiblePerson": "Ansvarig person i EU",
             "identifiers": "Produktidentifiering",
             "warnings": "Varningar och säkerhetsinformation",
+            "dataInfo": "Data som den här produkten samlar in",
+            "dataInfoLink": "Tillverkarens information om data",
             "hazardHeading": "Faromärkning",
             "hazardStatements": "Faroangivelser",
             "precautions": "Skyddsangivelser"

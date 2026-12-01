@@ -52,6 +52,8 @@
             "responsiblePerson": "Atsakingas asmuo ES",
             "identifiers": "Gaminio identifikavimas",
             "warnings": "Įspėjimai ir saugos informacija",
+            "dataInfo": "Duomenys, kuriuos renka šis gaminys",
+            "dataInfoLink": "Gamintojo informacija apie duomenis",
             "hazardHeading": "Pavojų ženklinimas",
             "hazardStatements": "Pavojingumo frazės",
             "precautions": "Atsargumo frazės"

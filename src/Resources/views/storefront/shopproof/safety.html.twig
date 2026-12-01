@@ -53,6 +53,14 @@
                 <dt>{{ 'shopproof.safety.warnings'|trans|sw_sanitize }}</dt>
                 <dd>{{ shopproofSafety.warnings|nl2br }}</dd>
             {% endif %}
+            {# Connected product data notice, Data Act Art. 3(2) (rule EU-DA-01). #}
+            {% if shopproofSafety.dataInfo %}
+                <dt>{{ 'shopproof.safety.dataInfo'|trans|sw_sanitize }}</dt>
+                <dd>
+                    {% if shopproofSafety.dataInfo.text %}{{ shopproofSafety.dataInfo.text|nl2br }}{% endif %}
+                    {% if shopproofSafety.dataInfo.url %}{% if shopproofSafety.dataInfo.text %}<br>{% endif %}<a href="{{ shopproofSafety.dataInfo.url }}" rel="noopener">{{ 'shopproof.safety.dataInfoLink'|trans|sw_sanitize }}</a>{% endif %}
+                </dd>
+            {% endif %}
         </dl>
     {% endif %}
 {% endset %}

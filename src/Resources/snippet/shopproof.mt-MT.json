@@ -52,6 +52,8 @@
             "responsiblePerson": "Persuna responsabbli fl-UE",
             "identifiers": "Identifikazzjoni tal-prodott",
             "warnings": "Twissijiet u informazzjoni dwar is-sikurezza",
+            "dataInfo": "Data li jiġbor dan il-prodott",
+            "dataInfoLink": "Informazzjoni tal-manifattur dwar id-data",
             "hazardHeading": "Tikkettar tal-periklu",
             "hazardStatements": "Dikjarazzjonijiet ta' periklu",
             "precautions": "Dikjarazzjonijiet ta' prekawzjoni"

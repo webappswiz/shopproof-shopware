@@ -1,6 +1,6 @@
 {
   "component/shopproof-a11y-statement/index.js": {
-    "file": "assets/index-BkjI4EuU.js",
+    "file": "assets/index-GtYQH970.js",
     "name": "index",
     "src": "component/shopproof-a11y-statement/index.js",
     "isDynamicEntry": true,
@@ -69,7 +69,7 @@
     ]
   },
   "main.js": {
-    "file": "assets/shopproof-compliance-BfwX_tbk.js",
+    "file": "assets/shopproof-compliance-cEznKUqk.js",
     "name": "shopproof-compliance",
     "src": "main.js",
     "isEntry": true,

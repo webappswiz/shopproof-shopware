@@ -196,6 +196,27 @@
         "es-ES": "Advertencias e información de seguridad (en el idioma del comprador)",
         "pl-PL": "Ostrzeżenia i informacje o bezpieczeństwie (w języku kupującego)"
     },
+    "Smart devices (EU Data Act): data this product collects": {
+        "fr-FR": "Appareils connectés (règlement européen sur les données) : données collectées par ce produit",
+        "it-IT": "Dispositivi connessi (regolamento UE sui dati): dati raccolti da questo prodotto",
+        "nl-NL": "Slimme apparaten (EU-dataverordening): gegevens die dit product verzamelt",
+        "es-ES": "Dispositivos conectados (Reglamento de Datos de la UE): datos que recopila este producto",
+        "pl-PL": "Urządzenia inteligentne (unijny akt w sprawie danych): dane zbierane przez ten produkt"
+    },
+    "Smart devices (EU Data Act): link to the manufacturer's data information": {
+        "fr-FR": "Appareils connectés (règlement européen sur les données) : lien vers les informations du fabricant sur les données",
+        "it-IT": "Dispositivi connessi (regolamento UE sui dati): link alle informazioni del produttore sui dati",
+        "nl-NL": "Slimme apparaten (EU-dataverordening): link naar de gegevensinformatie van de fabrikant",
+        "es-ES": "Dispositivos conectados (Reglamento de Datos de la UE): enlace a la información del fabricante sobre los datos",
+        "pl-PL": "Urządzenia inteligentne (unijny akt w sprawie danych): link do informacji producenta o danych"
+    },
+    "Only for products that collect data and can send or share it, such as smart home devices, wearables, connected appliances or e-bikes with an app. Before the sale, the shopper must learn what data the product collects, whether it does so continuously, where it is stored and for how long, and how they can get or delete it (Art. 3(2) of Regulation (EU) 2023/2854). Paste a short summary from the manufacturer, a link to its data information below, or both. Leave empty for all other products. Technical help, not legal advice.": {
+        "fr-FR": "Uniquement pour les produits qui collectent des données et peuvent les envoyer ou les partager, comme les objets de maison connectée, les montres connectées, les appareils électroménagers connectés ou les vélos électriques avec application. Avant la vente, le client doit savoir quelles données le produit collecte, s'il le fait en continu, où elles sont stockées et pendant combien de temps, et comment il peut les obtenir ou les supprimer (art. 3, paragraphe 2, du règlement (UE) 2023/2854). Collez un court résumé du fabricant, un lien vers ses informations sur les données ci-dessous, ou les deux. Laissez vide pour tous les autres produits. Aide technique, pas un conseil juridique.",
+        "it-IT": "Solo per i prodotti che raccolgono dati e possono inviarli o condividerli, come dispositivi per la casa intelligente, dispositivi indossabili, elettrodomestici connessi o e-bike con app. Prima della vendita, il cliente deve sapere quali dati raccoglie il prodotto, se lo fa in modo continuo, dove vengono conservati e per quanto tempo, e come può ottenerli o cancellarli (art. 3, paragrafo 2, del regolamento (UE) 2023/2854). Incolli un breve riepilogo del produttore, un link alle sue informazioni sui dati qui sotto, o entrambi. Lasci vuoto per tutti gli altri prodotti. Aiuto tecnico, non consulenza legale.",
+        "nl-NL": "Alleen voor producten die gegevens verzamelen en kunnen verzenden of delen, zoals smart-home-apparaten, wearables, verbonden huishoudapparaten of e-bikes met een app. Voor de verkoop moet de klant weten welke gegevens het product verzamelt, of dat doorlopend gebeurt, waar ze worden opgeslagen en hoe lang, en hoe hij ze kan opvragen of verwijderen (art. 3, lid 2, van Verordening (EU) 2023/2854). Plak een korte samenvatting van de fabrikant, hieronder een link naar diens gegevensinformatie, of beide. Laat leeg voor alle andere producten. Technische hulp, geen juridisch advies.",
+        "es-ES": "Solo para productos que recopilan datos y pueden enviarlos o compartirlos, como dispositivos de hogar inteligente, wearables, electrodomésticos conectados o bicicletas eléctricas con app. Antes de la venta, el cliente debe saber qué datos recopila el producto, si lo hace de forma continua, dónde se almacenan y durante cuánto tiempo, y cómo puede obtenerlos o borrarlos (art. 3, apartado 2, del Reglamento (UE) 2023/2854). Pegue un breve resumen del fabricante, un enlace a su información sobre los datos más abajo, o ambos. Deje vacío para todos los demás productos. Ayuda técnica, no asesoramiento jurídico.",
+        "pl-PL": "Tylko dla produktów, które zbierają dane i mogą je wysyłać lub udostępniać, na przykład urządzeń inteligentnego domu, urządzeń ubieralnych, połączonych urządzeń AGD lub rowerów elektrycznych z aplikacją. Przed sprzedażą klient musi wiedzieć, jakie dane zbiera produkt, czy robi to w sposób ciągły, gdzie i jak długo są przechowywane oraz jak może je uzyskać lub usunąć (art. 3 ust. 2 rozporządzenia (UE) 2023/2854). Wklej krótkie podsumowanie od producenta, poniżej link do jego informacji o danych albo oba. W przypadku wszystkich innych produktów pozostaw puste. Pomoc techniczna, nie porada prawna."
+    },
     "Durability guarantee in years (3 to 99; empty: the manufacturer's guarantee, if it has one)": {
         "fr-FR": "Garantie de durabilité en années (3 à 99 ; vide : la garantie du fabricant, s'il en a une)",
         "it-IT": "Garanzia di durabilità in anni (da 3 a 99; vuoto: la garanzia del produttore, se ne ha una)",

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.20.0",
+  "version": "0.22.0",
   "disclaimer": "Technical information to help shops comply. Not legal advice.",
   "strings": {
     "AT": {
@@ -620,7 +620,7 @@
     }
   },
   "edition": "free",
-  "pro_only_rules": 108,
+  "pro_only_rules": 109,
   "rules": [
     {
       "id": "AT-WD-01",
@@ -1000,6 +1000,25 @@
       "verification": "verified_official",
       "plugin_feature": "gpsr_block",
       "notes": "The product safety block shows the official statement texts in the shopper's language from the codes the shop enters (data/strings/hazard-labelling.json). The shop takes the classification from the supplier's label or safety data sheet; Shopproof does not classify products.",
+      "review_required": false
+    },
+    {
+      "id": "EU-DA-01",
+      "jurisdiction": "EU",
+      "area": "product_safety",
+      "requirement": "Data Act: tell buyers what data a connected product collects, before the sale",
+      "shop_must": "For every connected product (one that collects data about its use or surroundings and can send or share it, such as smart home devices, wearables, connected appliances, cars and e-bikes with an app), give the buyer before the purchase at least: the type, format and estimated volume of data it can generate; whether it does so continuously and in real time; whether it stores data on the device or on a remote server, and for how long; and how the buyer can access, retrieve or erase the data, with the technical means and terms. The manufacturer usually supplies this; the shop must pass it on in a clear way, for example on the product page.",
+      "where_in_shop": "Product page, before Add to cart (with the product safety information)",
+      "applies_to": "Shops that sell, rent or lease connected products to consumers or businesses",
+      "exemptions": "Products whose data falls outside Chapter II under Art. 7(1): products made or designed by a micro or small enterprise (unless linked to a larger group or subcontracted), and for a limited time products of a recently grown medium-sized enterprise; products that do not collect data or cannot communicate it",
+      "effective_from": "2025-09-12",
+      "status": "in_force",
+      "legal_basis": "Regulation (EU) 2023/2854 (Data Act), Art. 2(5), Art. 3(2), Art. 7(1), Art. 50",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj",
+      "confidence": "high",
+      "verification": "verified_official",
+      "plugin_feature": "gpsr_block",
+      "notes": "Checked 1 Dec 2026 against the Official Journal text (OJ L, 2023/2854, 22.12.2023) from the Publications Office (CELEX 32023R2854), because eur-lex.europa.eu blocks automated readers. Art. 3(2) binds the seller, rentor or lessor (which may be the manufacturer) before the contract is concluded; Art. 50: the Regulation applies from 12 September 2025 (Art. 3(1), access by design, only for products placed on the market after 12 September 2026, a manufacturer duty). Art. 2(5) defines a connected product; products whose main job is storing or sending data for others (such as a router or a hard disk used for someone else's data) are not. Directly applicable regulation, no national law needed. Shopproof shows the shop's summary and a link to the manufacturer's data information in the product safety block; whether a product is connected and what the notice says is for the shop and the manufacturer to check.",
       "review_required": false
     },
     {

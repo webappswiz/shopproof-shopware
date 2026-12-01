@@ -20,7 +20,7 @@ export const STATEMENT = {
         "You can browse our products, choose options such as size or colour, put them in the cart and order through the checkout.",
       h_target: "Our accessibility goal",
       target:
-        "We want everyone to be able to shop with us, including people who use a screen reader, only a keyboard, zoom or other assistive technology. We work towards the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, which also covers the European standard EN 301 549.",
+        "We want everyone to be able to shop with us, including people who use a screen reader, only a keyboard, zoom or other assistive technology. We work towards the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.",
       h_measures: "What we have done",
       measures_intro: "Among other things, we have made these changes:",
       h_known: "Known barriers",
@@ -45,7 +45,7 @@ export const STATEMENT = {
         "Sie können unsere Produkte ansehen, Optionen wie Größe oder Farbe wählen, sie in den Warenkorb legen und über die Kasse bestellen.",
       h_target: "Unser Ziel",
       target:
-        "Alle sollen bei uns einkaufen können, auch Menschen, die einen Screenreader, nur die Tastatur, eine Vergrößerung oder andere Hilfsmittel nutzen. Wir arbeiten auf die Web Content Accessibility Guidelines (WCAG) 2.2 in Stufe AA hin, die auch die europäische Norm EN 301 549 abdecken.",
+        "Alle sollen bei uns einkaufen können, auch Menschen, die einen Screenreader, nur die Tastatur, eine Vergrößerung oder andere Hilfsmittel nutzen. Wir arbeiten auf die Web Content Accessibility Guidelines (WCAG) 2.2 in Stufe AA hin.",
       h_measures: "Was wir getan haben",
       measures_intro: "Unter anderem haben wir Folgendes umgesetzt:",
       h_known: "Bekannte Barrieren",
@@ -71,7 +71,7 @@ export const STATEMENT = {
         "Vous pouvez parcourir nos produits, choisir des options comme la taille ou la couleur, les mettre dans le panier et commander via la caisse.",
       h_target: "Notre objectif",
       target:
-        "Nous voulons que chacun puisse acheter chez nous, y compris les personnes qui utilisent un lecteur d'écran, uniquement le clavier, un zoom ou d'autres aides techniques. Nous travaillons à respecter les règles WCAG 2.2 au niveau AA, qui couvrent aussi la norme européenne EN 301 549.",
+        "Nous voulons que chacun puisse acheter chez nous, y compris les personnes qui utilisent un lecteur d'écran, uniquement le clavier, un zoom ou d'autres aides techniques. Nous travaillons à respecter les règles WCAG 2.2 au niveau AA.",
       h_measures: "Ce que nous avons fait",
       measures_intro: "Nous avons notamment fait ces changements :",
       h_known: "Obstacles connus",
@@ -97,7 +97,7 @@ export const STATEMENT = {
         "Puoi sfogliare i nostri prodotti, scegliere opzioni come taglia o colore, metterli nel carrello e ordinare tramite la cassa.",
       h_target: "Il nostro obiettivo",
       target:
-        "Vogliamo che tutti possano acquistare da noi, anche chi usa un lettore di schermo, solo la tastiera, l'ingrandimento o altre tecnologie assistive. Lavoriamo per rispettare le linee guida WCAG 2.2 al livello AA, che coprono anche la norma europea EN 301 549.",
+        "Vogliamo che tutti possano acquistare da noi, anche chi usa un lettore di schermo, solo la tastiera, l'ingrandimento o altre tecnologie assistive. Lavoriamo per rispettare le linee guida WCAG 2.2 al livello AA.",
       h_measures: "Cosa abbiamo fatto",
       measures_intro: "Tra l'altro abbiamo fatto queste modifiche:",
       h_known: "Barriere note",
@@ -123,7 +123,7 @@ export const STATEMENT = {
         "U kunt onze producten bekijken, opties zoals maat of kleur kiezen, ze in de winkelwagen leggen en via de kassa bestellen.",
       h_target: "Ons doel",
       target:
-        "Iedereen moet bij ons kunnen winkelen, ook mensen die een schermlezer, alleen een toetsenbord, vergroting of andere hulpmiddelen gebruiken. Wij werken toe naar de Web Content Accessibility Guidelines (WCAG) 2.2 op niveau AA, die ook de Europese norm EN 301 549 dekken.",
+        "Iedereen moet bij ons kunnen winkelen, ook mensen die een schermlezer, alleen een toetsenbord, vergroting of andere hulpmiddelen gebruiken. Wij werken toe naar de Web Content Accessibility Guidelines (WCAG) 2.2 op niveau AA.",
       h_measures: "Wat we hebben gedaan",
       measures_intro: "We hebben onder meer deze aanpassingen gedaan:",
       h_known: "Bekende knelpunten",

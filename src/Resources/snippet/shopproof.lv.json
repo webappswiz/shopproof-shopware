@@ -52,6 +52,8 @@
             "responsiblePerson": "Atbildīgā persona ES",
             "identifiers": "Produkta identifikācija",
             "warnings": "Brīdinājumi un drošuma informācija",
+            "dataInfo": "Dati, ko vāc šis produkts",
+            "dataInfoLink": "Ražotāja informācija par datiem",
             "hazardHeading": "Bīstamības marķējums",
             "hazardStatements": "Bīstamības apzīmējumi",
             "precautions": "Drošības prasību apzīmējumi"

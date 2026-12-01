@@ -52,6 +52,8 @@
             "responsiblePerson": "Vastutav isik ELis",
             "identifiers": "Toote identifitseerimine",
             "warnings": "Hoiatused ja ohutusteave",
+            "dataInfo": "Andmed, mida see toode kogub",
+            "dataInfoLink": "Tootja teave andmete kohta",
             "hazardHeading": "Ohumärgistus",
             "hazardStatements": "Ohulaused",
             "precautions": "Hoiatuslaused"

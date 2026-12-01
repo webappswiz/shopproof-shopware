@@ -52,6 +52,8 @@
             "responsiblePerson": "Felelős személy az EU-ban",
             "identifiers": "Termékazonosítás",
             "warnings": "Figyelmeztetések és biztonsági információk",
+            "dataInfo": "A termék által gyűjtött adatok",
+            "dataInfoLink": "A gyártó tájékoztatója az adatokról",
             "hazardHeading": "Veszélyjelölés",
             "hazardStatements": "Figyelmeztető mondatok",
             "precautions": "Óvintézkedésre vonatkozó mondatok"

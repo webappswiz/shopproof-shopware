@@ -52,6 +52,8 @@
             "responsiblePerson": "Vastuuhenkilö EU:ssa",
             "identifiers": "Tuotteen tunnistetiedot",
             "warnings": "Varoitukset ja turvallisuustiedot",
+            "dataInfo": "Tämän tuotteen keräämät tiedot",
+            "dataInfoLink": "Valmistajan tiedot datasta",
             "hazardHeading": "Varoitusmerkinnät",
             "hazardStatements": "Vaaralausekkeet",
             "precautions": "Turvalausekkeet"

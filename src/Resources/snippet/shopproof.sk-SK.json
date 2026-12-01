@@ -52,6 +52,8 @@
             "responsiblePerson": "Zodpovedná osoba v EÚ",
             "identifiers": "Identifikácia výrobku",
             "warnings": "Upozornenia a bezpečnostné informácie",
+            "dataInfo": "Údaje, ktoré tento výrobok zhromažďuje",
+            "dataInfoLink": "Informácie výrobcu o údajoch",
             "hazardHeading": "Označenie nebezpečnosti",
             "hazardStatements": "Výstražné upozornenia",
             "precautions": "Bezpečnostné upozornenia"

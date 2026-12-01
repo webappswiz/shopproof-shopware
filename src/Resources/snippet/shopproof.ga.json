@@ -52,6 +52,8 @@
             "responsiblePerson": "Duine freagrach san Aontas",
             "identifiers": "Sainaithint an táirge",
             "warnings": "Rabhaidh agus faisnéis sábháilteachta",
+            "dataInfo": "Sonraí a bhailíonn an táirge seo",
+            "dataInfoLink": "Faisnéis an mhonaróra faoi shonraí",
             "hazardHeading": "Lipéadú guaise",
             "hazardStatements": "Ráitis ghuaise",
             "precautions": "Ráitis réamhchúraim"

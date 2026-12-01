@@ -52,6 +52,8 @@
             "responsiblePerson": "Personne responsable dans l'UE",
             "identifiers": "Identification du produit",
             "warnings": "Avertissements et informations de sécurité",
+            "dataInfo": "Données collectées par ce produit",
+            "dataInfoLink": "Informations du fabricant sur les données",
             "hazardHeading": "Étiquetage des dangers",
             "hazardStatements": "Mentions de danger",
             "precautions": "Conseils de prudence"

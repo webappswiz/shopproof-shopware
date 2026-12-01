@@ -22,7 +22,7 @@ final class SafetyData
     ];
 
     /** Fields set only per product. */
-    public const PRODUCT_FIELDS = ['identifiers', 'warnings'];
+    public const PRODUCT_FIELDS = ['identifiers', 'warnings', 'data_info', 'data_info_url'];
 
     /** Party fields a Shopware manufacturer can carry. Its name comes from the manufacturer itself. */
     public const MANUFACTURER_FIELDS = [
@@ -57,7 +57,8 @@ final class SafetyData
      *     manufacturer: array{name: string, address: string, email: string, url: string}|null,
      *     responsiblePerson: array{name: string, address: string, email: string, url: string}|null,
      *     identifiers: list<array{label: string, value: string}>,
-     *     warnings: string
+     *     warnings: string,
+     *     dataInfo: array{text: string, url: string}|null
      * }|null null when there is no manufacturer name, because the block would not be complete
      */
     public static function resolve(?array $productFields, ?string $manufacturerName, ?array $manufacturerFields, array $defaults): ?array
@@ -97,7 +98,28 @@ final class SafetyData
             'responsiblePerson' => self::party($values, 'responsible'),
             'identifiers' => self::identifiers(self::field($productFields, self::PREFIX . 'identifiers')),
             'warnings' => self::field($productFields, self::PREFIX . 'warnings'),
+            'dataInfo' => self::dataInfo($productFields),
         ];
+    }
+
+    /**
+     * The connected product data notice, Regulation (EU) 2023/2854 Art. 3(2) (rule EU-DA-01): the
+     * shop's summary and a link to the manufacturer's data information. A link that is not
+     * http(s) is dropped; null when nothing is left.
+     *
+     * @param array<mixed>|null $productFields the product's custom fields
+     *
+     * @return array{text: string, url: string}|null
+     */
+    public static function dataInfo(?array $productFields): ?array
+    {
+        $text = self::field($productFields, self::PREFIX . 'data_info');
+        $url = self::field($productFields, self::PREFIX . 'data_info_url');
+        if (preg_match('#^https?://\S+$#i', $url) !== 1) {
+            $url = '';
+        }
+
+        return $text === '' && $url === '' ? null : ['text' => $text, 'url' => $url];
     }
 
     /**

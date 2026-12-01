@@ -1,3 +1,8 @@
+# 0.9.11
+- Data Act notice for smart devices. Products that collect data and can send or share it (smart home devices, wearables, connected appliances, e-bikes with an app) get two product fields under Shopproof product safety: the data the product collects, and a link to the manufacturer's data information. The product safety block then shows a "Data this product collects" line in the storefront language, so buyers learn before the sale what data the product collects and how to get it (EU Data Act, Regulation (EU) 2023/2854 Art. 3(2), rule EU-DA-01). Empty on all other products; the import and export profile includes both fields. Technical help, not legal advice.
+- Rules list 0.22.0 comes with the plugin: it adds the Data Act notice rule. The new EU product liability rule (from 9 December 2026, a shop must be able to name the maker, the EU importer or its own supplier within one month when asked) is in Shopproof Pro. Technical help, not legal advice.
+- Accessibility statement helper: the template no longer says WCAG 2.2 level AA covers the European standard EN 301 549. That standard builds on WCAG 2.1 level AA for web pages and asks for more, so the sentence now names only WCAG 2.2 level AA. Statements you saved before keep their text; check yours if you copied the old sentence.
+
 # 0.9.10
 - Weekly link check: an empty or unreadable page now counts as not checked, never as a missing link, so it can no longer send a false "Needs action" email. A link to the withdrawal path on another website no longer counts as your shop's page, and a redirect that only adds or drops "www." stays on your shop, so the page is checked instead of skipped. Technical help, not legal advice.
 
