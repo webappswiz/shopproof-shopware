@@ -2,7 +2,58 @@
 <div class="shopproof-setup">
     <p v-if="failed" role="alert">{{ $t('shopproof.setup.loadFailed') }}</p>
     <template v-else-if="result">
-        <div v-if="result.verdict" :class="['shopproof-setup__verdict', result.verdict.clear ? 'is-clear' : 'is-needs']">
+        <mt-card
+            v-if="mode === 'first'"
+            class="shopproof-first"
+            position-identifier="shopproof-overview-first"
+            :title="$t('shopproof.essentials.title')"
+        >
+            <p v-if="pressResult === 'undone'" class="shopproof-setup__switched" role="status">{{ $t('shopproof.essentials.undone') }}</p>
+            <p>{{ essentials.plan.length ? $t('shopproof.essentials.intro') : $t('shopproof.essentials.introNothing') }}</p>
+            <ul v-if="essentials.plan.length" class="shopproof-recommended__list">
+                <li v-for="key in essentials.plan" :key="key">
+                    <strong>{{ essentialText(key, 'title') }}</strong>
+                    <span>{{ essentialText(key, 'where') }}</span>
+                </li>
+            </ul>
+            <p v-if="essentials.plan.includes('rules')" class="shopproof-setup__help">{{ $t('shopproof.essentials.rulesNote') }}</p>
+            <p class="shopproof-setup__help">{{ $t('shopproof.essentials.after') }}</p>
+            <mt-button variant="primary" :is-loading="pressing" :disabled="pressing" @click="pressEssentials">{{ essentials.plan.length ? $t('shopproof.essentials.button') : $t('shopproof.essentials.continue') }}</mt-button>
+            <p v-if="pressResult === 'failed'" role="alert">{{ $t('shopproof.essentials.failed') }}</p>
+            <p><button type="button" class="shopproof-setup__go" @click="showAll = true">{{ $t('shopproof.essentials.showAll') }}</button></p>
+            <p><small>{{ $t('shopproof.essentials.note') }}</small></p>
+        </mt-card>
+        <mt-card
+            v-if="mode === 'next'"
+            class="shopproof-first"
+            position-identifier="shopproof-overview-next"
+            :title="$t('shopproof.essentials.leftTitle')"
+        >
+            <p class="shopproof-setup__switched" role="status">
+                {{ essentials.last.keys.length ? $tc('shopproof.essentials.done', essentials.last.keys.length, { count: essentials.last.keys.length }) : $t('shopproof.essentials.doneNothing') }}
+                <button type="button" class="shopproof-setup__go" :disabled="pressing" @click="undoEssentials">{{ $t('shopproof.essentials.undo') }}</button>
+            </p>
+            <p v-if="pressResult === 'failed'" role="alert">{{ $t('shopproof.essentials.failed') }}</p>
+            <div v-if="makerOffer" class="shopproof-first__maker">
+                <h3>{{ $t('shopproof.essentials.makerTitle') }}</h3>
+                <p>{{ $t('shopproof.essentials.makerText', { details: makerOffer }) }}</p>
+                <mt-button variant="primary" :is-loading="makerSaving" :disabled="makerSaving" @click="useShopDetails">{{ $t('shopproof.essentials.makerOwn') }}</mt-button>
+                <router-link :to="{ name: 'sw.manufacturer.index' }">{{ $t('shopproof.essentials.makerOther') }}</router-link>
+            </div>
+            <p v-if="makerResult" :role="makerResult === 'failed' ? 'alert' : 'status'">{{ $t(`shopproof.essentials.maker_${makerResult}`) }}</p>
+            <ol v-if="leftItems.length" class="shopproof-setup__verdict-list">
+                <li v-for="item in leftItems" :key="item.key" :class="`is-${item.state}`">
+                    <strong>{{ item.step ? $t(`shopproof.setup.step.${item.key}.title`) : $t(`shopproof.setup.card.${item.key}.title`) }}</strong>
+                    <span class="shopproof-setup__verdict-text">{{ item.step ? $t(`shopproof.setup.step.${item.key}.help`) : cardText(item) }}</span>
+                    <template v-if="place(item.key).route">
+                        <router-link :to="place(item.key).route">{{ $t('shopproof.setup.link.fix') }}<span class="shopproof-overview__sr">: {{ item.step ? $t(`shopproof.setup.step.${item.key}.title`) : $t(`shopproof.setup.card.${item.key}.title`) }}</span></router-link>
+                    </template>
+                </li>
+            </ol>
+            <p><button type="button" class="shopproof-setup__go" @click="showAll = true">{{ $t('shopproof.essentials.showAll') }}</button></p>
+            <p><small>{{ $t('shopproof.setup.notAdvice') }}</small></p>
+        </mt-card>
+        <div v-if="mode === 'full' && result.verdict" :class="['shopproof-setup__verdict', result.verdict.clear ? 'is-clear' : 'is-needs']">
             <template v-if="result.verdict.clear">
                 <h2>{{ $t('shopproof.setup.verdict.clearTitle') }}</h2>
             </template>
@@ -22,7 +73,7 @@
             </template>
             <p><small>{{ $t('shopproof.setup.verdict.note') }}</small></p>
         </div>
-        <div v-if="result.quietEmail" id="shopproof-quiet-email" class="shopproof-setup__quiet">
+        <div v-if="mode === 'full' && result.quietEmail" id="shopproof-quiet-email" class="shopproof-setup__quiet">
             <label>
                 <input type="checkbox" :checked="result.quietEmail.on" :disabled="quietSaving" @change="setQuietEmail($event.target.checked, $event.target)">
                 {{ $t('shopproof.quietEmail.switch', { to: result.quietEmail.to }) }}
@@ -30,7 +81,7 @@
             <p v-if="result.quietEmail.on && !result.quietEmail.to" class="shopproof-setup__help">{{ $t('shopproof.quietEmail.noAddress') }}</p>
             <p v-if="quietFailed" role="alert">{{ $t('shopproof.quietEmail.failed') }}</p>
         </div>
-        <div v-if="rulesManual" id="shopproof-keep-current" class="shopproof-setup__quiet">
+        <div v-if="mode === 'full' && rulesManual" id="shopproof-keep-current" class="shopproof-setup__quiet">
             <p>{{ $t('shopproof.keepCurrent.text') }}</p>
             <mt-button variant="secondary" :is-loading="keeping" :disabled="keeping" @click="keepCurrent">{{ $t('shopproof.keepCurrent.button') }}</mt-button>
             <p v-if="keepFailed" role="alert">{{ $t('shopproof.keepCurrent.failed') }}</p>
@@ -39,7 +90,7 @@
         <p v-if="switchResult === 'nothing'" role="status">{{ $t('shopproof.setup.recommended.nothingToUndo') }}</p>
         <p v-if="switchResult === 'failed'" role="alert">{{ $t('shopproof.setup.recommended.failed') }}</p>
         <mt-card
-            v-if="result.recommended && (result.recommended.plan.length || result.recommended.last)"
+            v-if="mode === 'full' && result.recommended && (result.recommended.plan.length || result.recommended.last)"
             class="shopproof-recommended"
             position-identifier="shopproof-overview-recommended"
             :title="result.recommended.plan.length ? $t('shopproof.setup.recommended.title') : $t('shopproof.setup.recommended.lastTitle')"
@@ -66,7 +117,7 @@
         <p v-if="answerResult && answerResult.saved === 0 && answerResult.ticked" role="status">{{ $t('shopproof.setup.answers.alreadyDone') }}</p>
         <p v-if="answerResult && answerResult.failed" role="alert">{{ $t('shopproof.setup.answers.failed') }}</p>
         <mt-card
-            v-if="result.answers && result.answers.length"
+            v-if="mode !== 'first' && result.answers && result.answers.length"
             class="shopproof-answers"
             position-identifier="shopproof-overview-answers"
             :title="$t('shopproof.setup.answers.title')"
@@ -92,7 +143,7 @@
         <p v-if="hintResult && hintResult.hidden" role="status">{{ $t('shopproof.setup.exclusionHints.hidden') }}</p>
         <p v-if="hintResult && hintResult.failed" role="alert">{{ $t('shopproof.setup.exclusionHints.failed') }}</p>
         <mt-card
-            v-if="result.exclusionHints && result.exclusionHints.length"
+            v-if="mode === 'full' && result.exclusionHints && result.exclusionHints.length"
             class="shopproof-answers"
             position-identifier="shopproof-overview-exclusion-hints"
             :title="$t('shopproof.setup.exclusionHints.title')"
@@ -112,7 +163,7 @@
             <p><small>{{ $t('shopproof.setup.exclusionHints.note') }}</small></p>
         </mt-card>
         <mt-card
-            v-if="!setupDone"
+            v-if="mode === 'full' && !setupDone"
             position-identifier="shopproof-overview-setup"
             :title="$t('shopproof.setup.title')"
         >
@@ -146,7 +197,7 @@
         </mt-card>
 
         <mt-card
-            v-if="result.nonEu"
+            v-if="mode === 'full' && result.nonEu"
             id="shopproof-non-eu"
             position-identifier="shopproof-overview-non-eu"
             :title="$t('shopproof.setup.nonEu.title')"
@@ -179,7 +230,7 @@
             </p>
         </mt-card>
 
-        <mt-card position-identifier="shopproof-overview-glance" :title="$t('shopproof.setup.glance')">
+        <mt-card v-if="mode === 'full'" position-identifier="shopproof-overview-glance" :title="$t('shopproof.setup.glance')">
             <ul class="shopproof-setup__cards">
                 <li v-for="card in result.cards" :key="card.key" :class="['shopproof-setup__card', `is-${card.state}`]" :data-card="card.key">
                     <h3 class="shopproof-setup__card-title">

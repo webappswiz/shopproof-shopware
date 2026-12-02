@@ -2,6 +2,7 @@
 
 namespace Shopproof\Compliance\Controller;
 
+use Shopproof\Compliance\Report\WithdrawalReport;
 use Shopproof\Compliance\Withdrawal\OrderEmailLine;
 use Shopproof\Compliance\Withdrawal\WithdrawalCsv;
 use Shopproof\Compliance\Withdrawal\SetupCheck;
@@ -32,6 +33,7 @@ final class WithdrawalController extends AbstractController
         private readonly WithdrawalStore $store,
         private readonly SystemConfigService $config,
         private readonly WithdrawalStatus $status,
+        private readonly WithdrawalReport $report,
     ) {
     }
 
@@ -111,6 +113,40 @@ final class WithdrawalController extends AbstractController
         $response->headers->set('Cache-Control', 'no-store, private');
 
         return $response;
+    }
+
+    /**
+     * The free withdrawal report PDF for a period (decision 0059): made on request, not stored.
+     * Days in the admin user's time zone; names and email addresses only with people=1.
+     */
+    #[Route(
+        path: '/api/_action/shopproof/withdrawals/report',
+        name: 'api.action.shopproof.withdrawals.report',
+        defaults: [PlatformRequest::ATTRIBUTE_ACL => ['order:read']],
+        methods: ['GET']
+    )]
+    public function report(Request $request): Response
+    {
+        $zone = $request->query->get('timezone');
+        $zone = new \DateTimeZone(\is_string($zone) && \in_array($zone, \DateTimeZone::listIdentifiers(), true) ? $zone : 'UTC');
+        $period = WithdrawalReport::period(
+            $request->query->get('from'),
+            $request->query->get('to'),
+            (new \DateTimeImmutable('now', $zone))->format('Y-m-d')
+        );
+        $pdf = $this->report->pdf(
+            $period['from'],
+            $period['to'],
+            $request->query->get('people') === '1',
+            WithdrawalReport::lang((string) $request->query->get('lang', 'en')),
+            $zone
+        );
+
+        return new Response($pdf, Response::HTTP_OK, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="' . WithdrawalReport::fileName($period['from'], $period['to']) . '"',
+            'Cache-Control' => 'no-store, private',
+        ]);
     }
 
     /**

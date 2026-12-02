@@ -128,7 +128,23 @@
             "business_company": "Este pedido tiene un nombre de empresa.",
             "business_vat": "Este pedido tiene un NIF-IVA.",
             "business_company_vat": "Este pedido tiene un nombre de empresa y un NIF-IVA.",
-            "businessText": "El derecho de desistimiento es para consumidores, así que un cliente empresa puede no tenerlo. Pero eso no demuestra que la compra fuera para la empresa, y en algunos países, como Polonia, los autónomos conservan el derecho para compras ajenas a su actividad. Compruébelo antes de rechazar el desistimiento. Ayuda técnica, no asesoramiento legal."
+            "businessText": "El derecho de desistimiento es para consumidores, así que un cliente empresa puede no tenerlo. Pero eso no demuestra que la compra fuera para la empresa, y en algunos países, como Polonia, los autónomos conservan el derecho para compras ajenas a su actividad. Compruébelo antes de rechazar el desistimiento. Ayuda técnica, no asesoramiento legal.",
+            "report": {
+                "title": "Informe de desistimientos (PDF)",
+                "intro": "Un PDF que muestra cómo se gestionó cada desistimiento de un periodo: cuándo llegó, cuándo volvió la mercancía, cuándo vencía el reembolso y cuándo se realizó. Guárdelo para sus registros y revíselo antes de compartirlo.",
+                "from": "Desde",
+                "to": "Hasta",
+                "daysHelp": "Días en su zona horaria, ambos incluidos. Hasta dos años.",
+                "people": "Añadir nombres y correos electrónicos de los clientes (solo para sus propios archivos)",
+                "peopleHelp": "Se omiten por defecto, para que pueda compartir el informe sin datos personales.",
+                "download": "Descargar PDF",
+                "notStored": "El PDF se crea al pulsar el botón y no se guarda. Ayuda técnica, no asesoramiento jurídico.",
+                "failed": "No se pudo crear el informe. Inténtelo de nuevo.",
+                "proFree": "¿Necesita demostrar que estos registros no se cambiaron después? Para eso está el paquete de pruebas de Shopproof Pro.",
+                "proFreeLink": "Acerca de Shopproof Pro",
+                "proPro": "Para demostrar que estos registros no se cambiaron después, descargue el paquete de pruebas en Shopproof Pro.",
+                "proProLink": "Abrir Shopproof Pro"
+            }
         },
         "products": {
             "warn": "Revisión",
@@ -812,6 +828,49 @@
                 "social_proof": "¿Las ventanas emergentes muestran solo pedidos reales de su tienda, con horas reales? Ventas o cifras de visitantes inventadas engañan a los clientes (regla EU-UC-01).",
                 "reviews": "Las reseñas copiadas de un proveedor o de otro sitio no deben parecer reseñas de sus propios compradores, y la tienda debe decir si comprueba las reseñas y cómo (regla EU-UC-02)."
             }
+        },
+        "essentials": {
+            "title": "Prepare su tienda",
+            "intro": "Shopproof ha leído los ajustes y los productos de su tienda. Un clic activa todo lo que sigue, cada cosa en el lugar donde las tiendas suelen mostrarla. Puede deshacerlo con un clic.",
+            "introNothing": "Todo lo que Shopproof puede activar por usted ya está activado.",
+            "item": {
+                "button": {
+                    "title": "Botón de desistimiento",
+                    "where": "El botón de desistimiento propio de Shopware en el pie de página de cada storefront, con la página del formulario de desistimiento que trae Shopware."
+                },
+                "rules": {
+                    "title": "Normas siempre al día",
+                    "where": "Shopproof comprueba una vez al día si hay normas nuevas."
+                }
+            },
+            "rulesNote": "La comprobación diaria de normas no envía datos de la tienda, de clientes ni de pedidos. Puede desactivarla en los ajustes del plugin (Actualizaciones de normas).",
+            "after": "Después, unos dos minutos: Shopproof revisa sus páginas, y usted indica quién fabrica sus productos y responde como mucho a dos preguntas que solo usted sabe.",
+            "button": "Activar lo esencial",
+            "continue": "Continuar",
+            "failed": "No ha funcionado. Vuelva a cargar la página para ver los ajustes actuales.",
+            "showAll": "Mostrar todos los pasos y ajustes",
+            "note": "Las decisiones que solo usted puede tomar, como un plazo de desistimiento más largo o su declaración sobre resolución de litigios, nunca se activan por usted. Un canal de venta con su propio valor para un ajuste lo conserva. Ayuda técnica, no asesoramiento jurídico.",
+            "undone": "Deshecho. Los ajustes vuelven a estar como antes del clic.",
+            "leftTitle": "Lo que le queda por hacer",
+            "done": "Hecho: Shopproof ha activado {count} cosa. | Hecho: Shopproof ha activado {count} cosas.",
+            "doneNothing": "Hecho: todo lo que Shopproof puede activar ya estaba activado.",
+            "undo": "Deshacer",
+            "makerTitle": "¿Quién fabrica sus productos?",
+            "makerText": "Cada página de producto debe indicar su fabricante con una dirección postal y una dirección de correo electrónico. Si los fabrica usted, Shopproof muestra: {details}",
+            "makerOwn": "Los fabricamos nosotros",
+            "makerOther": "Los fabrica otra empresa",
+            "maker_saved": "Guardado. Su tienda es el fabricante de cada producto que no tiene otro fabricante. Cámbielo en los ajustes del plugin, en Seguridad de los productos (GPSR).",
+            "maker_failed": "No se han podido guardar los datos. Inténtelo de nuevo."
+        }
+    },
+    "sw-flow": {
+        "triggers": {
+            "shopproof": "Shopproof",
+            "withdrawal": "Desistimiento",
+            "received": "Recibido",
+            "returnArrived": "Devolución recibida",
+            "refundDeadlineSoon": "Plazo de reembolso cercano",
+            "refundOverdue": "Reembolso vencido"
         }
     }
 }

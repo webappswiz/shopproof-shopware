@@ -98,7 +98,8 @@
         {{ hazard }}
         {% if shopproofSafety %}
             <details>
-                <summary>{{ 'shopproof.safety.summary'|trans({ '%name%': shopproofSafety.manufacturer.name })|sw_sanitize }}</summary>
+                {# Without a manufacturer only the Data Act notice is there (rule EU-DA-01). #}
+                <summary>{% if shopproofSafety.manufacturer %}{{ 'shopproof.safety.summary'|trans({ '%name%': shopproofSafety.manufacturer.name })|sw_sanitize }}{% else %}{{ 'shopproof.safety.dataInfo'|trans|sw_sanitize }}{% endif %}</summary>
                 {{ details }}
             </details>
         {% endif %}

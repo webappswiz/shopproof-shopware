@@ -128,7 +128,23 @@
             "business_company": "To zamówienie zawiera nazwę firmy.",
             "business_vat": "To zamówienie zawiera numer VAT.",
             "business_company_vat": "To zamówienie zawiera nazwę firmy i numer VAT.",
-            "businessText": "Prawo odstąpienia od umowy przysługuje konsumentom, więc klient biznesowy może go nie mieć. Nie dowodzi to jednak, że zakup był dla firmy, a w niektórych krajach, np. w Polsce, przedsiębiorcy jednoosobowi zachowują to prawo przy zakupach niezwiązanych z ich działalnością zawodową. Sprawdź przed odmową. Pomoc techniczna, nie porada prawna."
+            "businessText": "Prawo odstąpienia od umowy przysługuje konsumentom, więc klient biznesowy może go nie mieć. Nie dowodzi to jednak, że zakup był dla firmy, a w niektórych krajach, np. w Polsce, przedsiębiorcy jednoosobowi zachowują to prawo przy zakupach niezwiązanych z ich działalnością zawodową. Sprawdź przed odmową. Pomoc techniczna, nie porada prawna.",
+            "report": {
+                "title": "Raport odstąpień (PDF)",
+                "intro": "Plik PDF pokazujący, jak obsłużono każde odstąpienie od umowy w danym okresie: kiedy wpłynęło, kiedy towar wrócił, kiedy przypadał termin zwrotu pieniędzy i kiedy go dokonano. Zachowaj go w dokumentacji i sprawdź przed udostępnieniem.",
+                "from": "Od",
+                "to": "Do",
+                "daysHelp": "Dni w Twojej strefie czasowej, oba włącznie. Do dwóch lat.",
+                "people": "Dodaj imiona, nazwiska i adresy e-mail klientów (tylko do własnej dokumentacji)",
+                "peopleHelp": "Domyślnie pominięte, aby można było udostępnić raport bez danych osobowych.",
+                "download": "Pobierz PDF",
+                "notStored": "Plik PDF powstaje po naciśnięciu przycisku i nie jest zapisywany. Pomoc techniczna, nie porada prawna.",
+                "failed": "Nie udało się utworzyć raportu. Spróbuj ponownie.",
+                "proFree": "Potrzebujesz dowodu, że te wpisy nie zostały później zmienione? Służy do tego pakiet dowodów w Shopproof Pro.",
+                "proFreeLink": "O Shopproof Pro",
+                "proPro": "Aby pokazać, że te wpisy nie zostały później zmienione, pobierz pakiet dowodów w Shopproof Pro.",
+                "proProLink": "Otwórz Shopproof Pro"
+            }
         },
         "products": {
             "warn": "Sprawdź",
@@ -812,6 +828,49 @@
                 "social_proof": "Czy okienka pokazują tylko prawdziwe zamówienia ze sklepu, z prawdziwymi godzinami? Zmyślone sprzedaże lub liczby odwiedzających wprowadzają klientów w błąd (reguła EU-UC-01).",
                 "reviews": "Opinie skopiowane od dostawcy lub z innej strony nie mogą wyglądać jak opinie własnych kupujących, a sklep musi podać, czy i jak sprawdza opinie (reguła EU-UC-02)."
             }
+        },
+        "essentials": {
+            "title": "Przygotuj sklep",
+            "intro": "Shopproof odczytał ustawienia i produkty sklepu. Jedno kliknięcie włącza wszystko poniżej, każdą rzecz w miejscu, w którym sklepy zwykle ją pokazują. Jednym kliknięciem można to cofnąć.",
+            "introNothing": "Wszystko, co Shopproof może włączyć, jest już włączone.",
+            "item": {
+                "button": {
+                    "title": "Przycisk odstąpienia",
+                    "where": "Własny przycisk odstąpienia Shopware w stopce każdego storefrontu, ze stroną formularza odstąpienia, którą dostarcza Shopware."
+                },
+                "rules": {
+                    "title": "Aktualne przepisy",
+                    "where": "Shopproof raz dziennie sprawdza, czy są nowe przepisy."
+                }
+            },
+            "rulesNote": "Codzienne sprawdzanie przepisów nie wysyła danych sklepu, klientów ani zamówień. Można je wyłączyć w ustawieniach wtyczki (Aktualizacje przepisów).",
+            "after": "Potem około dwóch minut: Shopproof sprawdza strony, a Ty podajesz, kto wytwarza produkty, i odpowiadasz na najwyżej dwa pytania, na które tylko Ty znasz odpowiedź.",
+            "button": "Włącz to, co najważniejsze",
+            "continue": "Dalej",
+            "failed": "To się nie udało. Odśwież stronę, aby zobaczyć bieżące ustawienia.",
+            "showAll": "Pokaż wszystkie kroki i ustawienia",
+            "note": "Wybory, których możesz dokonać tylko Ty, takie jak dłuższy termin odstąpienia lub oświadczenie o rozstrzyganiu sporów, nigdy nie są włączane za Ciebie. Kanał sprzedaży z własną wartością ustawienia zachowuje ją. Pomoc techniczna, nie porada prawna.",
+            "undone": "Cofnięto. Ustawienia są takie jak przed kliknięciem.",
+            "leftTitle": "Co zostało dla Ciebie",
+            "done": "Gotowe: Shopproof włączył {count} rzecz. | Gotowe: Shopproof włączył {count} rzeczy.",
+            "doneNothing": "Gotowe: wszystko, co Shopproof może włączyć, było już włączone.",
+            "undo": "Cofnij",
+            "makerTitle": "Kto wytwarza Twoje produkty?",
+            "makerText": "Każda strona produktu musi podawać producenta z adresem pocztowym i adresem e-mail. Jeśli wytwarzasz je sam, Shopproof pokaże: {details}",
+            "makerOwn": "Wytwarzamy je sami",
+            "makerOther": "Wytwarza je inna firma",
+            "maker_saved": "Zapisano. Twój sklep jest producentem każdego produktu, który nie ma innego producenta. Zmienisz to w ustawieniach wtyczki w sekcji Bezpieczeństwo produktów (GPSR).",
+            "maker_failed": "Nie udało się zapisać danych. Spróbuj ponownie."
+        }
+    },
+    "sw-flow": {
+        "triggers": {
+            "shopproof": "Shopproof",
+            "withdrawal": "Odstąpienie",
+            "received": "Otrzymane",
+            "returnArrived": "Zwrot dotarł",
+            "refundDeadlineSoon": "Termin zwrotu pieniędzy wkrótce",
+            "refundOverdue": "Zwrot pieniędzy po terminie"
         }
     }
 }

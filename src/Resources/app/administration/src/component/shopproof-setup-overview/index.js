@@ -28,6 +28,8 @@ export default Shopware.Component.wrapComponentConfig({
 
     inject: ['shopproofRulesService'],
 
+    emits: ['mode', 'placement'],
+
     props: {
         rules: {
             type: Array,
@@ -52,6 +54,12 @@ export default Shopware.Component.wrapComponentConfig({
             quietFailed: false,
             keeping: false,
             keepFailed: false,
+            showAll: false,
+            pressing: false,
+            pressResult: '',
+            shopDetails: null,
+            makerSaving: false,
+            makerResult: '',
         };
     },
 
@@ -60,14 +68,87 @@ export default Shopware.Component.wrapComponentConfig({
             return this.result && this.result.done === this.result.required;
         },
 
+        /**
+         * Which Overview shows (decision 0057): "first" is one card and one press, "next" only what
+         * is left for a person after the press, "full" everything (setup done, or asked for).
+         */
+        mode() {
+            if (this.failed) {
+                return 'full';
+            }
+            if (!this.result) {
+                return '';
+            }
+            if (this.showAll || this.setupDone) {
+                return 'full';
+            }
+            return this.result.essentials && this.result.essentials.last ? 'next' : 'first';
+        },
+
+        essentials() {
+            const e = this.result && this.result.essentials ? this.result.essentials : null;
+            return { plan: e && Array.isArray(e.plan) ? e.plan : [], last: e ? e.last : null };
+        },
+
+        /** "We make them ourselves": offered while the shop's own details can fill empty manufacturer fields. */
+        makerOffer() {
+            const safety = this.result && this.result.steps ? this.result.steps.find((step) => step.key === 'safety') : null;
+            if (!safety || safety.done || !this.shopDetails || !Array.isArray(this.shopDetails.fills) || !this.shopDetails.fills.length) {
+                return null;
+            }
+            const shop = this.shopDetails.shop || {};
+            // Only a whole answer is offered: a name, a postal address and an email address.
+            if (!shop.name || !shop.address || !shop.email) {
+                return null;
+            }
+            return [shop.name, shop.address, shop.email, shop.url].filter(Boolean).join(', ');
+        },
+
+        /** The link check is shown on the spot once the button is ready and the check has not passed. */
+        placementWanted() {
+            const steps = this.result && this.result.steps ? this.result.steps : [];
+            const button = steps.find((step) => step.key === 'button');
+            const placement = steps.find((step) => step.key === 'placement');
+            return this.mode === 'next' && !!button && button.done && !!placement && !placement.done;
+        },
+
+        /** What is left after the press, without what the "next" card shows itself. */
+        leftItems() {
+            if (!this.result || !this.result.verdict || this.result.verdict.clear) {
+                return [];
+            }
+            const buttonDone = (this.result.steps || []).some((step) => step.key === 'button' && step.done);
+            return this.result.verdict.items.filter((item) => {
+                if (item.key === 'rules') {
+                    return false;
+                }
+                if (item.key === 'safety' && this.makerOffer) {
+                    return false;
+                }
+                // The link check shows right below once the button is ready.
+                return !(buttonDone && (item.key === 'withdrawal' || item.key === 'placement'));
+            });
+        },
+
         /** New rules come only with plugin updates: the "Keep rules up to date" button shows. */
         rulesManual() {
             return !!(this.result && this.result.cards.some((card) => card.key === 'rules' && card.text === 'manual'));
         },
     },
 
+    watch: {
+        mode(value) {
+            this.$emit('mode', value);
+        },
+
+        placementWanted(value) {
+            this.$emit('placement', value);
+        },
+    },
+
     created() {
         this.load();
+        this.loadShopDetails();
     },
 
     methods: {
@@ -86,6 +167,78 @@ export default Shopware.Component.wrapComponentConfig({
                 .catch(() => {
                     this.failed = true;
                 });
+        },
+
+        /** "Switch on the essentials": one press, then the Overview shows what is left. */
+        pressEssentials() {
+            this.pressing = true;
+            this.pressResult = '';
+            return this.shopproofRulesService
+                .applyEssentials()
+                .then(() => {
+                    this.pressResult = 'done';
+                    return this.load();
+                })
+                .catch(() => {
+                    this.pressResult = 'failed';
+                })
+                .finally(() => {
+                    this.pressing = false;
+                });
+        },
+
+        undoEssentials() {
+            this.pressing = true;
+            this.pressResult = '';
+            return this.shopproofRulesService
+                .undoEssentials()
+                .then((response) => {
+                    this.pressResult = response && response.undone === true ? 'undone' : 'nothing';
+                    return this.load();
+                })
+                .catch(() => {
+                    this.pressResult = 'failed';
+                })
+                .finally(() => {
+                    this.pressing = false;
+                });
+        },
+
+        loadShopDetails() {
+            return this.shopproofRulesService
+                .getShopDetails()
+                .then((result) => {
+                    this.shopDetails = result;
+                })
+                .catch(() => {
+                    this.shopDetails = null;
+                });
+        },
+
+        /** "We make them ourselves": fills only the empty shop-wide manufacturer fields. */
+        useShopDetails() {
+            this.makerSaving = true;
+            this.makerResult = '';
+            return this.shopproofRulesService
+                .useShopDetails()
+                .then((result) => {
+                    this.shopDetails = result;
+                    this.makerResult = 'saved';
+                    return this.load();
+                })
+                .catch(() => {
+                    this.makerResult = 'failed';
+                })
+                .finally(() => {
+                    this.makerSaving = false;
+                });
+        },
+
+        /** The words for one item of the press: the switches reuse the "Switch on what your shop needs" texts. */
+        essentialText(key, part) {
+            return ['button', 'rules'].includes(key)
+                ? this.$t(`shopproof.essentials.item.${key}.${part}`)
+                : this.$t(`shopproof.setup.recommended.item.${key}.${part}`);
         },
 
         /** "Switch on what your shop needs": the server reads the shop's facts again on the press. */

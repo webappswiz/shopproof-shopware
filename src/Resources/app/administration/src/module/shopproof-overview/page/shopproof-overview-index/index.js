@@ -1,6 +1,7 @@
 import template from './shopproof-overview-index.html.twig';
 import './shopproof-overview-index.scss';
 import { refundLine, refundLink } from '../../../../withdrawal/refund-line.mjs';
+import { reportPeriod } from '../../../../withdrawal/report-period.mjs';
 
 /** Country order and names follow the rules file's launch countries. */
 const ORDER = ['EU', 'AT', 'DE', 'FR', 'IT', 'NL'];
@@ -12,6 +13,9 @@ export default Shopware.Component.wrapComponentConfig({
 
     data() {
         return {
+            // Set by the setup overview: "first", "next" or "full" (decision 0057).
+            mode: '',
+            placementWanted: false,
             isLoading: true,
             failed: false,
             overview: null,
@@ -41,6 +45,10 @@ export default Shopware.Component.wrapComponentConfig({
             returnsResult: '',
             exporting: false,
             exportFailed: false,
+            report: reportPeriod(new Date(), Shopware.State?.get('session')?.currentUser?.timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone),
+            reportPeople: false,
+            reporting: false,
+            reportFailed: false,
             shopDetails: null,
             usingShopDetails: false,
             shopDetailsResult: '',
@@ -57,6 +65,11 @@ export default Shopware.Component.wrapComponentConfig({
     },
 
     computed: {
+        /** Shopproof Pro adds its own admin page; the report card then points to its proof pack. */
+        proInstalled() {
+            return Boolean(this.$router?.hasRoute?.('shopproof.pro.index'));
+        },
+
         groups() {
             if (!this.overview || !Array.isArray(this.overview.rules)) {
                 return [];
@@ -422,6 +435,22 @@ export default Shopware.Component.wrapComponentConfig({
                 })
                 .finally(() => {
                     this.exporting = false;
+                });
+        },
+
+        /** The free withdrawal report PDF (decision 0059): made on request, not stored. */
+        downloadReport() {
+            this.reporting = true;
+            this.reportFailed = false;
+            const lang = String(Shopware.State?.get('session')?.currentLocale || 'en-GB').slice(0, 2);
+            return this.shopproofRulesService
+                .downloadWithdrawalReport({ from: this.report.from, to: this.report.to, people: this.reportPeople, lang })
+                .then((blob) => this.saveFile(blob, `shopproof-withdrawal-report-${this.report.from}-to-${this.report.to}.pdf`))
+                .catch(() => {
+                    this.reportFailed = true;
+                })
+                .finally(() => {
+                    this.reporting = false;
                 });
         },
 

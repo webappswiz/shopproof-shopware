@@ -128,7 +128,23 @@
             "business_company": "This order has a company name.",
             "business_vat": "This order has a VAT ID.",
             "business_company_vat": "This order has a company name and a VAT ID.",
-            "businessText": "The right of withdrawal is for consumers, so a business customer may not have one. But that does not prove the purchase was for the business, and in some countries, such as Poland, sole traders keep the right for purchases outside their trade. Check before you refuse. Technical help, not legal advice."
+            "businessText": "The right of withdrawal is for consumers, so a business customer may not have one. But that does not prove the purchase was for the business, and in some countries, such as Poland, sole traders keep the right for purchases outside their trade. Check before you refuse. Technical help, not legal advice.",
+            "report": {
+                "title": "Withdrawal report (PDF)",
+                "intro": "A PDF that shows how each withdrawal in a period was handled: when it arrived, when the goods came back, when the refund was due and when it went out. Keep it for your records, and check it before you share it.",
+                "from": "From",
+                "to": "To",
+                "daysHelp": "Days in your time zone, both included. Up to two years.",
+                "people": "Add customer names and email addresses (for your own files only)",
+                "peopleHelp": "Left out by default, so you can share the report without personal data.",
+                "download": "Download PDF",
+                "notStored": "The PDF is made when you press the button and is not stored. Technical help, not legal advice.",
+                "failed": "The report could not be made. Please try again.",
+                "proFree": "Need proof that these records were not changed afterwards? That is the proof pack in Shopproof Pro.",
+                "proFreeLink": "About Shopproof Pro",
+                "proPro": "To show that these records were not changed afterwards, download the proof pack in Shopproof Pro.",
+                "proProLink": "Open Shopproof Pro"
+            }
         },
         "products": {
             "warn": "Check",
@@ -812,6 +828,49 @@
                 "social_proof": "Do the pop ups show only real orders from your shop, with real times? Made-up sales or visitor numbers mislead shoppers (rule EU-UC-01).",
                 "reviews": "Reviews copied from a supplier or another site must not look like reviews from your own buyers, and the shop must say whether and how it checks reviews (rule EU-UC-02)."
             }
+        },
+        "essentials": {
+            "title": "Get your shop ready",
+            "intro": "Shopproof read your shop settings and products. One press switches on everything below, each in the place shops usually show it. You can undo it with one press.",
+            "introNothing": "Everything Shopproof can switch on for you is on already.",
+            "item": {
+                "button": {
+                    "title": "Withdrawal button",
+                    "where": "Shopware's own \"Revoke a contract\" button in the footer of every storefront, with the withdrawal form page Shopware brings."
+                },
+                "rules": {
+                    "title": "Rules kept up to date",
+                    "where": "Shopproof checks once a day for new rules."
+                }
+            },
+            "rulesNote": "The daily rule check sends no shop, customer or order data. You can turn it off in the plugin settings (Rule updates).",
+            "after": "Then about two minutes: Shopproof checks your pages, and you answer who makes your products and up to two questions only you know.",
+            "button": "Switch on the essentials",
+            "continue": "Continue",
+            "failed": "That did not work. Reload the page to see the current settings.",
+            "showAll": "Show all steps and settings",
+            "note": "Choices only you can make, such as a longer withdrawal period or your dispute statement, are never switched on for you. A sales channel with its own value for a setting keeps it. Technical help, not legal advice.",
+            "undone": "Undone. The settings are back as they were before the press.",
+            "leftTitle": "Left for you",
+            "done": "Done: Shopproof switched on {count} thing. | Done: Shopproof switched on {count} things.",
+            "doneNothing": "Done: everything Shopproof can switch on was on already.",
+            "undo": "Undo",
+            "makerTitle": "Who makes your products?",
+            "makerText": "Each product page must name its manufacturer with a postal and an email address. If you make them yourselves, Shopproof shows: {details}",
+            "makerOwn": "We make them ourselves",
+            "makerOther": "Another company makes them",
+            "maker_saved": "Saved. Your shop is the manufacturer of every product that has no other maker. Change it in the plugin settings under Product safety (GPSR).",
+            "maker_failed": "The details could not be saved. Please try again."
+        }
+    },
+    "sw-flow": {
+        "triggers": {
+            "shopproof": "Shopproof",
+            "withdrawal": "Withdrawal",
+            "received": "Received",
+            "returnArrived": "Return arrived",
+            "refundDeadlineSoon": "Refund deadline soon",
+            "refundOverdue": "Refund overdue"
         }
     }
 }

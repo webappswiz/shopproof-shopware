@@ -32,10 +32,12 @@ use Shopproof\Compliance\Setup\OverviewData;
 use Shopproof\Compliance\Setup\QuietEmailSender;
 use Shopproof\Compliance\Setup\Answers;
 use Shopproof\Compliance\Setup\ExclusionHints;
+use Shopproof\Compliance\Setup\Essentials;
 use Shopproof\Compliance\Setup\Recommended;
 use Shopproof\Compliance\Setup\SettingsFile;
 use Shopproof\Compliance\Setup\ShopDetails;
 use Shopproof\Compliance\Controller\WithdrawalController;
+use Shopproof\Compliance\Report\WithdrawalReport;
 use Shopproof\Compliance\Controller\WithdrawalStatusController;
 use Shopproof\Compliance\Controller\ReturnsController;
 use Shopproof\Compliance\Controller\WithdrawalItemsController;
@@ -102,6 +104,8 @@ use Shopproof\Compliance\Withdrawal\ReceiptEmailSubscriber;
 use Shopproof\Compliance\Withdrawal\ReturnsWebhook;
 use Shopproof\Compliance\Withdrawal\ReturnsWebhookHandler;
 use Shopproof\Compliance\Withdrawal\WithdrawalItems;
+use Shopproof\Compliance\Withdrawal\WithdrawalFlow;
+use Shopproof\Compliance\Withdrawal\WithdrawalFlowSubscriber;
 
 return static function (ContainerConfigurator $container): void {
     $services = $container->services()
@@ -178,6 +182,7 @@ return static function (ContainerConfigurator $container): void {
         ->call('setContainer', [service('service_container')]);
 
     $services->set(Recommended::class);
+    $services->set(Essentials::class);
     $services->set(Answers::class);
     $services->set(ExclusionHints::class);
 
@@ -291,6 +296,8 @@ return static function (ContainerConfigurator $container): void {
 
     $services->set(WithdrawalStore::class);
 
+    $services->set(WithdrawalReport::class);
+
     $services->set(SetupFacts::class);
 
     $services->set(SetupCheckCommand::class);
@@ -341,6 +348,14 @@ return static function (ContainerConfigurator $container): void {
     $services->set(WithdrawalStatus::class)
         ->arg('$mail', service('Shopware\\Core\\Content\\Mail\\Service\\MailService'))
         ->arg('$logger', service('logger'));
+
+    // Flow Builder triggers for withdrawals (decision 0058).
+    $services->set(WithdrawalFlow::class)
+        ->arg('$dispatcher', service('event_dispatcher'))
+        ->arg('$logger', service('logger'));
+
+    $services->set(WithdrawalFlowSubscriber::class)
+        ->tag('kernel.event_subscriber');
 
     $services->set(ReceiptEmailSubscriber::class)
         ->arg('$logger', service('logger'))

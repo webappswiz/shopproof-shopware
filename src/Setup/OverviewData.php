@@ -38,6 +38,7 @@ final class OverviewData
         private readonly SystemConfigService $config,
         private readonly Connection $connection,
         private readonly Recommended $recommended,
+        private readonly Essentials $essentials,
     ) {
     }
 
@@ -95,6 +96,11 @@ final class OverviewData
         $out['recommended'] = [
             'plan' => Recommended::plan($this->recommended->facts()),
             'last' => $this->recommended->last(time()),
+        ];
+        // "Get your shop ready" (decision 0057): what one press would switch on, and the last press.
+        $out['essentials'] = [
+            'plan' => Essentials::plan($this->essentials->facts()),
+            'last' => $this->essentials->last(),
         ];
 
         if ($report) {

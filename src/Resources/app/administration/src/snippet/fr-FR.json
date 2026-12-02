@@ -128,7 +128,23 @@
             "business_company": "Cette commande comporte un nom d'entreprise.",
             "business_vat": "Cette commande comporte un numéro de TVA.",
             "business_company_vat": "Cette commande comporte un nom d'entreprise et un numéro de TVA.",
-            "businessText": "Le droit de rétractation concerne les consommateurs : un client professionnel peut donc ne pas en bénéficier. Mais cela ne prouve pas que l'achat était destiné à l'entreprise, et dans certains pays, comme la Pologne, les entrepreneurs individuels gardent ce droit pour les achats hors de leur activité. Vérifiez avant de refuser. Aide technique, pas un conseil juridique."
+            "businessText": "Le droit de rétractation concerne les consommateurs : un client professionnel peut donc ne pas en bénéficier. Mais cela ne prouve pas que l'achat était destiné à l'entreprise, et dans certains pays, comme la Pologne, les entrepreneurs individuels gardent ce droit pour les achats hors de leur activité. Vérifiez avant de refuser. Aide technique, pas un conseil juridique.",
+            "report": {
+                "title": "Rapport des rétractations (PDF)",
+                "intro": "Un PDF qui montre comment chaque rétractation d’une période a été traitée : son arrivée, le retour de la marchandise, l’échéance du remboursement et la date du remboursement. Conservez-le pour vos dossiers et vérifiez-le avant de le partager.",
+                "from": "Du",
+                "to": "Au",
+                "daysHelp": "Jours dans votre fuseau horaire, les deux inclus. Jusqu’à deux ans.",
+                "people": "Ajouter les noms et adresses e-mail des clients (pour vos propres dossiers uniquement)",
+                "peopleHelp": "Omis par défaut, pour que vous puissiez partager le rapport sans données personnelles.",
+                "download": "Télécharger le PDF",
+                "notStored": "Le PDF est créé lorsque vous cliquez sur le bouton et n’est pas enregistré. Aide technique, pas un conseil juridique.",
+                "failed": "Le rapport n’a pas pu être créé. Veuillez réessayer.",
+                "proFree": "Besoin de prouver que ces enregistrements n’ont pas été modifiés ensuite ? C’est le rôle du dossier de preuves de Shopproof Pro.",
+                "proFreeLink": "À propos de Shopproof Pro",
+                "proPro": "Pour montrer que ces enregistrements n’ont pas été modifiés ensuite, téléchargez le dossier de preuves dans Shopproof Pro.",
+                "proProLink": "Ouvrir Shopproof Pro"
+            }
         },
         "products": {
             "warn": "À vérifier",
@@ -812,6 +828,49 @@
                 "social_proof": "Les pop-ups montrent-ils uniquement de vraies commandes de votre boutique, avec de vraies heures ? Des ventes ou des nombres de visiteurs inventés trompent les clients (règle EU-UC-01).",
                 "reviews": "Les avis copiés d'un fournisseur ou d'un autre site ne doivent pas ressembler à des avis de vos propres acheteurs, et la boutique doit dire si et comment elle vérifie les avis (règle EU-UC-02)."
             }
+        },
+        "essentials": {
+            "title": "Préparer votre boutique",
+            "intro": "Shopproof a lu les réglages et les produits de votre boutique. Un clic active tout ce qui suit, chaque élément à l'endroit où les boutiques l'affichent d'habitude. Un clic suffit pour annuler.",
+            "introNothing": "Tout ce que Shopproof peut activer pour vous est déjà activé.",
+            "item": {
+                "button": {
+                    "title": "Bouton de rétractation",
+                    "where": "Le bouton de rétractation de Shopware en pied de page de chaque vitrine, avec la page du formulaire de rétractation fournie par Shopware."
+                },
+                "rules": {
+                    "title": "Règles tenues à jour",
+                    "where": "Shopproof vérifie une fois par jour s'il y a de nouvelles règles."
+                }
+            },
+            "rulesNote": "La vérification quotidienne des règles n'envoie aucune donnée de boutique, de client ou de commande. Vous pouvez la désactiver dans les réglages du plugin (Mises à jour des règles).",
+            "after": "Ensuite, environ deux minutes : Shopproof vérifie vos pages, et vous indiquez qui fabrique vos produits et répondez à deux questions au plus que vous seul connaissez.",
+            "button": "Activer l'essentiel",
+            "continue": "Continuer",
+            "failed": "Cela n'a pas fonctionné. Rechargez la page pour voir les réglages actuels.",
+            "showAll": "Afficher toutes les étapes et tous les réglages",
+            "note": "Les choix que vous seul pouvez faire, comme un délai de rétractation plus long ou votre déclaration sur le règlement des litiges, ne sont jamais activés pour vous. Un canal de vente qui a sa propre valeur pour un réglage la garde. Aide technique, pas un conseil juridique.",
+            "undone": "Annulé. Les réglages sont revenus à leur état d'avant le clic.",
+            "leftTitle": "Ce qu'il vous reste à faire",
+            "done": "C'est fait : Shopproof a activé {count} élément. | C'est fait : Shopproof a activé {count} éléments.",
+            "doneNothing": "C'est fait : tout ce que Shopproof peut activer l'était déjà.",
+            "undo": "Annuler",
+            "makerTitle": "Qui fabrique vos produits ?",
+            "makerText": "Chaque page produit doit indiquer son fabricant avec une adresse postale et une adresse e-mail. Si vous les fabriquez vous-même, Shopproof affiche : {details}",
+            "makerOwn": "Nous les fabriquons nous-mêmes",
+            "makerOther": "Une autre entreprise les fabrique",
+            "maker_saved": "Enregistré. Votre boutique est le fabricant de chaque produit qui n'a pas d'autre fabricant. Modifiez-le dans les réglages du plugin sous Sécurité des produits (GPSR).",
+            "maker_failed": "Les informations n'ont pas pu être enregistrées. Veuillez réessayer."
+        }
+    },
+    "sw-flow": {
+        "triggers": {
+            "shopproof": "Shopproof",
+            "withdrawal": "Rétractation",
+            "received": "Reçue",
+            "returnArrived": "Retour arrivé",
+            "refundDeadlineSoon": "Délai de remboursement proche",
+            "refundOverdue": "Remboursement en retard"
         }
     }
 }

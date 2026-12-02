@@ -3,6 +3,7 @@
 namespace Shopproof\Compliance\Controller;
 
 use Shopproof\Compliance\Setup\Answers;
+use Shopproof\Compliance\Setup\Essentials;
 use Shopproof\Compliance\Setup\ExclusionHints;
 use Shopproof\Compliance\Setup\OverviewData;
 use Shopproof\Compliance\Setup\QuietEmailSender;
@@ -27,6 +28,7 @@ final class OverviewController extends AbstractController
         private readonly Answers $answers,
         private readonly ExclusionHints $hints,
         private readonly QuietEmailSender $quiet,
+        private readonly Essentials $essentials,
     ) {
     }
 
@@ -76,6 +78,32 @@ final class OverviewController extends AbstractController
     public function undoRecommended(): JsonResponse
     {
         return new JsonResponse(['undone' => $this->recommended->undo()]);
+    }
+
+    /**
+     * "Switch on the essentials" (decision 0057): the withdrawal button, the switches the shop's
+     * facts call for and the daily rule check, read again here, never taken from the request.
+     */
+    #[Route(
+        path: '/api/_action/shopproof/essentials/apply',
+        name: 'api.action.shopproof.essentials.apply',
+        defaults: [PlatformRequest::ATTRIBUTE_ACL => ['system_config:update']],
+        methods: ['POST']
+    )]
+    public function applyEssentials(): JsonResponse
+    {
+        return new JsonResponse(['switched' => $this->essentials->apply(time())]);
+    }
+
+    #[Route(
+        path: '/api/_action/shopproof/essentials/undo',
+        name: 'api.action.shopproof.essentials.undo',
+        defaults: [PlatformRequest::ATTRIBUTE_ACL => ['system_config:update']],
+        methods: ['POST']
+    )]
+    public function undoEssentials(): JsonResponse
+    {
+        return new JsonResponse(['undone' => $this->essentials->undo()]);
     }
 
     /**

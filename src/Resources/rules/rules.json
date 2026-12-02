@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.22.0",
+  "version": "0.23.0",
   "disclaimer": "Technical information to help shops comply. Not legal advice.",
   "strings": {
     "AT": {
@@ -1019,6 +1019,25 @@
       "verification": "verified_official",
       "plugin_feature": "gpsr_block",
       "notes": "Checked 1 Dec 2026 against the Official Journal text (OJ L, 2023/2854, 22.12.2023) from the Publications Office (CELEX 32023R2854), because eur-lex.europa.eu blocks automated readers. Art. 3(2) binds the seller, rentor or lessor (which may be the manufacturer) before the contract is concluded; Art. 50: the Regulation applies from 12 September 2025 (Art. 3(1), access by design, only for products placed on the market after 12 September 2026, a manufacturer duty). Art. 2(5) defines a connected product; products whose main job is storing or sending data for others (such as a router or a hard disk used for someone else's data) are not. Directly applicable regulation, no national law needed. Shopproof shows the shop's summary and a link to the manufacturer's data information in the product safety block; whether a product is connected and what the notice says is for the shop and the manufacturer to check.",
+      "review_required": false
+    },
+    {
+      "id": "EU-DF-01",
+      "jurisdiction": "EU",
+      "area": "legal_info",
+      "requirement": "EUDR: keep the supplier details and EUDR reference for products made from cattle, cocoa, coffee, oil palm, rubber, soya or wood",
+      "shop_must": "For every product covered by the EU deforestation rules (Annex I: for example leather goods, chocolate, coffee, palm oil and soya products, furniture, paper and tyres), sell it only if you hold: your supplier's name, postal address and email, and, when your supplier is the business that placed it on the EU market, the reference number of its due diligence statement (or its declaration identifier). Keep this for at least five years and show it to the authorities when asked. Shops that are not SMEs must also register in the EU information system before selling. A shop that itself brings these goods into the EU, or is the first to sell them in the EU, is the operator and must file the due diligence statement itself.",
+      "where_in_shop": "Product and supplier records (not shown to shoppers)",
+      "applies_to": "Shops that sell or resell products listed in Annex I of Regulation (EU) 2023/1115 (cattle, cocoa, coffee, oil palm, rubber, soya, wood and products made from them)",
+      "exemptions": "Products not listed in Annex I (printed books were removed by Regulation (EU) 2025/2650); goods produced before 29 June 2023. Operators that are natural persons or micro or small undertakings established by 31 December 2024 apply the rules from 30 June 2027; timber covered by the old Timber Regulation follows its transition rules",
+      "effective_from": "2026-12-30",
+      "status": "upcoming",
+      "legal_basis": "Regulation (EU) 2023/1115, Art. 1(2), Art. 2(17), Art. 5(1) to (4), Art. 7, Art. 38(2) and (3), as amended by Regulation (EU) 2025/2650",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1115/oj",
+      "confidence": "high",
+      "verification": "verified_official",
+      "plugin_feature": "gpsr_block",
+      "notes": "Checked 1 Dec 2026 against the Official Journal texts of Regulation (EU) 2023/1115 (CELEX 32023R1115) and the amending Regulation (EU) 2025/2650 of 19 December 2025 (OJ L, 23.12.2025, CELEX 32025R2650) from the Publications Office, because eur-lex.europa.eu blocks automated readers. Art. 2(17) as amended: a trader is anyone in the supply chain other than the operator or downstream operator who makes relevant products available on the market, which covers a shop reselling them. New Art. 5(1), (3) and (4): downstream operators and traders may only sell with the supplier details and, if the supplier is an operator, the due diligence statement reference or declaration identifier, kept at least five years; Art. 5(2): non-SME traders register in the information system first. New Art. 38(2): applies from 30 December 2026; Art. 38(3): from 30 June 2027 for operators that are natural persons or micro or small undertakings established by 31 December 2024 (the text names operators; traders are not named in that deferral). Art. 7: where a business outside the EU places products on the EU market, the first EU-established person that makes them available is deemed the operator. Annex I ex 49 (printed books) deleted by 2025/2650. Shopproof keeps the EUDR reference per product as a record for the shop and never shows it to shoppers; whether a product is covered and whether the shop is an operator is for the shop to check.",
       "review_required": false
     },
     {

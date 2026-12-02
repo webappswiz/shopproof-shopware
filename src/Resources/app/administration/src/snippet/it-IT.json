@@ -128,7 +128,23 @@
             "business_company": "Questo ordine ha una ragione sociale.",
             "business_vat": "Questo ordine ha una partita IVA.",
             "business_company_vat": "Questo ordine ha una ragione sociale e una partita IVA.",
-            "businessText": "Il diritto di recesso spetta ai consumatori, quindi un cliente aziendale potrebbe non averlo. Questo però non prova che l'acquisto fosse per l'attività, e in alcuni paesi, come la Polonia, le ditte individuali mantengono il diritto per gli acquisti estranei alla loro attività. Verifichi prima di rifiutare. Aiuto tecnico, non consulenza legale."
+            "businessText": "Il diritto di recesso spetta ai consumatori, quindi un cliente aziendale potrebbe non averlo. Questo però non prova che l'acquisto fosse per l'attività, e in alcuni paesi, come la Polonia, le ditte individuali mantengono il diritto per gli acquisti estranei alla loro attività. Verifichi prima di rifiutare. Aiuto tecnico, non consulenza legale.",
+            "report": {
+                "title": "Report dei recessi (PDF)",
+                "intro": "Un PDF che mostra come è stato gestito ogni recesso in un periodo: quando è arrivato, quando la merce è rientrata, quando scadeva il rimborso e quando è stato effettuato. Lo conservi per i Suoi archivi e lo controlli prima di condividerlo.",
+                "from": "Dal",
+                "to": "Al",
+                "daysHelp": "Giorni nel Suo fuso orario, entrambi inclusi. Fino a due anni.",
+                "people": "Aggiungi nomi e indirizzi email dei clienti (solo per i Suoi archivi)",
+                "peopleHelp": "Esclusi per impostazione predefinita, così può condividere il report senza dati personali.",
+                "download": "Scarica il PDF",
+                "notStored": "Il PDF viene creato quando preme il pulsante e non viene salvato. Aiuto tecnico, non consulenza legale.",
+                "failed": "Non è stato possibile creare il report. Riprovi.",
+                "proFree": "Le serve una prova che questi dati non sono stati modificati in seguito? È il pacchetto di prove di Shopproof Pro.",
+                "proFreeLink": "Informazioni su Shopproof Pro",
+                "proPro": "Per mostrare che questi dati non sono stati modificati in seguito, scarichi il pacchetto di prove in Shopproof Pro.",
+                "proProLink": "Apri Shopproof Pro"
+            }
         },
         "products": {
             "warn": "Da verificare",
@@ -812,6 +828,49 @@
                 "social_proof": "I pop-up mostrano solo ordini reali del suo negozio, con orari reali? Vendite o numeri di visitatori inventati ingannano i clienti (regola EU-UC-01).",
                 "reviews": "Le recensioni copiate da un fornitore o da un altro sito non devono sembrare recensioni dei suoi acquirenti, e il negozio deve dire se e come verifica le recensioni (regola EU-UC-02)."
             }
+        },
+        "essentials": {
+            "title": "Prepari il Suo negozio",
+            "intro": "Shopproof ha letto le impostazioni e i prodotti del Suo negozio. Un clic attiva tutto ciò che segue, ognuno nel punto in cui i negozi lo mostrano di solito. Può annullare tutto con un clic.",
+            "introNothing": "Tutto ciò che Shopproof può attivare per Lei è già attivo.",
+            "item": {
+                "button": {
+                    "title": "Pulsante di recesso",
+                    "where": "Il pulsante di recesso di Shopware nel piè di pagina di ogni storefront, con la pagina del modulo di recesso fornita da Shopware."
+                },
+                "rules": {
+                    "title": "Regole sempre aggiornate",
+                    "where": "Shopproof controlla una volta al giorno se ci sono nuove regole."
+                }
+            },
+            "rulesNote": "Il controllo giornaliero delle regole non invia dati del negozio, dei clienti o degli ordini. Può disattivarlo nelle impostazioni del plugin (Aggiornamenti delle regole).",
+            "after": "Poi circa due minuti: Shopproof controlla le Sue pagine e Lei indica chi produce i Suoi prodotti e risponde a non più di due domande che solo Lei conosce.",
+            "button": "Attiva l'essenziale",
+            "continue": "Continua",
+            "failed": "Non ha funzionato. Ricarichi la pagina per vedere le impostazioni attuali.",
+            "showAll": "Mostra tutti i passaggi e le impostazioni",
+            "note": "Le scelte che solo Lei può fare, come un periodo di recesso più lungo o la Sua dichiarazione sulla risoluzione delle controversie, non vengono mai attivate al posto Suo. Un canale di vendita con un proprio valore per un'impostazione lo mantiene. Aiuto tecnico, non consulenza legale.",
+            "undone": "Annullato. Le impostazioni sono tornate come prima del clic.",
+            "leftTitle": "Cosa resta a Lei",
+            "done": "Fatto: Shopproof ha attivato {count} elemento. | Fatto: Shopproof ha attivato {count} elementi.",
+            "doneNothing": "Fatto: tutto ciò che Shopproof può attivare era già attivo.",
+            "undo": "Annulla",
+            "makerTitle": "Chi produce i Suoi prodotti?",
+            "makerText": "Ogni pagina prodotto deve indicare il fabbricante con un indirizzo postale e un indirizzo e-mail. Se li produce Lei, Shopproof mostra: {details}",
+            "makerOwn": "Li produciamo noi",
+            "makerOther": "Li produce un'altra azienda",
+            "maker_saved": "Salvato. Il Suo negozio è il fabbricante di ogni prodotto che non ha un altro fabbricante. Lo modifichi nelle impostazioni del plugin in Sicurezza dei prodotti (GPSR).",
+            "maker_failed": "Non è stato possibile salvare i dati. Riprovi."
+        }
+    },
+    "sw-flow": {
+        "triggers": {
+            "shopproof": "Shopproof",
+            "withdrawal": "Recesso",
+            "received": "Ricevuto",
+            "returnArrived": "Reso arrivato",
+            "refundDeadlineSoon": "Scadenza del rimborso vicina",
+            "refundOverdue": "Rimborso scaduto"
         }
     }
 }

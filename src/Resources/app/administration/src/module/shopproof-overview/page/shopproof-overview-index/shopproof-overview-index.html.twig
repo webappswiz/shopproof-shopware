@@ -20,7 +20,13 @@
                 </mt-button>
             </div>
 
-            <shopproof-setup-overview ref="setup" :rules="overview && overview.rules ? overview.rules : []" />
+            <shopproof-setup-overview ref="setup" :rules="overview && overview.rules ? overview.rules : []" @mode="mode = $event" @placement="placementWanted = $event" />
+
+            <!-- After "Switch on the essentials", the link check runs here (decision 0057). -->
+            <shopproof-placement v-if="mode === 'next' && placementWanted && check && check.supported" @checked="onPlacementChecked" />
+
+            <!-- Everything else waits behind "Show all steps and settings" until setup is done. -->
+            <template v-if="mode === 'full'">
 
             <mt-card
                 position-identifier="shopproof-overview-about"
@@ -332,6 +338,31 @@
                         @page-change="onPageChange"
                     />
                 </template>
+                <section class="shopproof-overview__report" aria-labelledby="shopproof-report-title">
+                    <h3 id="shopproof-report-title" class="shopproof-overview__rule-title">{{ $t('shopproof.withdrawal.report.title') }}</h3>
+                    <p>{{ $t('shopproof.withdrawal.report.intro') }}</p>
+                    <form @submit.prevent="downloadReport">
+                        <div class="shopproof-overview__search">
+                            <label for="shopproof-report-from">{{ $t('shopproof.withdrawal.report.from') }}</label>
+                            <input id="shopproof-report-from" v-model="report.from" type="date" required :max="report.to" aria-describedby="shopproof-report-days" class="shopproof-overview__search-input shopproof-overview__date">
+                            <label for="shopproof-report-to">{{ $t('shopproof.withdrawal.report.to') }}</label>
+                            <input id="shopproof-report-to" v-model="report.to" type="date" required aria-describedby="shopproof-report-days" class="shopproof-overview__search-input shopproof-overview__date">
+                        </div>
+                        <p id="shopproof-report-days"><small>{{ $t('shopproof.withdrawal.report.daysHelp') }}</small></p>
+                        <p>
+                            <label>
+                                <input v-model="reportPeople" type="checkbox" aria-describedby="shopproof-report-people-help">
+                                {{ $t('shopproof.withdrawal.report.people') }}
+                            </label>
+                            <br><small id="shopproof-report-people-help">{{ $t('shopproof.withdrawal.report.peopleHelp') }}</small>
+                        </p>
+                        <mt-button variant="secondary" type="submit" :is-loading="reporting">{{ $t('shopproof.withdrawal.report.download') }}</mt-button>
+                    </form>
+                    <p v-if="reportFailed" role="alert">{{ $t('shopproof.withdrawal.report.failed') }}</p>
+                    <p><small>{{ $t('shopproof.withdrawal.report.notStored') }}</small></p>
+                    <p v-if="proInstalled"><small>{{ $t('shopproof.withdrawal.report.proPro') }} <router-link :to="{ name: 'shopproof.pro.index' }">{{ $t('shopproof.withdrawal.report.proProLink') }}</router-link></small></p>
+                    <p v-else><small>{{ $t('shopproof.withdrawal.report.proFree') }} <a href="https://shopproof.app/pro/" target="_blank" rel="noopener">{{ $t('shopproof.withdrawal.report.proFreeLink') }}</a></small></p>
+                </section>
             </mt-card>
 
             <mt-card
@@ -448,6 +479,7 @@
             </mt-card>
             <shopproof-assistant />
             <shopproof-contact />
+            </template>
         </sw-card-view>
     </template>
 </sw-page>

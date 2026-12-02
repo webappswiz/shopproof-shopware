@@ -30,6 +30,7 @@ final class WithdrawalSubscriber implements EventSubscriberInterface
         private readonly ProofLog $proofLog,
         private readonly ReturnsWebhook $returns,
         private readonly WithdrawalItems $items,
+        private readonly ?WithdrawalFlow $flow = null,
     ) {
     }
 
@@ -64,6 +65,9 @@ final class WithdrawalSubscriber implements EventSubscriberInterface
         } catch (\Throwable $e) {
             $this->logger->error('Shopproof could not queue a withdrawal for the returns tool: ' . $e->getMessage());
         }
+        // The Flow Builder trigger "Withdrawal received" (decision 0058); it logs its own failures.
+        $context = method_exists($event, 'getContext') ? $event->getContext() : null;
+        $this->flow?->received($id, $context instanceof Context ? $context : null);
     }
 
     /**

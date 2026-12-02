@@ -37,6 +37,7 @@ class WithdrawalStatus
         private readonly Connection $connection,
         private readonly LoggerInterface $logger,
         private readonly ?ProofLog $proofLog = null,
+        private readonly ?WithdrawalFlow $flow = null,
     ) {
     }
 
@@ -58,6 +59,10 @@ class WithdrawalStatus
         $this->logProof($id, $state, $source);
         $forward = array_search($state, WithdrawalStore::STATES, true) > array_search($record['status'], WithdrawalStore::STATES, true);
         $emailed = $notify && $forward && $state !== WithdrawalStore::STATES[0] && $this->send($record, $state);
+        // The Flow Builder trigger "Return arrived", once per withdrawal (decision 0058).
+        if ($forward && $state === WithdrawalStore::STATES[1]) {
+            $this->flow?->returnArrived($id);
+        }
 
         return ['changed' => true, 'emailed' => $emailed];
     }

@@ -128,7 +128,23 @@
             "business_company": "Diese Bestellung hat einen Firmennamen.",
             "business_vat": "Diese Bestellung hat eine USt-IdNr.",
             "business_company_vat": "Diese Bestellung hat einen Firmennamen und eine USt-IdNr.",
-            "businessText": "Das Widerrufsrecht gilt für Verbraucher, ein Unternehmen hat es also womöglich nicht. Das beweist aber nicht, dass der Kauf für das Unternehmen war, und in manchen Ländern, etwa in Polen, behalten Einzelunternehmer das Recht für Käufe außerhalb ihres Gewerbes. Prüfen Sie das, bevor Sie ablehnen. Technische Hilfe, keine Rechtsberatung."
+            "businessText": "Das Widerrufsrecht gilt für Verbraucher, ein Unternehmen hat es also womöglich nicht. Das beweist aber nicht, dass der Kauf für das Unternehmen war, und in manchen Ländern, etwa in Polen, behalten Einzelunternehmer das Recht für Käufe außerhalb ihres Gewerbes. Prüfen Sie das, bevor Sie ablehnen. Technische Hilfe, keine Rechtsberatung.",
+            "report": {
+                "title": "Widerrufsbericht (PDF)",
+                "intro": "Ein PDF, das zeigt, wie jeder Widerruf in einem Zeitraum bearbeitet wurde: wann er einging, wann die Ware zurückkam, wann die Erstattung fällig war und wann sie erfolgte. Bewahren Sie es für Ihre Unterlagen auf und prüfen Sie es, bevor Sie es weitergeben.",
+                "from": "Von",
+                "to": "Bis",
+                "daysHelp": "Tage in Ihrer Zeitzone, beide eingeschlossen. Bis zu zwei Jahre.",
+                "people": "Namen und E-Mail-Adressen der Kunden aufnehmen (nur für Ihre eigenen Unterlagen)",
+                "peopleHelp": "Standardmäßig weggelassen, damit Sie den Bericht ohne personenbezogene Daten weitergeben können.",
+                "download": "PDF herunterladen",
+                "notStored": "Das PDF wird beim Klick auf die Schaltfläche erstellt und nicht gespeichert. Technische Hilfe, keine Rechtsberatung.",
+                "failed": "Der Bericht konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+                "proFree": "Brauchen Sie einen Nachweis, dass diese Einträge nachträglich nicht geändert wurden? Dafür gibt es das Nachweispaket in Shopproof Pro.",
+                "proFreeLink": "Mehr zu Shopproof Pro",
+                "proPro": "Um zu zeigen, dass diese Einträge nachträglich nicht geändert wurden, laden Sie das Nachweispaket in Shopproof Pro herunter.",
+                "proProLink": "Shopproof Pro öffnen"
+            }
         },
         "products": {
             "warn": "Prüfen",
@@ -812,6 +828,49 @@
                 "social_proof": "Zeigen die Pop-ups nur echte Bestellungen aus Ihrem Shop, mit echten Zeiten? Erfundene Verkäufe oder Besucherzahlen täuschen Kunden (Regel EU-UC-01).",
                 "reviews": "Bewertungen, die von einem Lieferanten oder einer anderen Website übernommen wurden, dürfen nicht wie Bewertungen Ihrer eigenen Käufer aussehen, und der Shop muss sagen, ob und wie er Bewertungen prüft (Regel EU-UC-02)."
             }
+        },
+        "essentials": {
+            "title": "Shop startklar machen",
+            "intro": "Shopproof hat Ihre Shop-Einstellungen und Produkte gelesen. Ein Klick schaltet alles unten ein, jeweils an der Stelle, an der Shops es üblicherweise zeigen. Mit einem Klick können Sie es rückgängig machen.",
+            "introNothing": "Alles, was Shopproof für Sie einschalten kann, ist schon an.",
+            "item": {
+                "button": {
+                    "title": "Widerrufsbutton",
+                    "where": "Shopwares eigener Widerrufsbutton in der Fußzeile jeder Storefront, mit der Seite mit dem Widerrufsformular, die Shopware mitbringt."
+                },
+                "rules": {
+                    "title": "Regeln aktuell halten",
+                    "where": "Shopproof prüft einmal am Tag, ob es neue Regeln gibt."
+                }
+            },
+            "rulesNote": "Die tägliche Regelprüfung sendet keine Shop-, Kunden- oder Bestelldaten. Sie können sie in den Plugin-Einstellungen ausschalten (Regel-Updates).",
+            "after": "Danach etwa zwei Minuten: Shopproof prüft Ihre Seiten, und Sie beantworten, wer Ihre Produkte herstellt, und bis zu zwei Fragen, die nur Sie kennen.",
+            "button": "Das Wichtigste einschalten",
+            "continue": "Weiter",
+            "failed": "Das hat nicht geklappt. Laden Sie die Seite neu, um die aktuellen Einstellungen zu sehen.",
+            "showAll": "Alle Schritte und Einstellungen zeigen",
+            "note": "Entscheidungen, die nur Sie treffen können, etwa eine längere Widerrufsfrist oder Ihre Angabe zur Streitbeilegung, werden nie für Sie eingeschaltet. Ein Verkaufskanal mit eigenem Wert für eine Einstellung behält ihn. Technische Hilfe, keine Rechtsberatung.",
+            "undone": "Rückgängig gemacht. Die Einstellungen sind wieder wie vor dem Klick.",
+            "leftTitle": "Was noch bei Ihnen liegt",
+            "done": "Erledigt: Shopproof hat {count} Sache eingeschaltet. | Erledigt: Shopproof hat {count} Sachen eingeschaltet.",
+            "doneNothing": "Erledigt: Alles, was Shopproof einschalten kann, war schon an.",
+            "undo": "Rückgängig machen",
+            "makerTitle": "Wer stellt Ihre Produkte her?",
+            "makerText": "Jede Produktseite muss den Hersteller mit Post- und E-Mail-Adresse nennen. Wenn Sie selbst herstellen, zeigt Shopproof: {details}",
+            "makerOwn": "Wir stellen sie selbst her",
+            "makerOther": "Eine andere Firma stellt sie her",
+            "maker_saved": "Gespeichert. Ihr Shop ist Hersteller jedes Produkts, das keinen anderen Hersteller hat. Ändern Sie das in den Plugin-Einstellungen unter Produktsicherheit (GPSR).",
+            "maker_failed": "Die Angaben konnten nicht gespeichert werden. Bitte versuchen Sie es erneut."
+        }
+    },
+    "sw-flow": {
+        "triggers": {
+            "shopproof": "Shopproof",
+            "withdrawal": "Widerruf",
+            "received": "Eingegangen",
+            "returnArrived": "Rücksendung angekommen",
+            "refundDeadlineSoon": "Erstattungsfrist bald",
+            "refundOverdue": "Erstattung überfällig"
         }
     }
 }

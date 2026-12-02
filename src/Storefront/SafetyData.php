@@ -21,8 +21,8 @@ final class SafetyData
         'responsible_name', 'responsible_address', 'responsible_email', 'responsible_url',
     ];
 
-    /** Fields set only per product. */
-    public const PRODUCT_FIELDS = ['identifiers', 'warnings', 'data_info', 'data_info_url'];
+    /** Fields set only per product. eudr_reference is a record for the shop (rule EU-DF-01), never shown. */
+    public const PRODUCT_FIELDS = ['identifiers', 'warnings', 'data_info', 'data_info_url', 'eudr_reference'];
 
     /** Party fields a Shopware manufacturer can carry. Its name comes from the manufacturer itself. */
     public const MANUFACTURER_FIELDS = [
@@ -59,7 +59,9 @@ final class SafetyData
      *     identifiers: list<array{label: string, value: string}>,
      *     warnings: string,
      *     dataInfo: array{text: string, url: string}|null
-     * }|null null when there is no manufacturer name, because the block would not be complete
+     * }|null without a manufacturer name the block would not be complete, so it holds only the
+     *     connected product data notice (rule EU-DA-01), which stands on its own; null when that is
+     *     empty too
      */
     public static function resolve(?array $productFields, ?string $manufacturerName, ?array $manufacturerFields, array $defaults): ?array
     {
@@ -70,7 +72,15 @@ final class SafetyData
 
         $name = self::first([$product['manufacturer_name'], $shopware['manufacturer_name'], $default['manufacturer_name']]);
         if ($name === '') {
-            return null;
+            $dataInfo = self::dataInfo($productFields);
+
+            return $dataInfo === null ? null : [
+                'manufacturer' => null,
+                'responsiblePerson' => null,
+                'identifiers' => [],
+                'warnings' => '',
+                'dataInfo' => $dataInfo,
+            ];
         }
         $isShopware = $shopware['manufacturer_name'] !== '' && self::sameName($name, $shopware['manufacturer_name']);
         $isDefault = $default['manufacturer_name'] !== '' && self::sameName($name, $default['manufacturer_name']);

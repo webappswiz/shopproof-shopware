@@ -154,6 +154,19 @@ class ShopproofRulesService extends ApiService {
             .then((response) => ApiService.handleResponse(response));
     }
 
+    /** "Switch on the essentials" (decision 0057): the server reads the shop's facts again. */
+    applyEssentials() {
+        return this.httpClient
+            .post(`${this.getApiBasePath()}/essentials/apply`, {}, { headers: this.getBasicHeaders() })
+            .then((response) => ApiService.handleResponse(response));
+    }
+
+    undoEssentials() {
+        return this.httpClient
+            .post(`${this.getApiBasePath()}/essentials/undo`, {}, { headers: this.getBasicHeaders() })
+            .then((response) => ApiService.handleResponse(response));
+    }
+
     /** Ready-made answers: saves the ticked ones that are still offered. */
     applyAnswers(keys) {
         return this.httpClient
@@ -224,6 +237,20 @@ class ShopproofRulesService extends ApiService {
             .get(`${this.getApiBasePath()}/withdrawals/csv`, {
                 headers: this.getBasicHeaders(),
                 params: { lang },
+                responseType: 'blob',
+            })
+            .then((response) => response.data);
+    }
+
+    /**
+     * The free withdrawal report PDF for a period (decision 0059), in the admin's language, days in
+     * the admin user's time zone. Names and email addresses only when people is true.
+     */
+    downloadWithdrawalReport({ from, to, people, lang }) {
+        return this.httpClient
+            .get(`${this.getApiBasePath()}/withdrawals/report`, {
+                headers: this.getBasicHeaders(),
+                params: { from, to, people: people ? '1' : '0', lang, timezone: ShopproofRulesService.timeZone() },
                 responseType: 'blob',
             })
             .then((response) => response.data);

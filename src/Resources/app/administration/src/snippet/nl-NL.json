@@ -128,7 +128,23 @@
             "business_company": "Deze bestelling heeft een bedrijfsnaam.",
             "business_vat": "Deze bestelling heeft een btw-nummer.",
             "business_company_vat": "Deze bestelling heeft een bedrijfsnaam en een btw-nummer.",
-            "businessText": "Het herroepingsrecht geldt voor consumenten, dus een zakelijke klant heeft het misschien niet. Maar dat bewijst niet dat de aankoop voor het bedrijf was, en in sommige landen, zoals Polen, houden eenmanszaken het recht voor aankopen buiten hun bedrijf of beroep. Controleer dit voordat u weigert. Technische hulp, geen juridisch advies."
+            "businessText": "Het herroepingsrecht geldt voor consumenten, dus een zakelijke klant heeft het misschien niet. Maar dat bewijst niet dat de aankoop voor het bedrijf was, en in sommige landen, zoals Polen, houden eenmanszaken het recht voor aankopen buiten hun bedrijf of beroep. Controleer dit voordat u weigert. Technische hulp, geen juridisch advies.",
+            "report": {
+                "title": "Herroepingsrapport (PDF)",
+                "intro": "Een pdf die laat zien hoe elke herroeping in een periode is afgehandeld: wanneer ze binnenkwam, wanneer de goederen terugkwamen, wanneer de terugbetaling verviel en wanneer die werd gedaan. Bewaar het voor uw administratie en controleer het voordat u het deelt.",
+                "from": "Van",
+                "to": "Tot en met",
+                "daysHelp": "Dagen in uw tijdzone, beide inbegrepen. Tot twee jaar.",
+                "people": "Namen en e-mailadressen van klanten toevoegen (alleen voor uw eigen administratie)",
+                "peopleHelp": "Standaard weggelaten, zodat u het rapport zonder persoonsgegevens kunt delen.",
+                "download": "Pdf downloaden",
+                "notStored": "De pdf wordt gemaakt wanneer u op de knop drukt en wordt niet opgeslagen. Technische hulp, geen juridisch advies.",
+                "failed": "Het rapport kon niet worden gemaakt. Probeer het opnieuw.",
+                "proFree": "Wilt u kunnen aantonen dat deze gegevens achteraf niet zijn gewijzigd? Daarvoor is het bewijspakket in Shopproof Pro.",
+                "proFreeLink": "Over Shopproof Pro",
+                "proPro": "Om te laten zien dat deze gegevens achteraf niet zijn gewijzigd, downloadt u het bewijspakket in Shopproof Pro.",
+                "proProLink": "Shopproof Pro openen"
+            }
         },
         "products": {
             "warn": "Controleren",
@@ -812,6 +828,49 @@
                 "social_proof": "Tonen de pop-ups alleen echte bestellingen uit uw winkel, met echte tijden? Verzonnen verkopen of bezoekersaantallen misleiden klanten (regel EU-UC-01).",
                 "reviews": "Reviews die van een leverancier of een andere site zijn overgenomen, mogen er niet uitzien als reviews van uw eigen kopers, en de winkel moet zeggen of en hoe hij reviews controleert (regel EU-UC-02)."
             }
+        },
+        "essentials": {
+            "title": "Maak uw winkel klaar",
+            "intro": "Shopproof heeft de instellingen en producten van uw winkel gelezen. Eén klik zet alles hieronder aan, elk op de plek waar winkels het gewoonlijk tonen. U kunt het met één klik ongedaan maken.",
+            "introNothing": "Alles wat Shopproof voor u kan aanzetten, staat al aan.",
+            "item": {
+                "button": {
+                    "title": "Herroepingsknop",
+                    "where": "De eigen herroepingsknop van Shopware in de voettekst van elke storefront, met de pagina met het herroepingsformulier die Shopware meelevert."
+                },
+                "rules": {
+                    "title": "Regels actueel gehouden",
+                    "where": "Shopproof kijkt één keer per dag of er nieuwe regels zijn."
+                }
+            },
+            "rulesNote": "De dagelijkse regelcontrole stuurt geen winkel-, klant- of bestelgegevens. U kunt hem uitzetten in de plugininstellingen (Regelupdates).",
+            "after": "Daarna ongeveer twee minuten: Shopproof controleert uw pagina's, en u geeft aan wie uw producten maakt en beantwoordt hoogstens twee vragen die alleen u weet.",
+            "button": "Zet het belangrijkste aan",
+            "continue": "Verder",
+            "failed": "Dat is niet gelukt. Laad de pagina opnieuw om de huidige instellingen te zien.",
+            "showAll": "Alle stappen en instellingen tonen",
+            "note": "Keuzes die alleen u kunt maken, zoals een langere herroepingstermijn of uw verklaring over geschillenbeslechting, worden nooit voor u aangezet. Een verkoopkanaal met een eigen waarde voor een instelling houdt die. Technische hulp, geen juridisch advies.",
+            "undone": "Ongedaan gemaakt. De instellingen zijn weer zoals voor de klik.",
+            "leftTitle": "Wat u nog moet doen",
+            "done": "Klaar: Shopproof heeft {count} ding aangezet. | Klaar: Shopproof heeft {count} dingen aangezet.",
+            "doneNothing": "Klaar: alles wat Shopproof kan aanzetten, stond al aan.",
+            "undo": "Ongedaan maken",
+            "makerTitle": "Wie maakt uw producten?",
+            "makerText": "Elke productpagina moet de fabrikant noemen met een post- en een e-mailadres. Als u ze zelf maakt, toont Shopproof: {details}",
+            "makerOwn": "Wij maken ze zelf",
+            "makerOther": "Een ander bedrijf maakt ze",
+            "maker_saved": "Opgeslagen. Uw winkel is de fabrikant van elk product zonder andere fabrikant. Wijzig dit in de plugininstellingen onder Productveiligheid (GPSR).",
+            "maker_failed": "De gegevens konden niet worden opgeslagen. Probeer het opnieuw."
+        }
+    },
+    "sw-flow": {
+        "triggers": {
+            "shopproof": "Shopproof",
+            "withdrawal": "Herroeping",
+            "received": "Ontvangen",
+            "returnArrived": "Retour aangekomen",
+            "refundDeadlineSoon": "Terugbetaaltermijn bijna voorbij",
+            "refundOverdue": "Terugbetaling te laat"
         }
     }
 }

@@ -227,9 +227,12 @@ export function createRunner({
         continue;
       }
       await settle(win, settleMs);
+      // Leaving the page removes the frame while it settles; its document has no window then.
+      if (destroyed) return;
       p.desktop = summarise(run(d, p));
       sizeFrame(sweeper, "phone");
       await settle(win, 150);
+      if (destroyed) return;
       p.phone = summarise(run(d, p));
       p.status = worst(p.desktop.status, p.phone.status);
       emit();

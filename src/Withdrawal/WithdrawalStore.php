@@ -285,6 +285,43 @@ class WithdrawalStore
         ) > 0;
     }
 
+    /** The columns that record each Flow Builder event sent once (decision 0058). */
+    public const FLOW_COLUMNS = ['flow_return_at', 'flow_soon_at', 'flow_overdue_at'];
+
+    /**
+     * Claims a withdrawal for one Flow Builder event: true for the one call that set the time,
+     * false when it was already set (or the record is missing), so an event is sent only once.
+     */
+    public function claimFlow(string $id, string $column): bool
+    {
+        if (!\in_array($column, self::FLOW_COLUMNS, true) || !Uuid::isValid($id)) {
+            return false;
+        }
+        $now = (new \DateTimeImmutable('now', new \DateTimeZone('UTC')))->format(Defaults::STORAGE_DATE_TIME_FORMAT);
+
+        return (int) $this->connection->executeStatement(
+            'UPDATE ' . self::TABLE . ' SET `' . $column . '` = :now WHERE id = :id AND `' . $column . '` IS NULL',
+            ['now' => $now, 'id' => Uuid::fromHexToBytes($id)]
+        ) > 0;
+    }
+
+    /**
+     * Ids of withdrawals not yet sent to Flow Builder as overdue, with no refund marked, newest
+     * first (at most 500): the ones the daily deadline check reads.
+     *
+     * @return list<string>
+     */
+    public function flowOpen(): array
+    {
+        $ids = $this->connection->fetchFirstColumn(
+            'SELECT LOWER(HEX(id)) FROM ' . self::TABLE . '
+             WHERE refund_sent_at IS NULL AND flow_overdue_at IS NULL AND order_id IS NOT NULL
+             ORDER BY submitted_at DESC LIMIT 500'
+        );
+
+        return array_values(array_filter(array_map(self::str(...), $ids), static fn (string $id): bool => Uuid::isValid($id)));
+    }
+
     /**
      * The day the goods arrived, as the merchant entered it ('' clears it).
      */
