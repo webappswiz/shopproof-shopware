@@ -28,7 +28,7 @@ export default Shopware.Component.wrapComponentConfig({
 
     inject: ['shopproofRulesService'],
 
-    emits: ['mode', 'placement'],
+    emits: ['mode', 'placement', 'setup-done'],
 
     props: {
         rules: {
@@ -143,6 +143,10 @@ export default Shopware.Component.wrapComponentConfig({
 
         placementWanted(value) {
             this.$emit('placement', value);
+        },
+
+        setupDone(value) {
+            this.$emit('setup-done', value);
         },
     },
 

@@ -861,6 +861,24 @@
             "makerOther": "Li produce un'altra azienda",
             "maker_saved": "Salvato. Il Suo negozio è il fabbricante di ogni prodotto che non ha un altro fabbricante. Lo modifichi nelle impostazioni del plugin in Sicurezza dei prodotti (GPSR).",
             "maker_failed": "Non è stato possibile salvare i dati. Riprovi."
+        },
+        "found": {
+            "title": "Una domanda veloce: come ha trovato Shopproof?",
+            "intro": "La risposta è facoltativa. Ci mostra dove i negozianti trovano un plugin gratuito. Invia risposta comunica a shopproof.app solo la risposta scelta e che arriva da Shopware. Non viene inviato nulla sul negozio, sugli ordini o sui clienti.",
+            "send": "Invia risposta",
+            "never": "Non chiedere più",
+            "thanks": "Grazie. La risposta è stata inviata a shopproof.app.",
+            "failed": "Il negozio non ha raggiunto shopproof.app, quindi non è stato inviato nulla. Può riprovare più tardi.",
+            "notSaved": "Non è stato possibile salvare la sua scelta. Riprovi.",
+            "answer": {
+                "listing": "Una ricerca sul web, per esempio su Google",
+                "agency": "La mia agenzia o il mio sviluppatore web",
+                "deadlinepage": "Una guida su shopproof.app",
+                "community": "Un post in un forum, in un gruppo o sui social",
+                "press": "Un articolo o una newsletter",
+                "mcp": "Un assistente IA come ChatGPT o Claude",
+                "other": "Altrove"
+            }
         }
     },
     "sw-flow": {

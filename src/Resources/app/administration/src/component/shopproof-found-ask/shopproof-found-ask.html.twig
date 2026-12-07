@@ -1,0 +1,38 @@
+{% block shopproof_found_ask %}
+<mt-card
+    v-if="shown"
+    class="shopproof-found-ask"
+    position-identifier="shopproof-overview-found-ask"
+    :title="$t('shopproof.found.title')"
+>
+    <div v-if="result === 'sent'" class="shopproof-found-ask__notice is-success" role="status">
+        {{ $t('shopproof.found.thanks') }}
+    </div>
+    <form v-else @submit.prevent="press('send')">
+        <div v-if="result === 'failed'" class="shopproof-found-ask__notice is-error" role="alert">
+            {{ $t('shopproof.found.failed') }}
+        </div>
+        <div v-if="result === 'notSaved'" class="shopproof-found-ask__notice is-error" role="alert">
+            {{ $t('shopproof.found.notSaved') }}
+        </div>
+        <fieldset>
+            <legend class="shopproof-found-ask__sr">{{ $t('shopproof.found.title') }}</legend>
+            <p>{{ $t('shopproof.found.intro') }}</p>
+            <p v-for="key in answers" :key="key">
+                <label>
+                    <input v-model="answer" type="radio" name="shopproof-found" :value="key">
+                    {{ label(key) }}
+                </label>
+            </p>
+        </fieldset>
+        <p>
+            <mt-button variant="primary" type="submit" :disabled="!answer || sending" :is-loading="sending">
+                {{ $t('shopproof.found.send') }}
+            </mt-button>
+            <mt-button variant="secondary" :disabled="sending" @click="press('never')">
+                {{ $t('shopproof.found.never') }}
+            </mt-button>
+        </p>
+    </form>
+</mt-card>
+{% endblock %}

@@ -19,10 +19,12 @@ use Shopproof\Compliance\Command\SettingsExportCommand;
 use Shopproof\Compliance\Command\SettingsImportCommand;
 use Shopproof\Compliance\Command\SetupCheckCommand;
 use Shopproof\Compliance\Controller\ContactController;
+use Shopproof\Compliance\Controller\FoundController;
 use Shopproof\Compliance\Controller\GreenClaimsController;
 use Shopproof\Compliance\Controller\SalesTacticsController;
 use Shopproof\Compliance\Controller\MarketplaceController;
 use Shopproof\Compliance\Controller\OverviewController;
+use Shopproof\Compliance\Support\FoundAsk;
 use Shopproof\Compliance\Support\SupportMessage;
 use Shopproof\Compliance\Controller\PlacementController;
 use Shopproof\Compliance\Controller\ProofLogController;
@@ -393,6 +395,14 @@ return static function (ContainerConfigurator $container): void {
         ->arg('$version', \is_array($composer) && \is_string($composer['version'] ?? null) ? $composer['version'] : '')
         ->arg('$shopwareVersion', '%kernel.shopware_version%')
         ->arg('$bundles', '%kernel.bundles%')
+        ->call('setContainer', [service('service_container')]);
+
+    // "How did you find Shopproof?": sends only the answer, only on Send answer.
+    $services->set(FoundAsk::class)
+        ->arg('$client', service('shopproof.http_client'));
+
+    $services->set(FoundController::class)
+        ->public()
         ->call('setContainer', [service('service_container')]);
 
     $services->set(ReturnsWebhookHandler::class)

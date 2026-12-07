@@ -1,0 +1,9 @@
+.shopproof-found-ask {
+    fieldset { border: 0; margin: 0; padding: 0; }
+    fieldset p { margin: 0 0 8px; }
+    label { cursor: pointer; }
+    &__notice { padding: 8px 12px; border-radius: 4px; margin: 12px 0; }
+    &__notice.is-success { background: #e8f5ee; color: #0b5c2e; }
+    &__notice.is-error { background: #fdecea; color: #8a1c14; }
+    &__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

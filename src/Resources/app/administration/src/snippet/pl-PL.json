@@ -861,6 +861,24 @@
             "makerOther": "Wytwarza je inna firma",
             "maker_saved": "Zapisano. Twój sklep jest producentem każdego produktu, który nie ma innego producenta. Zmienisz to w ustawieniach wtyczki w sekcji Bezpieczeństwo produktów (GPSR).",
             "maker_failed": "Nie udało się zapisać danych. Spróbuj ponownie."
+        },
+        "found": {
+            "title": "Krótkie pytanie: skąd wiesz o Shopproof?",
+            "intro": "To pytanie jest dobrowolne. Twoja odpowiedź pokazuje nam, gdzie właściciele sklepów znajdują darmową wtyczkę. Wyślij odpowiedź przekazuje shopproof.app tylko wybraną odpowiedź i informację, że pochodzi z Shopware. Nic o Twoim sklepie, zamówieniach ani klientach nie jest wysyłane.",
+            "send": "Wyślij odpowiedź",
+            "never": "Nie pytaj więcej",
+            "thanks": "Dziękujemy. Twoja odpowiedź została wysłana do shopproof.app.",
+            "failed": "Twój sklep nie mógł połączyć się z shopproof.app, więc nic nie zostało wysłane. Możesz spróbować później.",
+            "notSaved": "Nie udało się zapisać wyboru. Spróbuj ponownie.",
+            "answer": {
+                "listing": "Wyszukiwanie w internecie, na przykład w Google",
+                "agency": "Moja agencja lub twórca stron",
+                "deadlinepage": "Poradnik na shopproof.app",
+                "community": "Wpis na forum, w grupie lub w mediach społecznościowych",
+                "press": "Artykuł lub newsletter",
+                "mcp": "Asystent AI, taki jak ChatGPT lub Claude",
+                "other": "Gdzie indziej"
+            }
         }
     },
     "sw-flow": {

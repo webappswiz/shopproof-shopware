@@ -20,7 +20,10 @@
                 </mt-button>
             </div>
 
-            <shopproof-setup-overview ref="setup" :rules="overview && overview.rules ? overview.rules : []" @mode="mode = $event" @placement="placementWanted = $event" />
+            <shopproof-setup-overview ref="setup" :rules="overview && overview.rules ? overview.rules : []" @mode="mode = $event" @placement="placementWanted = $event" @setup-done="setupDone = $event" />
+
+            <!-- Optional "How did you find Shopproof?", only once setup is done. -->
+            <shopproof-found-ask v-if="setupDone" />
 
             <!-- After "Switch on the essentials", the link check runs here (decision 0057). -->
             <shopproof-placement v-if="mode === 'next' && placementWanted && check && check.supported" @checked="onPlacementChecked" />

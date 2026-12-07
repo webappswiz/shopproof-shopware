@@ -281,6 +281,18 @@ class ShopproofRulesService extends ApiService {
             .then((response) => ApiService.handleResponse(response));
     }
 
+    getFoundAsk() {
+        return this.httpClient
+            .get(`${this.getApiBasePath()}/found`, { headers: this.getBasicHeaders() })
+            .then((response) => ApiService.handleResponse(response));
+    }
+
+    sendFoundAsk(data) {
+        return this.httpClient
+            .post(`${this.getApiBasePath()}/found`, data, { headers: this.getBasicHeaders() })
+            .then((response) => ApiService.handleResponse(response));
+    }
+
     sendReturnsTest() {
         return this.httpClient
             .post(`${this.getApiBasePath()}/returns/test`, {}, { headers: this.getBasicHeaders() })

@@ -861,6 +861,24 @@
             "makerOther": "Een ander bedrijf maakt ze",
             "maker_saved": "Opgeslagen. Uw winkel is de fabrikant van elk product zonder andere fabrikant. Wijzig dit in de plugininstellingen onder Productveiligheid (GPSR).",
             "maker_failed": "De gegevens konden niet worden opgeslagen. Probeer het opnieuw."
+        },
+        "found": {
+            "title": "Een korte vraag: hoe heeft u Shopproof gevonden?",
+            "intro": "Deze vraag is vrijwillig. Uw antwoord laat ons zien waar winkeliers een gratis plug-in vinden. Antwoord verzenden vertelt shopproof.app alleen het gekozen antwoord en dat het van Shopware komt. Er wordt niets over uw winkel, uw bestellingen of uw klanten verzonden.",
+            "send": "Antwoord verzenden",
+            "never": "Niet meer vragen",
+            "thanks": "Bedankt. Uw antwoord is naar shopproof.app verzonden.",
+            "failed": "Uw winkel kon shopproof.app niet bereiken, dus er is niets verzonden. U kunt het later opnieuw proberen.",
+            "notSaved": "Uw keuze kon niet worden opgeslagen. Probeer het opnieuw.",
+            "answer": {
+                "listing": "Een zoekopdracht op het web, bijvoorbeeld via Google",
+                "agency": "Mijn bureau of webontwikkelaar",
+                "deadlinepage": "Een gids op shopproof.app",
+                "community": "Een bericht in een forum, groep of op sociale media",
+                "press": "Een nieuwsartikel of nieuwsbrief",
+                "mcp": "Een AI-assistent zoals ChatGPT of Claude",
+                "other": "Ergens anders"
+            }
         }
     },
     "sw-flow": {

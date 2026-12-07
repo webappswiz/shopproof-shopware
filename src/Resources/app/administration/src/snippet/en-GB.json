@@ -861,6 +861,24 @@
             "makerOther": "Another company makes them",
             "maker_saved": "Saved. Your shop is the manufacturer of every product that has no other maker. Change it in the plugin settings under Product safety (GPSR).",
             "maker_failed": "The details could not be saved. Please try again."
+        },
+        "found": {
+            "title": "One quick question: how did you find Shopproof?",
+            "intro": "This is optional. Your answer shows us which places help shop owners find a free plugin. Send answer tells shopproof.app only the answer you pick and that it came from Shopware. Nothing about your shop, your orders or your customers is sent.",
+            "send": "Send answer",
+            "never": "Do not ask",
+            "thanks": "Thank you. Your answer was sent to shopproof.app.",
+            "failed": "Your shop could not reach shopproof.app, so nothing was sent. You can try again later.",
+            "notSaved": "Your choice could not be saved. Please try again.",
+            "answer": {
+                "listing": "A web search, for example on Google",
+                "agency": "My agency or web developer",
+                "deadlinepage": "A guide on shopproof.app",
+                "community": "A forum, group or social media post",
+                "press": "A news article or newsletter",
+                "mcp": "An AI assistant such as ChatGPT or Claude",
+                "other": "Somewhere else"
+            }
         }
     },
     "sw-flow": {

@@ -15,6 +15,7 @@ export default Shopware.Component.wrapComponentConfig({
         return {
             // Set by the setup overview: "first", "next" or "full" (decision 0057).
             mode: '',
+            setupDone: false,
             placementWanted: false,
             isLoading: true,
             failed: false,
