@@ -760,7 +760,8 @@
             "error": {
                 "save": "Die Schalter konnten nicht gespeichert werden. Versuchen Sie es noch einmal.",
                 "key": "Der Schlüssel konnte nicht erstellt werden. Speichern Sie die Schalter mit dem ersten eingeschaltet und versuchen Sie es dann noch einmal.",
-                "remove": "Der Schlüssel konnte nicht entfernt werden. Versuchen Sie es noch einmal."
+                "remove": "Der Schlüssel konnte nicht entfernt werden. Versuchen Sie es noch einmal.",
+                "removeApp": "Die KI-App konnte nicht entfernt werden. Bitte versuchen Sie es erneut."
             },
             "keysTitle": "Verbindungsschlüssel",
             "copyNow": "Kopieren Sie das jetzt. Es wird nur einmal angezeigt.",
@@ -787,7 +788,22 @@
             "undone": "Rückgängig gemacht. Die Einstellungen sind wieder wie vor dieser Änderung.",
             "undoneKept": "Rückgängig gemacht. Einstellungen, die seitdem jemand geändert hat, bleiben, wie sie sind.",
             "undoFailed": "Diese Änderung konnte nicht rückgängig gemacht werden. Vielleicht wurde sie schon rückgängig gemacht.",
-            "notLegalAdvice": "Technische Hilfe, keine Rechtsberatung. Shopproof bezeichnet einen Shop nie als rechtskonform."
+            "notLegalAdvice": "Technische Hilfe, keine Rechtsberatung. Shopproof bezeichnet einen Shop nie als rechtskonform.",
+            "connectTitle": "Claude oder ChatGPT verbinden",
+            "noApps": "Noch ist keine KI-App verbunden.",
+            "appName": "KI-App (selbst gewählter Name)",
+            "connected": "Verbunden",
+            "removeApp": "{name} entfernen",
+            "copyAddress": "Adresse kopieren",
+            "callsTitle": "Letzte Aufrufe des Assistenten",
+            "noCalls": "Noch keine Aufrufe.",
+            "callApp": "KI-App",
+            "tool": "Werkzeug",
+            "outcome": "Ergebnis",
+            "worked": "Geklappt",
+            "connectionKey": "Verbindungsschlüssel",
+            "callsIntro": "Was verbundene KI-Apps bei Shopproof angefragt haben und ob es geklappt hat. Gespeichert werden nur der Name des Werkzeugs, das Ergebnis und der Fehler, nie das Eingegebene. Wenn etwas immer wieder fehlschlägt, hilft uns diese Liste bei der Behebung.",
+            "connectHow": "Fügen Sie diese Adresse als Connector in Ihrer KI-App hinzu. In Claude: Customize > Connectors > Add custom connector. In ChatGPT im Web: Plugins > + > Add custom MCP server, mit OAuth. Ihre App öffnet dann diese Administration, wo Sie sich anmelden und auf Erlauben klicken. Kein Schlüssel und keine Konfigurationsdatei nötig."
         },
         "quietEmail": {
             "subject": "{count} Sache in {shop} braucht Sie | {count} Sachen in {shop} brauchen Sie",
@@ -879,6 +895,19 @@
                 "mcp": "Ein KI-Assistent wie ChatGPT oder Claude",
                 "other": "Woanders"
             }
+        },
+        "connect": {
+            "title": "KI-App verbinden",
+            "asks": "„{name}“ (Rückkehr zu {host}) möchte Shopproof in diesem Shop über die KI-Assistent-Verbindung nutzen.",
+            "trust": "Den Namen hat sich die App selbst gegeben. Erlauben Sie den Zugriff nur, wenn Sie dies gerade selbst in Ihrer KI-App gestartet haben.",
+            "allow": "Erlauben",
+            "deny": "Nicht erlauben",
+            "what": "Die App kann Ihre Shopproof-Einrichtung prüfen und Fragen zu Widerrufen und zum Nachweisprotokoll beantworten. Was sie liest, geht an diesen KI-Dienst, zu dessen Bedingungen. Sie ändert nie Bestellungen, Kunden oder Widerrufe, versendet keine E-Mails und löscht nichts. Änderungen an Shopproof-Einstellungen werden Ihnen zuerst gezeigt, im Nachweisprotokoll festgehalten und lassen sich rückgängig machen.",
+            "switchesTitle": "Was die App darf",
+            "later": "Diese beiden Schalter gelten für jede verbundene KI-App. Sie können sie jederzeit ändern oder die App entfernen, auf der Shopproof-Seite unter KI-Assistent.",
+            "leaving": "Sie werden zu Ihrer KI-App zurückgebracht.",
+            "expired": "Diese Anmeldeanfrage ist abgelaufen oder wurde schon beantwortet. Starten Sie die Verbindung erneut in Ihrer KI-App.",
+            "sendFailed": "Ihre Antwort konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
         }
     },
     "sw-flow": {

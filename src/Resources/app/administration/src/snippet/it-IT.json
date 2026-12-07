@@ -760,7 +760,8 @@
             "error": {
                 "save": "Non è stato possibile salvare gli interruttori. Riprovi.",
                 "key": "Non è stato possibile creare la chiave. Salvi gli interruttori con il primo attivo, poi riprovi.",
-                "remove": "Non è stato possibile rimuovere la chiave. Riprovi."
+                "remove": "Non è stato possibile rimuovere la chiave. Riprovi.",
+                "removeApp": "Non è stato possibile rimuovere l'app IA. Riprova."
             },
             "keysTitle": "Chiavi di collegamento",
             "copyNow": "Copi questo adesso. Viene mostrato una sola volta.",
@@ -787,7 +788,22 @@
             "undone": "Annullata. Le impostazioni sono tornate come prima di questa modifica.",
             "undoneKept": "Annullata. Le impostazioni che qualcuno ha cambiato nel frattempo restano come sono.",
             "undoFailed": "Non è stato possibile annullare questa modifica. Forse è già stata annullata.",
-            "notLegalAdvice": "Aiuto tecnico, non consulenza legale. Shopproof non definisce mai un negozio conforme."
+            "notLegalAdvice": "Aiuto tecnico, non consulenza legale. Shopproof non definisce mai un negozio conforme.",
+            "connectTitle": "Collega Claude o ChatGPT",
+            "noApps": "Nessuna app di IA è ancora collegata.",
+            "appName": "App di IA (nome scelto da lei)",
+            "connected": "Collegata",
+            "removeApp": "Rimuovi {name}",
+            "copyAddress": "Copia l'indirizzo",
+            "callsTitle": "Ultime chiamate dell'assistente",
+            "noCalls": "Nessuna chiamata finora.",
+            "callApp": "App di IA",
+            "tool": "Strumento",
+            "outcome": "Esito",
+            "worked": "Riuscita",
+            "connectionKey": "Chiave di connessione",
+            "callsIntro": "Cosa hanno chiesto a Shopproof le app di IA collegate e se ha funzionato. Si conservano solo il nome dello strumento, l'esito e l'errore, mai ciò che è stato digitato. Se qualcosa continua a fallire, inviarci questo elenco ci aiuta a correggerlo.",
+            "connectHow": "Aggiungi questo indirizzo come connettore nella tua app IA. In Claude: Customize > Connectors > Add custom connector. In ChatGPT sul web: Plugins > + > Add custom MCP server, con OAuth. L'app apre poi questa amministrazione, dove accedi e premi Consenti. Nessuna chiave o file di configurazione necessario."
         },
         "quietEmail": {
             "subject": "{count} cosa in {shop} richiede il suo intervento | {count} cose in {shop} richiedono il suo intervento",
@@ -879,6 +895,19 @@
                 "mcp": "Un assistente IA come ChatGPT o Claude",
                 "other": "Altrove"
             }
+        },
+        "connect": {
+            "title": "Collega un'app di IA",
+            "asks": "«{name}» (ritorno a {host}) chiede di usare Shopproof in questo negozio tramite la connessione dell'assistente IA.",
+            "trust": "Il nome è quello che l'app si è data da sola. Consenta solo se ha appena avviato Lei stesso questa richiesta dalla Sua app di IA.",
+            "allow": "Consenti",
+            "deny": "Non consentire",
+            "what": "L'app può controllare la configurazione di Shopproof e rispondere a domande sui recessi e sul registro delle prove. Ciò che legge viene inviato a quel servizio di IA, secondo i suoi termini. Non modifica mai ordini, clienti o recessi, non invia mai email e non elimina nulla. Le modifiche alle impostazioni di Shopproof ti vengono mostrate prima, registrate nel registro delle prove e possono essere annullate.",
+            "switchesTitle": "Cosa può fare l'app",
+            "later": "Questi due interruttori valgono per ogni app IA collegata. Puoi cambiarli o rimuovere l'app in qualsiasi momento nella pagina Shopproof, sotto Assistente IA.",
+            "leaving": "Ti riportiamo alla tua app IA.",
+            "expired": "Questa richiesta di accesso è scaduta o ha già ricevuto risposta. Avvia di nuovo il collegamento dalla tua app IA.",
+            "sendFailed": "Non è stato possibile salvare la tua risposta. Riprova."
         }
     },
     "sw-flow": {

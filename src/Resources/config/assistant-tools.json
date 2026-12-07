@@ -11,6 +11,19 @@
       "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
     },
     {
+      "name": "plan_setup",
+      "kind": "read",
+      "title": "Plan the setup",
+      "description": "A short numbered setup plan for this shop, built from its own state: each step has a status (todo, done, failed, needs_owner), the tool and arguments to run it, and the reason. Use it when the owner asks to set up Shopproof. Show the plan and get a yes first, then go step by step through preview_change and apply_change. Call it again at any time to resume: finished steps show done and a failed step shows why. Technical help, not legal advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "restart": { "type": "boolean", "description": "Start a new plan instead of continuing the kept one." }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "list_settings",
       "kind": "read",
       "title": "List settings",

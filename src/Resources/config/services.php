@@ -23,6 +23,7 @@ use Shopproof\Compliance\Controller\FoundController;
 use Shopproof\Compliance\Controller\GreenClaimsController;
 use Shopproof\Compliance\Controller\SalesTacticsController;
 use Shopproof\Compliance\Controller\MarketplaceController;
+use Shopproof\Compliance\Controller\OAuthController;
 use Shopproof\Compliance\Controller\OverviewController;
 use Shopproof\Compliance\Support\FoundAsk;
 use Shopproof\Compliance\Support\SupportMessage;
@@ -219,6 +220,10 @@ return static function (ContainerConfigurator $container): void {
 
             return \is_array($plugin) && \is_string($plugin['version'] ?? null) ? $plugin['version'] : '';
         })())
+        ->call('setContainer', [service('service_container')]);
+
+    $services->set(OAuthController::class)
+        ->public()
         ->call('setContainer', [service('service_container')]);
 
     $services->set(OverviewController::class)

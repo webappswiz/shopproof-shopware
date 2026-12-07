@@ -28,6 +28,7 @@ Shopware.Component.register('shopproof-green-claims', () => import('../../compon
 Shopware.Component.register('shopproof-sales-tactics', () => import('../../component/shopproof-sales-tactics'));
 Shopware.Component.register('shopproof-marketplaces', () => import('../../component/shopproof-marketplaces'));
 Shopware.Component.register('shopproof-a11y-statement', () => import('../../component/shopproof-a11y-statement'));
+Shopware.Component.register('shopproof-connect', () => import('../../component/shopproof-connect'));
 Shopware.Component.register('shopproof-config-start', () => import('../../component/shopproof-config-start'));
 
 Shopware.Module.register('shopproof-overview', {
@@ -44,6 +45,16 @@ Shopware.Module.register('shopproof-overview', {
             path: 'index',
             meta: {
                 parentPath: 'sw.settings.index.plugins',
+                privilege: 'system.system_config',
+            },
+        },
+        // The approval page an AI app's sign-in opens (decision 0060): Allow or Do not allow.
+        connect: {
+            component: 'shopproof-connect',
+            path: 'connect/:id',
+            props: { default: (route) => ({ requestId: String(route.params.id || '') }) },
+            meta: {
+                parentPath: 'shopproof.overview.index',
                 privilege: 'system.system_config',
             },
         },

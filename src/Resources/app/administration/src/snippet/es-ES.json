@@ -760,7 +760,8 @@
             "error": {
                 "save": "No se pudieron guardar los interruptores. Inténtelo de nuevo.",
                 "key": "No se pudo crear la clave. Guarde los interruptores con el primero activado y vuelva a intentarlo.",
-                "remove": "No se pudo eliminar la clave. Inténtelo de nuevo."
+                "remove": "No se pudo eliminar la clave. Inténtelo de nuevo.",
+                "removeApp": "No se pudo quitar la app de IA. Inténtalo de nuevo."
             },
             "keysTitle": "Claves de conexión",
             "copyNow": "Cópielo ahora. Solo se muestra una vez.",
@@ -787,7 +788,22 @@
             "undone": "Deshecho. Los ajustes vuelven a estar como antes de este cambio.",
             "undoneKept": "Deshecho. Los ajustes que alguien cambió después se quedan como están.",
             "undoFailed": "No se pudo deshacer este cambio. Puede que ya se haya deshecho.",
-            "notLegalAdvice": "Ayuda técnica, no asesoramiento jurídico. Shopproof nunca califica una tienda de conforme."
+            "notLegalAdvice": "Ayuda técnica, no asesoramiento jurídico. Shopproof nunca califica una tienda de conforme.",
+            "connectTitle": "Conectar Claude o ChatGPT",
+            "noApps": "Todavía no hay ninguna app de IA conectada.",
+            "appName": "App de IA (nombre que se dio)",
+            "connected": "Conectada",
+            "removeApp": "Eliminar {name}",
+            "copyAddress": "Copiar la dirección",
+            "callsTitle": "Últimas llamadas del asistente",
+            "noCalls": "Todavía no hay llamadas.",
+            "callApp": "App de IA",
+            "tool": "Herramienta",
+            "outcome": "Resultado",
+            "worked": "Funcionó",
+            "connectionKey": "Clave de conexión",
+            "callsIntro": "Lo que las apps de IA conectadas pidieron a Shopproof y si funcionó. Solo se guardan el nombre de la herramienta, el resultado y el error, nunca lo que se escribió. Si algo sigue fallando, enviarnos esta lista nos ayuda a corregirlo.",
+            "connectHow": "Añade esta dirección como conector en tu app de IA. En Claude: Customize > Connectors > Add custom connector. En ChatGPT en la web: Plugins > + > Add custom MCP server, con OAuth. Tu app abre entonces esta administración, donde inicias sesión y pulsas Permitir. No hace falta clave ni archivo de configuración."
         },
         "quietEmail": {
             "subject": "{count} cosa en {shop} le necesita | {count} cosas en {shop} le necesitan",
@@ -879,6 +895,19 @@
                 "mcp": "Un asistente de IA como ChatGPT o Claude",
                 "other": "En otro sitio"
             }
+        },
+        "connect": {
+            "title": "Conectar una app de IA",
+            "asks": "«{name}» (vuelve a {host}) pide usar Shopproof en esta tienda a través de la conexión del asistente de IA.",
+            "trust": "El nombre es el que la app se ha dado a sí misma. Permítalo solo si acaba de iniciarlo usted desde su propia app de IA.",
+            "allow": "Permitir",
+            "deny": "No permitir",
+            "what": "La app puede revisar tu configuración de Shopproof y responder preguntas sobre desistimientos y el registro de pruebas. Lo que lee se envía a ese servicio de IA, según sus condiciones. Nunca cambia pedidos, clientes ni desistimientos, nunca envía correos y nunca borra nada. Los cambios en los ajustes de Shopproof se te muestran primero, quedan anotados en el registro de pruebas y se pueden deshacer.",
+            "switchesTitle": "Lo que puede hacer la app",
+            "later": "Estos dos interruptores valen para todas las apps de IA conectadas. Cámbialos o quita la app cuando quieras en la página de Shopproof, en Asistente de IA.",
+            "leaving": "Te llevamos de vuelta a tu app de IA.",
+            "expired": "Esta solicitud de acceso ha caducado o ya se respondió. Vuelve a iniciar la conexión desde tu app de IA.",
+            "sendFailed": "No se pudo guardar tu respuesta. Inténtalo de nuevo."
         }
     },
     "sw-flow": {

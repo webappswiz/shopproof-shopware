@@ -9,7 +9,7 @@
     ]
   },
   "component/shopproof-assistant/index.js": {
-    "file": "assets/index-MkNhQP1S.js",
+    "file": "assets/index-Du5TkmW5.js",
     "name": "index",
     "src": "component/shopproof-assistant/index.js",
     "isDynamicEntry": true,
@@ -22,6 +22,15 @@
     "name": "index",
     "src": "component/shopproof-config-start/index.js",
     "isDynamicEntry": true
+  },
+  "component/shopproof-connect/index.js": {
+    "file": "assets/index-BDVZQArc.js",
+    "name": "index",
+    "src": "component/shopproof-connect/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-CbcXy3iV.css"
+    ]
   },
   "component/shopproof-contact/index.js": {
     "file": "assets/index-BUX_Goyk.js",
@@ -78,7 +87,7 @@
     ]
   },
   "main.js": {
-    "file": "assets/shopproof-compliance-CHZ9cE4V.js",
+    "file": "assets/shopproof-compliance-BtsDbVaj.js",
     "name": "shopproof-compliance",
     "src": "main.js",
     "isEntry": true,
@@ -93,6 +102,7 @@
       "component/shopproof-sales-tactics/index.js",
       "component/shopproof-marketplaces/index.js",
       "component/shopproof-a11y-statement/index.js",
+      "component/shopproof-connect/index.js",
       "component/shopproof-config-start/index.js"
     ],
     "css": [

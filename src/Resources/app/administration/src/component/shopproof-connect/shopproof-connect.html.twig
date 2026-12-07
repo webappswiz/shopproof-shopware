@@ -1,0 +1,37 @@
+{% block shopproof_connect %}
+<sw-page class="shopproof-connect">
+    <template #smart-bar-header>
+        <h2>
+            <span>{{ $t('shopproof.general.title') }}</span>
+            <mt-icon name="regular-chevron-right-xs" size="12px" />
+            <span>{{ $t('shopproof.connect.title') }}</span>
+        </h2>
+    </template>
+
+    <template #content>
+        <sw-card-view>
+            <mt-card position-identifier="shopproof-connect" :title="$t('shopproof.connect.title')">
+                <p v-if="failed === 'expired'" class="shopproof-connect__notice is-error" role="alert">{{ $t('shopproof.connect.expired') }}</p>
+                <template v-else-if="request">
+                    <p><strong>{{ $t('shopproof.connect.asks', { name: request.name, host: request.returnsTo }) }}</strong></p>
+                    <p>{{ $t('shopproof.connect.trust') }}</p>
+                    <p>{{ $t('shopproof.connect.what') }}</p>
+                    <fieldset class="shopproof-connect__switches">
+                        <legend class="shopproof-connect__heading">{{ $t('shopproof.connect.switchesTitle') }}</legend>
+                        <p><label><input v-model="changes" type="checkbox"> {{ $t('shopproof.assistant.changes') }}</label></p>
+                        <p><label><input v-model="details" type="checkbox"> {{ $t('shopproof.assistant.details') }}</label></p>
+                    </fieldset>
+                    <p class="shopproof-connect__small">{{ $t('shopproof.connect.later') }}</p>
+                    <div class="shopproof-connect__buttons">
+                        <mt-button variant="primary" :is-loading="sending" :disabled="sending || leaving" @click="answer(true)">{{ $t('shopproof.connect.allow') }}</mt-button>
+                        <mt-button variant="secondary" :disabled="sending || leaving" @click="answer(false)">{{ $t('shopproof.connect.deny') }}</mt-button>
+                    </div>
+                    <p v-if="leaving" role="status">{{ $t('shopproof.connect.leaving') }}</p>
+                    <p v-if="failed === 'send'" class="shopproof-connect__notice is-error" role="alert">{{ $t('shopproof.connect.sendFailed') }}</p>
+                </template>
+                <p class="shopproof-connect__small">{{ $t('shopproof.assistant.notLegalAdvice') }}</p>
+            </mt-card>
+        </sw-card-view>
+    </template>
+</sw-page>
+{% endblock %}

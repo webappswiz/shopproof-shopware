@@ -268,6 +268,7 @@ final class AssistantTools
 
         return match ($name) {
             'get_setup_status' => self::ok($this->setupStatus($switches, $userId)),
+            'plan_setup' => self::ok($this->planSetup($args, $switches, $userId)),
             'list_settings' => self::ok($this->listSettings()),
             'recommend_settings' => self::ok(['switches' => self::switchList(Recommended::plan($this->recommended->facts()))]),
             'preview_change' => $this->preview($args, $switches, $userId),
@@ -279,6 +280,34 @@ final class AssistantTools
             'proof_log' => self::ok($this->proofLog(self::limit($args, 20, 50))),
             default => self::fail('Unknown tool. Call tools/list for the tools this shop offers.'),
         };
+    }
+
+    /**
+     * Runs a tool through $run and keeps it in the call record; marks plan steps failed or
+     * recovered (decision 0060). The record is a help, never a reason for the call to fail.
+     *
+     * @param array<mixed>                                                               $args
+     * @param callable(string, array<mixed>): array{ok: bool, data?: mixed, error?: string} $run
+     *
+     * @return array{ok: bool, data?: mixed, error?: string}
+     */
+    public function recorded(string $name, array $args, callable $run, string $client): array
+    {
+        $start = microtime(true);
+        $result = $run($name, $args);
+        $ms = (int) round((microtime(true) - $start) * 1000);
+        $error = !empty($result['ok']) ? '' : AssistantPlan::withoutArgs(\is_string($result['error'] ?? null) ? $result['error'] : 'failed', $args);
+        try {
+            $this->store->addCall(AssistantPlan::entry(time(), $name, $error, $ms, $client));
+            $kept = AssistantPlan::afterCall($this->store->plan(), $name, $args, $result, $error);
+            if ($kept !== null) {
+                $this->store->savePlan($kept, time());
+            }
+        } catch (\Throwable) {
+            // Nothing to do: the tool's own answer goes back as it is.
+        }
+
+        return $result;
     }
 
     /**
@@ -337,6 +366,48 @@ final class AssistantTools
             'where' => 'Settings are on the Shopproof page (Extensions > Shopproof) and in the plugin configuration. Shopware\'s withdrawal button and its page are under Settings > Basic information.',
             'note' => 'Technical help, not legal advice. A check that did not run says not checked; it is never a pass.',
         ];
+    }
+
+    /**
+     * A short numbered setup plan from the shop's own state, kept so the owner and the assistant
+     * resume after a failed step (decision 0060).
+     *
+     * @param array<mixed>                                  $args
+     * @param array{on: bool, changes: bool, details: bool} $switches
+     *
+     * @return array<string, mixed>
+     */
+    private function planSetup(array $args, array $switches, string $userId): array
+    {
+        $data = $this->overview->build($this->zone($userId), true);
+        $steps = [];
+        foreach (\is_array($data['steps'] ?? null) ? $data['steps'] : [] as $step) {
+            if (\is_array($step) && \is_string($step['key'] ?? null)) {
+                $steps[] = ['key' => $step['key'], 'done' => !empty($step['done']), 'optional' => !empty($step['optional'])];
+            }
+        }
+        $verdict = \is_array($data['verdict'] ?? null) && \is_array($data['verdict']['items'] ?? null) ? $data['verdict']['items'] : [];
+        $needsOwner = [];
+        foreach ($verdict as $item) {
+            if (\is_array($item) && empty($item['step']) && \is_string($item['key'] ?? null)) {
+                $needsOwner[] = [
+                    'title' => 'Check the "' . $item['key'] . '" card on the Shopproof page',
+                    'text' => \is_string($item['state'] ?? null) ? 'Shown there as: ' . $item['state'] . (\is_string($item['text'] ?? null) && $item['text'] !== '' ? ' (' . $item['text'] . ')' : '') : '',
+                ];
+            }
+        }
+        $names = array_column(McpServer::contract(\dirname(__DIR__) . '/Resources/config/assistant-tools.json')['tools'], 'name');
+        $todo = AssistantPlan::todo(
+            $this->buttonState(),
+            self::switchList(Recommended::plan($this->recommended->facts())),
+            $steps,
+            \in_array('get_fit_profile', $names, true) && \in_array('propose_fit', $names, true)
+        );
+        $kept = !empty($args['restart']) ? null : $this->store->plan();
+        $out = AssistantPlan::build($todo, $switches['changes'], $needsOwner, $kept, bin2hex(random_bytes(6)));
+        $this->store->savePlan($out['plan'], time());
+
+        return $out['answer'];
     }
 
     /**

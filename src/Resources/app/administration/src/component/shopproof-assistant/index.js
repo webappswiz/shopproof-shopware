@@ -4,7 +4,8 @@ import './shopproof-assistant.scss';
 /**
  * The "AI assistant" card on the Shopproof page (decision 0047), as the WooCommerce plugin's AI
  * assistant tab: three switches (connect, allow changes, include customer details), connection
- * keys shown once, and the list of changes made through an assistant, each with an Undo.
+ * keys shown once, the Connect address with the connected AI apps (decision 0060), the list of
+ * changes made through an assistant, each with an Undo, and the latest calls (tool and outcome).
  * The assistant talks to this shop directly; nothing is sent to Shopproof.
  */
 export default Shopware.Component.wrapComponentConfig({
@@ -24,6 +25,7 @@ export default Shopware.Component.wrapComponentConfig({
             error: '',
             newKey: null,
             copied: false,
+            addressCopied: false,
             undoMessage: '',
         };
     },
@@ -87,6 +89,29 @@ export default Shopware.Component.wrapComponentConfig({
             return this.shopproofRulesService.removeAssistantKey(id).then(() => this.load()).catch(() => {
                 this.error = 'remove';
             });
+        },
+
+        removeApp(id) {
+            this.error = '';
+            return this.shopproofRulesService.removeAssistantApp(id).then(() => this.load()).catch(() => {
+                this.error = 'removeApp';
+            });
+        },
+
+        copyAddress() {
+            if (!this.state) {
+                return Promise.resolve();
+            }
+            return navigator.clipboard.writeText(this.state.endpoint).then(() => {
+                this.addressCopied = true;
+            }, () => {
+                this.addressCopied = false;
+            });
+        },
+
+        seconds(unix) {
+            const date = new Date(Number(unix) * 1000);
+            return Number.isNaN(date.getTime()) ? '' : date.toLocaleString();
         },
 
         undo(id) {

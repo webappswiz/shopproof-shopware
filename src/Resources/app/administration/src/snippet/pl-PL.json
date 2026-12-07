@@ -760,7 +760,8 @@
             "error": {
                 "save": "Nie udało się zapisać przełączników. Spróbuj ponownie.",
                 "key": "Nie udało się utworzyć klucza. Zapisz przełączniki z włączonym pierwszym i spróbuj ponownie.",
-                "remove": "Nie udało się usunąć klucza. Spróbuj ponownie."
+                "remove": "Nie udało się usunąć klucza. Spróbuj ponownie.",
+                "removeApp": "Nie udało się usunąć aplikacji AI. Spróbuj ponownie."
             },
             "keysTitle": "Klucze połączenia",
             "copyNow": "Skopiuj to teraz. Jest pokazywane tylko raz.",
@@ -787,7 +788,22 @@
             "undone": "Cofnięto. Ustawienia są takie jak przed tą zmianą.",
             "undoneKept": "Cofnięto. Ustawienia, które ktoś zmienił w międzyczasie, pozostają bez zmian.",
             "undoFailed": "Nie udało się cofnąć tej zmiany. Możliwe, że już została cofnięta.",
-            "notLegalAdvice": "Pomoc techniczna, nie porada prawna. Shopproof nigdy nie nazywa sklepu zgodnym z przepisami."
+            "notLegalAdvice": "Pomoc techniczna, nie porada prawna. Shopproof nigdy nie nazywa sklepu zgodnym z przepisami.",
+            "connectTitle": "Połącz Claude lub ChatGPT",
+            "noApps": "Żadna aplikacja AI nie jest jeszcze połączona.",
+            "appName": "Aplikacja AI (nazwa nadana przez nią)",
+            "connected": "Połączono",
+            "removeApp": "Usuń {name}",
+            "copyAddress": "Kopiuj adres",
+            "callsTitle": "Ostatnie wywołania asystenta",
+            "noCalls": "Brak wywołań.",
+            "callApp": "Aplikacja AI",
+            "tool": "Narzędzie",
+            "outcome": "Wynik",
+            "worked": "Udało się",
+            "connectionKey": "Klucz połączenia",
+            "callsIntro": "O co połączone aplikacje AI prosiły Shopproof i czy się udało. Zapisywane są tylko nazwa narzędzia, wynik i błąd, nigdy to, co wpisano. Jeśli coś ciągle się nie udaje, przesłanie nam tej listy pomoże to naprawić.",
+            "connectHow": "Dodaj ten adres jako konektor w swojej aplikacji AI. W Claude: Customize > Connectors > Add custom connector. W ChatGPT w przeglądarce: Plugins > + > Add custom MCP server, z OAuth. Aplikacja otworzy wtedy ten panel, gdzie się logujesz i klikasz Zezwól. Bez klucza i pliku konfiguracyjnego."
         },
         "quietEmail": {
             "subject": "Sprawy w {shop} wymagające Państwa działania: {count} | Sprawy w {shop} wymagające Państwa działania: {count}",
@@ -879,6 +895,19 @@
                 "mcp": "Asystent AI, taki jak ChatGPT lub Claude",
                 "other": "Gdzie indziej"
             }
+        },
+        "connect": {
+            "title": "Połącz aplikację AI",
+            "asks": "„{name}” (powrót do {host}) prosi o dostęp do Shopproof w tym sklepie przez połączenie asystenta AI.",
+            "trust": "Tę nazwę aplikacja nadała sobie sama. Proszę zezwolić tylko wtedy, gdy przed chwilą uruchomili Państwo to we własnej aplikacji AI.",
+            "allow": "Zezwól",
+            "deny": "Nie zezwalaj",
+            "what": "Aplikacja może sprawdzić konfigurację Shopproof i odpowiadać na pytania o odstąpienia od umowy i dziennik dowodów. To, co odczyta, trafia do tej usługi AI na jej warunkach. Nigdy nie zmienia zamówień, klientów ani odstąpień, nie wysyła e-maili i niczego nie usuwa. Zmiany ustawień Shopproof są najpierw pokazywane, zapisywane w dzienniku dowodów i można je cofnąć.",
+            "switchesTitle": "Co może aplikacja",
+            "later": "Te dwa przełączniki dotyczą każdej połączonej aplikacji AI. Możesz je zmienić lub usunąć aplikację w każdej chwili na stronie Shopproof w sekcji Asystent AI.",
+            "leaving": "Wracasz do swojej aplikacji AI.",
+            "expired": "Ta prośba o zalogowanie wygasła lub została już obsłużona. Zacznij łączenie ponownie w swojej aplikacji AI.",
+            "sendFailed": "Nie udało się zapisać odpowiedzi. Spróbuj ponownie."
         }
     },
     "sw-flow": {

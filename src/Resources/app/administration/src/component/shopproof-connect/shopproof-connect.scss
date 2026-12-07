@@ -1,0 +1,10 @@
+.shopproof-connect {
+    &__heading { margin: 16px 0 4px; font-size: 16px; }
+    &__switches { border: 0; padding: 0; margin: 0 0 12px; }
+    &__switches p { margin: 0 0 8px; }
+    &__switches label { font-weight: 400; }
+    &__buttons { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    &__notice { padding: 8px 12px; border-radius: 4px; margin: 12px 0; }
+    &__notice.is-error { background: #fdecea; color: #8a1c14; }
+    &__small { font-size: 13px; color: #52667a; }
+}

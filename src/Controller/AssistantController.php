@@ -5,6 +5,7 @@ namespace Shopproof\Compliance\Controller;
 use Shopproof\Compliance\Assistant\AssistantStore;
 use Shopproof\Compliance\Assistant\AssistantTools;
 use Shopproof\Compliance\Assistant\McpServer;
+use Shopproof\Compliance\Assistant\OAuth;
 use Shopproof\Compliance\ProofLog\ProofLog;
 use Shopware\Core\Framework\Api\Context\AdminApiSource;
 use Shopware\Core\Framework\Context;
@@ -47,13 +48,15 @@ final class AssistantController extends AbstractController
     public function mcp(Request $request): Response
     {
         $switches = $this->store->switches();
+        // While the connection is off nothing answers, and no sign-in is offered (security review S2).
         if (!$switches['on']) {
-            return self::plain(403, 'The AI assistant connection is turned off in Shopproof.');
+            return self::plain(403, 'The AI assistant connection is turned off in Shopproof. Turn it on in the Shopware admin under Extensions > Shopproof > AI assistant.');
         }
         $key = $this->user($request);
         if ($key === null) {
-            $response = self::plain(401, 'Use a current Shopproof connection key of an admin user who may still see Shopproof\'s settings. Create one on the Shopproof page, card "AI assistant".');
-            $response->headers->set('WWW-Authenticate', 'Bearer realm="Shopproof"');
+            $response = self::plain(401, 'Sign in again from your AI app, or use a current Shopproof connection key of an admin user who may still see Shopproof\'s settings. Both are on the Shopproof page, card "AI assistant".');
+            // Names the sign-in metadata, so Claude and ChatGPT start the Connect sign-in themselves.
+            $response->headers->set('WWW-Authenticate', OAuth::challenge(OAuthController::issuer($request)));
 
             return $response;
         }
@@ -77,7 +80,12 @@ final class AssistantController extends AbstractController
         $server = new McpServer(McpServer::contract($this->contractFile), $this->version);
         $out = $server->handle(
             $raw,
-            fn (string $name, array $args): array => $this->tools->call($name, $args, $switches, $user, $rights),
+            fn (string $name, array $args): array => $this->tools->recorded(
+                $name,
+                $args,
+                fn (string $tool, array $input): array => $this->tools->call($tool, $input, $switches, $user, $rights),
+                $key['client']
+            ),
             $headers
         );
         // A notification gets 202 Accepted with no body (MCP Streamable HTTP).
@@ -112,6 +120,8 @@ final class AssistantController extends AbstractController
             'switches' => $this->store->switches(),
             'keys' => $this->store->keys(time()),
             'changes' => $this->store->changes(20),
+            'calls' => $this->store->calls(50),
+            'apps' => $this->store->grants(time()),
             'endpoint' => self::endpoint($request),
             'keyDays' => AssistantStore::KEY_DAYS,
         ]);
@@ -137,6 +147,12 @@ final class AssistantController extends AbstractController
             $this->store->saveSwitches($before['on'], $before['changes'], $before['details']);
 
             return new JsonResponse(['error' => 'log', 'switches' => $before], 500);
+        }
+        if ($before['on'] && !$after['on']) {
+            // Turning the connection off forgets the setup plan and the call record too, and ends
+            // every connected AI app (security review M1).
+            $this->store->forgetPlan();
+            $this->store->forgetConnections();
         }
 
         return new JsonResponse(['switches' => $after]);
@@ -196,7 +212,9 @@ final class AssistantController extends AbstractController
     }
 
     /**
-     * @return array{user: string, key: string, rights: array{settings: bool, change: bool, orders: bool}}|null
+     * The admin user a connection key or a Connect sign-in token (decision 0060) acts for.
+     *
+     * @return array{user: string, key: string, rights: array{settings: bool, change: bool, orders: bool}, client: string}|null
      */
     private function user(Request $request): ?array
     {
@@ -204,8 +222,23 @@ final class AssistantController extends AbstractController
         if (preg_match('/^Bearer\s+(\S+)$/i', trim($header), $m) !== 1) {
             return null;
         }
+        $token = OAuth::parseToken($m[1]);
+        if ($token === null) {
+            $key = $this->store->userForKey($m[1], time());
 
-        return $this->store->userForKey($m[1], time());
+            return $key === null ? null : $key + ['client' => 'Connection key'];
+        }
+        $found = $token['kind'] === 'a' ? $this->store->grant($token['id']) : null;
+        if ($found === null || !OAuth::accessOk($found['grant'], $m[1], time())) {
+            return null;
+        }
+        $rights = $this->store->userRights($found['grant']['user']);
+        if ($rights === null) {
+            return null;
+        }
+        $this->store->touchGrant($token['id'], time());
+
+        return ['user' => $found['grant']['user'], 'key' => 'g' . $token['id'], 'rights' => $rights, 'client' => mb_substr($found['grant']['name'], 0, 40)];
     }
 
     private static function endpoint(Request $request): string

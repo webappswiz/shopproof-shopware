@@ -323,6 +323,24 @@ class ShopproofRulesService extends ApiService {
             .then((response) => ApiService.handleResponse(response));
     }
 
+    getOAuthRequest(id) {
+        return this.httpClient
+            .get(`${this.getApiBasePath()}/oauth/request/${encodeURIComponent(id)}`, { headers: this.getBasicHeaders() })
+            .then((response) => ApiService.handleResponse(response));
+    }
+
+    answerOAuthRequest(id, answer) {
+        return this.httpClient
+            .post(`${this.getApiBasePath()}/oauth/request/${encodeURIComponent(id)}`, answer, { headers: this.getBasicHeaders() })
+            .then((response) => ApiService.handleResponse(response));
+    }
+
+    removeAssistantApp(id) {
+        return this.httpClient
+            .delete(`${this.getApiBasePath()}/assistant/apps/${encodeURIComponent(id)}`, { headers: this.getBasicHeaders() })
+            .then((response) => ApiService.handleResponse(response));
+    }
+
     undoAssistantChange(id) {
         return this.httpClient
             .post(`${this.getApiBasePath()}/assistant/changes/${encodeURIComponent(id)}/undo`, {}, { headers: this.getBasicHeaders() })

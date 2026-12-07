@@ -760,7 +760,8 @@
             "error": {
                 "save": "Les interrupteurs n'ont pas pu être enregistrés. Réessayez.",
                 "key": "La clé n'a pas pu être créée. Enregistrez les interrupteurs avec le premier activé, puis réessayez.",
-                "remove": "La clé n'a pas pu être supprimée. Réessayez."
+                "remove": "La clé n'a pas pu être supprimée. Réessayez.",
+                "removeApp": "L'application IA n'a pas pu être retirée. Réessayez."
             },
             "keysTitle": "Clés de connexion",
             "copyNow": "Copiez ceci maintenant. Ce n'est affiché qu'une seule fois.",
@@ -787,7 +788,22 @@
             "undone": "Annulée. Les réglages sont revenus à leur état d'avant cette modification.",
             "undoneKept": "Annulée. Les réglages modifiés depuis par quelqu'un d'autre restent tels quels.",
             "undoFailed": "Cette modification n'a pas pu être annulée. Elle a peut-être déjà été annulée.",
-            "notLegalAdvice": "Aide technique, pas un conseil juridique. Shopproof ne déclare jamais une boutique conforme."
+            "notLegalAdvice": "Aide technique, pas un conseil juridique. Shopproof ne déclare jamais une boutique conforme.",
+            "connectTitle": "Connecter Claude ou ChatGPT",
+            "noApps": "Aucune app d'IA n'est encore connectée.",
+            "appName": "App d'IA (nom qu'elle s'est donné)",
+            "connected": "Connectée",
+            "removeApp": "Supprimer {name}",
+            "copyAddress": "Copier l'adresse",
+            "callsTitle": "Derniers appels de l'assistant",
+            "noCalls": "Aucun appel pour l'instant.",
+            "callApp": "App d'IA",
+            "tool": "Outil",
+            "outcome": "Résultat",
+            "worked": "Réussi",
+            "connectionKey": "Clé de connexion",
+            "callsIntro": "Ce que les apps d'IA connectées ont demandé à Shopproof, et si cela a fonctionné. Seuls le nom de l'outil, le résultat et l'erreur sont conservés, jamais ce qui a été saisi. Si quelque chose échoue souvent, nous envoyer cette liste nous aide à corriger.",
+            "connectHow": "Ajoutez cette adresse comme connecteur dans votre application IA. Dans Claude : Customize > Connectors > Add custom connector. Dans ChatGPT sur le web : Plugins > + > Add custom MCP server, avec OAuth. Votre application ouvre ensuite cette administration, où vous vous connectez et cliquez sur Autoriser. Aucune clé ni fichier de configuration nécessaire."
         },
         "quietEmail": {
             "subject": "{count} point dans {shop} a besoin de vous | {count} points dans {shop} ont besoin de vous",
@@ -879,6 +895,19 @@
                 "mcp": "Un assistant IA comme ChatGPT ou Claude",
                 "other": "Ailleurs"
             }
+        },
+        "connect": {
+            "title": "Connecter une app d'IA",
+            "asks": "« {name} » (retour vers {host}) demande à utiliser Shopproof dans cette boutique via la connexion de l'assistant IA.",
+            "trust": "Ce nom est celui que l'app s'est donné elle-même. N'autorisez que si vous venez de lancer cette demande depuis votre propre app d'IA.",
+            "allow": "Autoriser",
+            "deny": "Ne pas autoriser",
+            "what": "L'application peut vérifier votre configuration Shopproof et répondre à des questions sur les rétractations et le journal de preuves. Ce qu'elle lit est envoyé à ce service d'IA, selon ses conditions. Elle ne modifie jamais les commandes, les clients ou les rétractations, n'envoie jamais d'e-mails et ne supprime rien. Les modifications des réglages Shopproof vous sont d'abord montrées, consignées dans le journal de preuves et peuvent être annulées.",
+            "switchesTitle": "Ce que l'application peut faire",
+            "later": "Ces deux interrupteurs s'appliquent à chaque application IA connectée. Modifiez-les ou retirez l'application à tout moment sur la page Shopproof, sous Assistant IA.",
+            "leaving": "Retour vers votre application IA.",
+            "expired": "Cette demande de connexion a expiré ou a déjà reçu une réponse. Relancez la connexion depuis votre application IA.",
+            "sendFailed": "Votre réponse n'a pas pu être enregistrée. Réessayez."
         }
     },
     "sw-flow": {

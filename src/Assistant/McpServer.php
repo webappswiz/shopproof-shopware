@@ -253,6 +253,8 @@ final class McpServer
                     'idempotentHint' => $tool['kind'] === 'read',
                     'openWorldHint' => false,
                 ],
+                // Tells ChatGPT and other apps that each tool needs the Connect sign-in.
+                '_meta' => ['securitySchemes' => [['type' => 'oauth2', 'scopes' => [OAuth::SCOPE]]]],
             ];
         }
 

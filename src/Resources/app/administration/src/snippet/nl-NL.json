@@ -760,7 +760,8 @@
             "error": {
                 "save": "De schakelaars konden niet worden opgeslagen. Probeer het opnieuw.",
                 "key": "De sleutel kon niet worden gemaakt. Sla de schakelaars op met de eerste aan en probeer het dan opnieuw.",
-                "remove": "De sleutel kon niet worden verwijderd. Probeer het opnieuw."
+                "remove": "De sleutel kon niet worden verwijderd. Probeer het opnieuw.",
+                "removeApp": "De AI-app kon niet worden verwijderd. Probeer het opnieuw."
             },
             "keysTitle": "Verbindingssleutels",
             "copyNow": "Kopieer dit nu. Het wordt maar één keer getoond.",
@@ -787,7 +788,22 @@
             "undone": "Ongedaan gemaakt. De instellingen zijn weer zoals vóór deze wijziging.",
             "undoneKept": "Ongedaan gemaakt. Instellingen die iemand sindsdien heeft gewijzigd, blijven zoals ze zijn.",
             "undoFailed": "Deze wijziging kon niet ongedaan worden gemaakt. Misschien is dat al gebeurd.",
-            "notLegalAdvice": "Technische hulp, geen juridisch advies. Shopproof noemt een winkel nooit conform."
+            "notLegalAdvice": "Technische hulp, geen juridisch advies. Shopproof noemt een winkel nooit conform.",
+            "connectTitle": "Claude of ChatGPT koppelen",
+            "noApps": "Er is nog geen AI-app gekoppeld.",
+            "appName": "AI-app (eigen opgegeven naam)",
+            "connected": "Gekoppeld",
+            "removeApp": "{name} verwijderen",
+            "copyAddress": "Adres kopiëren",
+            "callsTitle": "Laatste aanroepen van de assistent",
+            "noCalls": "Nog geen aanroepen.",
+            "callApp": "AI-app",
+            "tool": "Hulpmiddel",
+            "outcome": "Uitkomst",
+            "worked": "Gelukt",
+            "connectionKey": "Koppelingssleutel",
+            "callsIntro": "Wat gekoppelde AI-apps aan Shopproof vroegen en of het werkte. Alleen de naam van het hulpmiddel, de uitkomst en de fout worden bewaard, nooit wat is ingetypt. Als iets steeds mislukt, helpt het ons als u deze lijst stuurt.",
+            "connectHow": "Voeg dit adres toe als connector in je AI-app. In Claude: Customize > Connectors > Add custom connector. In ChatGPT op het web: Plugins > + > Add custom MCP server, met OAuth. Je app opent dan deze beheeromgeving, waar je inlogt en op Toestaan drukt. Geen sleutel of configuratiebestand nodig."
         },
         "quietEmail": {
             "subject": "{count} ding in {shop} heeft u nodig | {count} dingen in {shop} hebben u nodig",
@@ -879,6 +895,19 @@
                 "mcp": "Een AI-assistent zoals ChatGPT of Claude",
                 "other": "Ergens anders"
             }
+        },
+        "connect": {
+            "title": "Een AI-app koppelen",
+            "asks": "‘{name}’ (terug naar {host}) vraagt Shopproof in deze winkel te gebruiken via de AI-assistentkoppeling.",
+            "trust": "De app heeft deze naam zelf opgegeven. Sta het alleen toe als u dit zojuist zelf vanuit uw eigen AI-app hebt gestart.",
+            "allow": "Toestaan",
+            "deny": "Niet toestaan",
+            "what": "De app kan je Shopproof-instellingen controleren en vragen beantwoorden over herroepingen en het bewijslogboek. Wat de app leest, gaat naar die AI-dienst, onder diens voorwaarden. De app wijzigt nooit bestellingen, klanten of herroepingen, verstuurt nooit e-mails en verwijdert niets. Wijzigingen in Shopproof-instellingen worden je eerst getoond, vastgelegd in het bewijslogboek en kunnen ongedaan worden gemaakt.",
+            "switchesTitle": "Wat de app mag",
+            "later": "Deze twee schakelaars gelden voor elke gekoppelde AI-app. Wijzig ze of verwijder de app op elk moment op de Shopproof-pagina onder AI-assistent.",
+            "leaving": "We brengen je terug naar je AI-app.",
+            "expired": "Dit aanmeldverzoek is verlopen of al beantwoord. Start het koppelen opnieuw vanuit je AI-app.",
+            "sendFailed": "Je antwoord kon niet worden opgeslagen. Probeer het opnieuw."
         }
     },
     "sw-flow": {

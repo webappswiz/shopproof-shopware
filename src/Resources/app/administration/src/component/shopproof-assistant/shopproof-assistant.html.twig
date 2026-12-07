@@ -21,6 +21,35 @@
     </form>
     <p v-if="error" class="shopproof-assistant__notice is-error" role="alert">{{ $t('shopproof.assistant.error.' + error) }}</p>
 
+    <template v-if="state">
+        <h3 class="shopproof-assistant__heading">{{ $t('shopproof.assistant.connectTitle') }}</h3>
+        <p>{{ $t('shopproof.assistant.connectHow') }}</p>
+        <p><code>{{ state.endpoint }}</code></p>
+        <mt-button v-if="canCopy" variant="secondary" size="small" @click="copyAddress">{{ $t('shopproof.assistant.copyAddress') }}</mt-button>
+        <span class="shopproof-assistant__copied" role="status">{{ addressCopied ? $t('shopproof.assistant.copied') : '' }}</span>
+        <p v-if="!state.apps || state.apps.length === 0">{{ $t('shopproof.assistant.noApps') }}</p>
+        <table v-else class="shopproof-assistant__table">
+            <thead>
+                <tr>
+                    <th scope="col">{{ $t('shopproof.assistant.appName') }}</th>
+                    <th scope="col">{{ $t('shopproof.assistant.connected') }}</th>
+                    <th scope="col">{{ $t('shopproof.assistant.lastUsed') }}</th>
+                    <th scope="col">{{ $t('shopproof.assistant.user') }}</th>
+                    <th scope="col"><span class="shopproof-overview__sr">{{ $t('shopproof.assistant.remove') }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="app in state.apps" :key="app.id">
+                    <td>{{ app.name }}</td>
+                    <td>{{ day(app.created) }}</td>
+                    <td>{{ app.used ? dayTime(app.used) : $t('shopproof.assistant.never') }}</td>
+                    <td>{{ app.user }}</td>
+                    <td><mt-button variant="secondary" size="small" :aria-label="$t('shopproof.assistant.removeApp', { name: app.name })" @click="removeApp(app.id)">{{ $t('shopproof.assistant.remove') }}</mt-button></td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+
     <template v-if="state && state.switches.on">
         <h3 class="shopproof-assistant__heading">{{ $t('shopproof.assistant.keysTitle') }}</h3>
         <div v-if="newKey" class="shopproof-assistant__key" role="status">
@@ -76,6 +105,29 @@
                         <span v-if="change.undone">{{ day(change.undone) }}</span>
                         <mt-button v-else variant="secondary" size="small" @click="undo(change.id)">{{ $t('shopproof.assistant.undo') }}</mt-button>
                     </td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+    <template v-if="state">
+        <h3 class="shopproof-assistant__heading">{{ $t('shopproof.assistant.callsTitle') }}</h3>
+        <p>{{ $t('shopproof.assistant.callsIntro') }}</p>
+        <p v-if="!state.calls || state.calls.length === 0">{{ $t('shopproof.assistant.noCalls') }}</p>
+        <table v-else class="shopproof-assistant__table">
+            <thead>
+                <tr>
+                    <th scope="col">{{ $t('shopproof.assistant.when') }}</th>
+                    <th scope="col">{{ $t('shopproof.assistant.callApp') }}</th>
+                    <th scope="col">{{ $t('shopproof.assistant.tool') }}</th>
+                    <th scope="col">{{ $t('shopproof.assistant.outcome') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="(call, index) in state.calls" :key="call.time + '-' + index">
+                    <td>{{ seconds(call.time) }}</td>
+                    <td>{{ call.client === 'Connection key' ? $t('shopproof.assistant.connectionKey') : call.client }}</td>
+                    <td><code>{{ call.tool }}</code></td>
+                    <td>{{ call.ok ? $t('shopproof.assistant.worked') : call.error }}</td>
                 </tr>
             </tbody>
         </table>

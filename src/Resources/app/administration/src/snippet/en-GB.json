@@ -760,7 +760,8 @@
             "error": {
                 "save": "The switches could not be saved. Try again.",
                 "key": "The key could not be created. Save the switches with the first one on, then try again.",
-                "remove": "The key could not be removed. Try again."
+                "remove": "The key could not be removed. Try again.",
+                "removeApp": "The AI app could not be removed. Try again."
             },
             "keysTitle": "Connection keys",
             "copyNow": "Copy this now. It is shown only once.",
@@ -787,7 +788,22 @@
             "undone": "Undone. The settings are back as they were before this change.",
             "undoneKept": "Undone. Settings someone changed since stay as they are.",
             "undoFailed": "This change could not be undone. It may have been undone already.",
-            "notLegalAdvice": "Technical help, not legal advice. Shopproof never calls a shop compliant."
+            "notLegalAdvice": "Technical help, not legal advice. Shopproof never calls a shop compliant.",
+            "connectTitle": "Connect Claude or ChatGPT",
+            "noApps": "No AI app is connected yet.",
+            "appName": "AI app (its own name)",
+            "connected": "Connected",
+            "removeApp": "Remove {name}",
+            "copyAddress": "Copy the address",
+            "callsTitle": "Latest assistant calls",
+            "noCalls": "No calls yet.",
+            "callApp": "AI app",
+            "tool": "Tool",
+            "outcome": "Outcome",
+            "worked": "Worked",
+            "connectionKey": "Connection key",
+            "callsIntro": "What connected AI apps asked Shopproof, and whether it worked. Only the tool name, the outcome and the error are kept, never what was typed. If something keeps failing, sending us this list helps us fix it.",
+            "connectHow": "Add this address as a connector in your AI app. In Claude: Customize > Connectors > Add custom connector. In ChatGPT on the web: Plugins > + > Add custom MCP server, with OAuth. Your app then opens this admin, where you sign in and press Allow. No key or config file needed."
         },
         "quietEmail": {
             "subject": "{count} thing in {shop} needs you | {count} things in {shop} need you",
@@ -879,6 +895,19 @@
                 "mcp": "An AI assistant such as ChatGPT or Claude",
                 "other": "Somewhere else"
             }
+        },
+        "connect": {
+            "title": "Connect an AI app",
+            "asks": "\"{name}\" (returning to {host}) asks to use Shopproof in this shop through the AI assistant connection.",
+            "trust": "The name is the one the app gave itself. Allow only if you started this from your own AI app just now.",
+            "allow": "Allow",
+            "deny": "Do not allow",
+            "what": "The app can check your Shopproof setup and answer questions about withdrawals and the proof log. What it reads goes to that AI service, under its terms. It never changes orders, customers or withdrawals, never sends emails and never deletes anything. Changes to Shopproof settings are shown to you first, recorded in the proof log and can be undone.",
+            "switchesTitle": "What the app may do",
+            "later": "These two switches apply to every connected AI app. Change them or remove the app any time on the Shopproof page under AI assistant.",
+            "leaving": "Taking you back to your AI app.",
+            "expired": "This sign-in request has expired or was already answered. Start connecting again from your AI app.",
+            "sendFailed": "Your answer could not be saved. Try again."
         }
     },
     "sw-flow": {
