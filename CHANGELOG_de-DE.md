@@ -1,3 +1,6 @@
+# 0.9.14
+- Die Verbindung zum KI-Assistenten sagt Ihrem KI-Assistenten jetzt klarer, wann er welches Werkzeug nutzt (zum Beispiel: erst die Vorschau zeigen und auf Ihr Ja warten, bevor etwas gespeichert wird, nur die Einstellungsschlüssel nutzen, die das Plugin auflistet), und ihre Fehlermeldungen sagen, was als Nächstes zu tun ist. Was der Assistent tun darf, bleibt gleich. Technische Hilfe, keine Rechtsberatung.
+
 # 0.9.13
 - Eine freiwillige Frage auf der Shopproof-Seite, sobald die Einrichtung fertig ist: „Wie haben Sie Shopproof gefunden?“ Wählen Sie eine Antwort und klicken Sie auf Antwort senden, oder klicken Sie auf Nicht mehr fragen, dann erscheint sie nie wieder. Erst dann öffnet Ihr Shop eine Seite auf shopproof.app, deren Adresse nur Ihre Antwort und das Wort shopware enthält. Nichts über Ihren Shop, Ihre Bestellungen oder Ihre Kundschaft wird gesendet. In den sieben Sprachen des Admins.
 

@@ -226,7 +226,7 @@ final class AssistantTools
         foreach ($values as $name => $value) {
             $spec = $specs[$name] ?? null;
             if ($spec === null) {
-                $errors[] = 'Unknown or not changeable here: ' . substr($name, 0, 60) . '.';
+                $errors[] = 'Unknown or not changeable here: ' . substr($name, 0, 60) . '. Use only the keys list_settings returns; never guess a key.';
                 continue;
             }
             if ($spec['type'] === 'enum') {
@@ -277,7 +277,7 @@ final class AssistantTools
             'list_withdrawals' => self::ok($this->withdrawalList($args, $switches['details'], $userId)),
             'get_withdrawal' => $this->withdrawal($args, $switches['details'], $userId),
             'proof_log' => self::ok($this->proofLog(self::limit($args, 20, 50))),
-            default => self::fail('Unknown tool.'),
+            default => self::fail('Unknown tool. Call tools/list for the tools this shop offers.'),
         };
     }
 
@@ -470,7 +470,7 @@ final class AssistantTools
         $errors = [];
         foreach ($values as $name => $value) {
             if (!\is_string($name) || !isset(self::REGISTRY[$name]) || $schema->field($name) === null) {
-                $errors[] = 'Unknown or not changeable here: ' . substr((string) $name, 0, 60) . '.';
+                $errors[] = 'Unknown or not changeable here: ' . substr((string) $name, 0, 60) . '. Use only the keys list_settings returns; never guess a key.';
                 continue;
             }
             $checked = $schema->checkValue($name, $value);
@@ -585,7 +585,7 @@ final class AssistantTools
         foreach ($keys as $key) {
             $field = Recommended::SWITCHES[$key] ?? null;
             if ($field === null || !\in_array($key, $plan, true)) {
-                $checked['errors'][] = 'Not recommended for this shop, or already on: ' . substr($key, 0, 40) . '.';
+                $checked['errors'][] = 'Not recommended for this shop, or already on: ' . substr($key, 0, 40) . '. Pass only keys that recommend_settings returns as still off.';
                 continue;
             }
             $full = self::CONFIG . $field;
@@ -616,7 +616,7 @@ final class AssistantTools
             return self::fail(implode(' ', $checked['errors']));
         }
         if ($checked['changes'] === []) {
-            return self::fail('Nothing would change.');
+            return self::fail('Nothing would change: no new values were given, or they are already set. Check the keys and values with list_settings, or tell the owner nothing needs changing.');
         }
         $notes = [...$notes, ...$this->ownValues(array_values(array_filter(array_keys($checked['changes']), static fn (string $k): bool => !str_starts_with($k, self::EXTRA))))];
         $lines = self::describe($this->schema, $checked['changes'], $this->extraLabels());
@@ -833,11 +833,11 @@ final class AssistantTools
     {
         $found = $id !== '' ? $this->store->changes(1, $id) : [];
         if ($found === []) {
-            return self::fail('No change with this id.');
+            return self::fail('No change with this id. Call list_changes for the ids of recent changes.');
         }
         $now = time();
         if ($found[0]['undone'] !== null) {
-            return self::fail('This change was already undone.');
+            return self::fail('This change was already undone, so nothing was changed. Call list_changes to see what is in place now.');
         }
         $changes = self::storedChanges($found[0]['data']['changes'] ?? null);
         // Settings no longer offered (another plugin turned off or not licensed): nothing is
@@ -880,7 +880,7 @@ final class AssistantTools
             }
         }
         if (!$this->store->markUndone($id, $now)) {
-            return self::fail('This change was already undone.');
+            return self::fail('This change was already undone, so nothing was changed. Call list_changes to see what is in place now.');
         }
         $kept = [];
         $restored = [];
@@ -1032,12 +1032,12 @@ final class AssistantTools
     {
         $reference = \is_string($args['reference'] ?? null) ? strtolower(trim($args['reference'])) : '';
         if ($reference === '') {
-            return self::fail('Give the withdrawal reference.');
+            return self::fail('Give the withdrawal reference, as list_withdrawals shows it.');
         }
         $days = OrderEmailLine::period($this->config->getInt(self::CONFIG . 'withdrawalDays'));
         $list = Uuid::isValid($reference) ? $this->withdrawals->list(1, 1, '', $this->zone($userId), $days, $reference) : ['items' => []];
         if ($list['items'] === []) {
-            return self::fail('No withdrawal with this reference.');
+            return self::fail('No withdrawal with this reference. Call list_withdrawals to find it.');
         }
 
         return self::ok(self::mask($list['items'][0], $details));

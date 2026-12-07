@@ -1,3 +1,6 @@
+# 0.9.14
+- The AI assistant connection now tells your AI assistant more plainly when to use each tool (for example: show the preview and wait for your yes before saving, use only the setting keys the plugin lists), and its error messages say what to do next. What the assistant may do is unchanged. Technical help, not legal advice.
+
 # 0.9.13
 - One optional question on the Shopproof page once setup is done: "How did you find Shopproof?" Pick an answer and press Send answer, or press Do not ask and it never shows again. Only then does your shop open one page on shopproof.app whose address holds your answer and the word shopware. Nothing about your shop, orders or customers is sent. In the seven admin languages.
 

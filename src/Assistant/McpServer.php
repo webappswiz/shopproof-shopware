@@ -298,7 +298,7 @@ final class McpServer
             case 'tools/call':
                 $name = \is_string($params['name'] ?? null) ? $params['name'] : '';
                 if (!\in_array($name, array_column($this->contract['tools'], 'name'), true)) {
-                    return self::reply(200, self::error($id, self::INVALID_PARAMS, 'Unknown tool: ' . substr($name, 0, 60)));
+                    return self::reply(200, self::error($id, self::INVALID_PARAMS, 'Unknown tool: ' . substr($name, 0, 60) . '. Call tools/list for the tools this shop offers.'));
                 }
                 if (isset($params['arguments']) && (!\is_array($params['arguments']) || ($params['arguments'] !== [] && array_is_list($params['arguments'])))) {
                     return self::reply(200, self::error($id, self::INVALID_PARAMS, 'Tool arguments must be an object.'));

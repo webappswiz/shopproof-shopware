@@ -7,34 +7,34 @@
       "name": "get_setup_status",
       "kind": "read",
       "title": "Setup status",
-      "description": "What Shopproof has set up in this shop, what is still missing and what needs the owner. Start here. Technical help, not legal advice.",
+      "description": "What Shopproof has set up in this shop, what is still missing, what needs the owner, and whether the owner has allowed changes. Call this first in every chat about this shop, and again after a change. Technical help, not legal advice: never call the shop compliant.",
       "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
     },
     {
       "name": "list_settings",
       "kind": "read",
       "title": "List settings",
-      "description": "Every Shopproof setting the assistant may read or change, with its current value, the allowed values, a plain description and whether shoppers see it.",
+      "description": "Every Shopproof setting the assistant may read or change, with its key, current value, allowed values, a plain description and whether shoppers see it. Call it before preview_change and use only these exact keys; never guess a key.",
       "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
     },
     {
       "name": "recommend_settings",
       "kind": "read",
       "title": "Recommended switches",
-      "description": "The features this shop's own facts call for (country, products, taxes, shipping, payments) that are still off. Pass their keys to preview_change as switch_on.",
+      "description": "The features this shop's own facts call for (country, products, taxes, shipping, payments) that are still off, each with why. Nothing is changed. To switch them on, pass their keys to preview_change as switch_on.",
       "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
     },
     {
       "name": "preview_change",
       "kind": "read",
       "title": "Preview a change",
-      "description": "Checks a change and says in plain words what would change and what shoppers would see. Nothing is saved. Show the preview to the owner, then call apply_change with its preview_code once they agree.",
+      "description": "Checks a change and says in plain words what would change and what shoppers would see. Nothing is saved. Always call this before apply_change, even when the owner says there is no need to show them. Show the owner every line, then wait for a clear yes. The preview_code works once, for 30 minutes. If the answer says changes are off, tell the owner to turn on Allow changes in Shopproof's AI assistant settings first.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "settings": { "type": "object", "description": "Setting keys from list_settings with their new values." },
-          "switch_on": { "type": "array", "items": { "type": "string" }, "description": "Keys from recommend_settings." },
-          "create_withdrawal_page": { "type": "boolean", "description": "Create and publish the page with the withdrawal form." }
+          "settings": { "type": "object", "description": "Setting keys from list_settings with their new values, in the type and allowed values list_settings shows." },
+          "switch_on": { "type": "array", "items": { "type": "string" }, "description": "Keys from recommend_settings to switch on." },
+          "create_withdrawal_page": { "type": "boolean", "description": "true to create and publish the page with the withdrawal form, when get_setup_status says it is missing." }
         },
         "additionalProperties": false
       }
@@ -43,10 +43,12 @@
       "name": "apply_change",
       "kind": "write",
       "title": "Apply a previewed change",
-      "description": "Saves a change the owner agreed to, using the preview_code from preview_change. Works only when the owner has turned on Allow changes. Every change is recorded and can be undone with undo_change.",
+      "description": "Saves a previewed change. Call it only after the owner has seen that preview and said yes to it in this chat; never on your own. Works only when the owner has turned on Allow changes; you cannot turn that on. Every change is recorded and can be undone with undo_change.",
       "inputSchema": {
         "type": "object",
-        "properties": { "preview_code": { "type": "string" } },
+        "properties": {
+          "preview_code": { "type": "string", "description": "The preview_code from the preview the owner agreed to." }
+        },
         "required": ["preview_code"],
         "additionalProperties": false
       }
@@ -55,10 +57,12 @@
       "name": "list_changes",
       "kind": "read",
       "title": "Changes made by assistants",
-      "description": "The latest changes made through an AI assistant, newest first, with what changed and whether they were undone.",
+      "description": "The latest changes made through an AI assistant, newest first, each with its id, what changed and whether it was undone. Use it to find the change to undo.",
       "inputSchema": {
         "type": "object",
-        "properties": { "limit": { "type": "integer", "minimum": 1, "maximum": 50 } },
+        "properties": {
+          "limit": { "type": "integer", "minimum": 1, "maximum": 50, "description": "How many changes, default 20." }
+        },
         "additionalProperties": false
       }
     },
@@ -66,10 +70,12 @@
       "name": "undo_change",
       "kind": "write",
       "title": "Undo a change",
-      "description": "Puts back the values from before one change. Settings changed since by someone else stay as they are.",
+      "description": "Puts back the values from before one change made through an AI assistant. Settings changed since by someone else stay as they are. Tell the owner which change you will undo before you call it. Works only when Allow changes is on.",
       "inputSchema": {
         "type": "object",
-        "properties": { "change_id": { "type": "string" } },
+        "properties": {
+          "change_id": { "type": "string", "description": "The id of the change, from list_changes or the change_id apply_change returned." }
+        },
         "required": ["change_id"],
         "additionalProperties": false
       }
@@ -78,12 +84,12 @@
       "name": "list_withdrawals",
       "kind": "read",
       "title": "Withdrawals",
-      "description": "Withdrawal requests, newest first, with their state, deadline and refund clock. Customer names and emails are hidden unless the owner turned on Include customer details.",
+      "description": "Withdrawal requests from customers, newest first, with their reference, state, deadline and refund clock. Customer names and emails are hidden unless the owner turned on Include customer details; only the owner can turn it on.",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "state": { "type": "string", "enum": ["all", "received", "return_arrived", "refund_sent", "refund_overdue"] },
-          "limit": { "type": "integer", "minimum": 1, "maximum": 100 }
+          "state": { "type": "string", "enum": ["all", "received", "return_arrived", "refund_sent", "refund_overdue"], "description": "received: request in, return not yet arrived; return_arrived: goods are back, refund not sent; refund_sent: refunded; refund_overdue: the refund deadline has passed without a refund. Default all." },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 100, "description": "How many requests, default 20." }
         },
         "additionalProperties": false
       }
@@ -92,10 +98,10 @@
       "name": "get_withdrawal",
       "kind": "read",
       "title": "One withdrawal",
-      "description": "One withdrawal request by its reference, with items, dates and refund clock. Customer details only with Include customer details on.",
+      "description": "One withdrawal request with its items, dates and refund clock. Customer details only when the owner turned on Include customer details; if they are hidden, do not try to find them another way.",
       "inputSchema": {
         "type": "object",
-        "properties": { "reference": { "type": "string" } },
+        "properties": { "reference": { "type": "string", "description": "The reference as list_withdrawals shows it." } },
         "required": ["reference"],
         "additionalProperties": false
       }
@@ -104,10 +110,12 @@
       "name": "proof_log",
       "kind": "read",
       "title": "Proof log",
-      "description": "The latest entries of the shop's tamper-evident proof log and whether the chain checks out. Entries hold no direct customer identifiers.",
+      "description": "The latest entries of the shop's tamper-evident proof log and whether the chain checks out. Use it when the owner asks whether records were changed. A good chain shows no entry was altered after it was written; it does not prove the records are complete. Entries hold no direct customer identifiers.",
       "inputSchema": {
         "type": "object",
-        "properties": { "limit": { "type": "integer", "minimum": 1, "maximum": 50 } },
+        "properties": {
+          "limit": { "type": "integer", "minimum": 1, "maximum": 50, "description": "How many entries, default 20." }
+        },
         "additionalProperties": false
       }
     }
