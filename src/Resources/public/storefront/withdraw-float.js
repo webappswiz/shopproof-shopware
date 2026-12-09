@@ -75,6 +75,57 @@
       }
     });
   }
+  function cornerTop(doc, win, root) {
+    if (typeof doc.elementsFromPoint !== "function") return Infinity;
+    const r = root.getBoundingClientRect();
+    if (!r.width || !r.height) return Infinity;
+    const half = win.innerHeight / 2;
+    const small = (el) => el.getBoundingClientRect().height <= half;
+    const points = [
+      [r.left + 2, r.top + 2],
+      [r.right - 2, r.top + 2],
+      [r.left + 2, r.bottom - 2],
+      [r.right - 2, r.bottom - 2],
+      [(r.left + r.right) / 2, (r.top + r.bottom) / 2]
+    ];
+    let top = Infinity;
+    const take = (el) => {
+      top = Math.min(top, el.getBoundingClientRect().top);
+    };
+    for (const [x, y] of points) {
+      for (const hit of doc.elementsFromPoint(x, y)) {
+        if (root.contains(hit) || hit === doc.body || hit === doc.documentElement) continue;
+        const fixed = fixedAncestor(hit, doc, win);
+        if (!fixed || fixed.contains(root)) continue;
+        if (small(fixed)) {
+          take(fixed);
+        } else if (hit !== fixed) {
+          if (small(hit)) take(outermostSmall(hit, fixed, small, x, y));
+        } else if (hit.shadowRoot && typeof hit.shadowRoot.elementsFromPoint === "function") {
+          const inner = hit.shadowRoot.elementsFromPoint(x, y).find((e) => e.getRootNode() === hit.shadowRoot);
+          if (inner && small(inner)) take(outermostSmall(inner, null, small, x, y));
+        }
+      }
+    }
+    return top;
+  }
+  function outermostSmall(el, stop, small, x, y) {
+    const holds = (e) => {
+      const b = e.getBoundingClientRect();
+      return b.left <= x && x <= b.right && b.top <= y && y <= b.bottom;
+    };
+    let box = el;
+    for (let e = el.parentElement; e && e !== stop && small(e) && holds(e); e = e.parentElement) {
+      box = e;
+    }
+    return box;
+  }
+  function fixedAncestor(el, doc, win) {
+    for (let e = el; e && e !== doc.body && e !== doc.documentElement; e = e.parentElement) {
+      if (win.getComputedStyle(e).position === "fixed") return e;
+    }
+    return null;
+  }
   function floatButton(doc, win) {
     const root = doc.querySelector(ROOT);
     if (!root) return null;
@@ -87,9 +138,10 @@
     const small = win.innerWidth < 600;
     const gap = small ? GAP_SMALL : GAP;
     const side = root.dataset.side === "left" ? "left" : "right";
+    const base = `max(${gap}px, env(safe-area-inset-bottom))`;
     Object.assign(root.style, {
       position: "fixed",
-      bottom: `max(${gap}px, env(safe-area-inset-bottom))`,
+      bottom: base,
       [side]: `${gap}px`,
       zIndex: "50",
       margin: "0",
@@ -122,7 +174,7 @@
       Object.assign(link.style, {
         minWidth: "0",
         padding: "0.5em 1em",
-        fontSize: "0.875rem",
+        fontSize: "14px",
         lineHeight: "1.3"
       });
     }
@@ -135,10 +187,45 @@
       textAlign: "center",
       boxShadow: "0 2px 8px rgba(0, 0, 0, 0.25)"
     });
-    const room = () => Math.ceil(root.getBoundingClientRect().height) + gap * 2;
+    let raised = 0;
+    const lift = () => {
+      root.style.bottom = base;
+      const top = cornerTop(doc, win, root);
+      raised = top < Infinity ? Math.min(Math.max(0, Math.ceil(win.innerHeight - top)), Math.floor(win.innerHeight / 2)) : 0;
+      if (raised) root.style.bottom = `max(${raised + gap}px, env(safe-area-inset-bottom))`;
+      if (reserve) reserve();
+    };
+    let reserve = null;
+    lift();
+    let queued = false;
+    const relift = () => {
+      if (queued) return;
+      queued = true;
+      (win.requestAnimationFrame || ((f) => win.setTimeout(f, 16)))(() => {
+        queued = false;
+        lift();
+      });
+    };
+    if (win.addEventListener) {
+      win.addEventListener("load", relift);
+      win.addEventListener("resize", relift);
+      let still = 0;
+      win.addEventListener(
+        "scroll",
+        () => {
+          if (!win.setTimeout) return;
+          if (still) win.clearTimeout(still);
+          still = win.setTimeout(relift, 250);
+        },
+        { passive: true }
+      );
+    }
+    if (win.MutationObserver) new win.MutationObserver(relift).observe(doc.body, { childList: true });
+    if (win.setTimeout) [1500, 4e3, 8e3].forEach((ms) => win.setTimeout(relift, ms));
+    const room = () => Math.ceil(root.getBoundingClientRect().height) + gap * 2 + raised;
     const html = doc.documentElement;
     const before = parseFloat(win.getComputedStyle(doc.body).paddingBottom) || 0;
-    const reserve = () => {
+    reserve = () => {
       const r = room();
       doc.body.style.paddingBottom = `${before + r}px`;
       html.style.scrollPaddingBottom = `${r}px`;
@@ -160,7 +247,7 @@
       });
       others.forEach((a) => io.observe(a));
     }
-    return { root, link, others, show, seen };
+    return { root, link, others, show, seen, lift };
   }
 
   // src/entries/withdraw-float.mjs
