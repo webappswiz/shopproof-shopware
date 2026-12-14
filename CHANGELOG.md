@@ -1,3 +1,6 @@
+# 0.9.17
+- Withdrawal report (PDF): names and items in Polish, Romanian, Greek, Bulgarian and other EU languages now print as written. The report uses Noto Sans, which ships with the plugin (Latin, Greek and Cyrillic letters, SIL Open Font License 1.1); before, letters outside Western and Central European sets became "?". Nothing is downloaded.
+
 # 0.9.16
 - Floating withdrawal button: when a chat button or another widget already sits in the same corner, the button now sits just above it instead of covering it, and moves back down when that widget goes away or is hidden. A pop-up that covers the whole screen does not move it.
 - Floating withdrawal button on phones: the text is now 14 px on every theme. Before, a theme with a small base font size could shrink it to under 9 px.

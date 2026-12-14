@@ -1,3 +1,6 @@
+# 0.9.17
+- Widerrufsbericht (PDF): Namen und Artikel auf Polnisch, Rumänisch, Griechisch, Bulgarisch und in anderen EU-Sprachen erscheinen jetzt so, wie sie geschrieben sind. Der Bericht nutzt Noto Sans, das mit dem Plugin kommt (lateinische, griechische und kyrillische Buchstaben, SIL Open Font License 1.1); vorher wurden Buchstaben außerhalb der west- und mitteleuropäischen Zeichensätze zu „?“. Es wird nichts heruntergeladen.
+
 # 0.9.16
 - Schwebender Widerrufsbutton: Liegt in derselben Ecke schon ein Chat-Button oder ein anderes Widget, sitzt der Button jetzt knapp darüber statt es zu verdecken, und rutscht wieder nach unten, wenn das Widget verschwindet oder ausgeblendet wird. Ein Pop-up über den ganzen Bildschirm verschiebt ihn nicht.
 - Schwebender Widerrufsbutton auf dem Handy: Die Schrift ist jetzt in jedem Theme 14 px groß. Vorher konnte ein Theme mit kleiner Grundschrift sie auf unter 9 px verkleinern.

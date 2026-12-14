@@ -3,12 +3,14 @@
 namespace Shopproof\Compliance\Report;
 
 /**
- * A small PDF writer for text reports: A4 pages, Helvetica, Helvetica-Bold and Courier, filled
+ * A small PDF writer for text reports: A4 pages, Noto Sans (regular and bold) and Courier, filled
  * boxes, tables and links. Used by the free withdrawal report (decision 0059). A copy of Shopproof
  * Pro's writer (Shopproof\Pro\Proof\Pdf) without images, so the free plugin needs no PDF library
  * and Pro keeps working next to older free versions; the layout is the proof pack layout in
- * decision 0013, the same as the WooCommerce (Shopproof_Pdf) and Shopify writers. Text is written
- * in Windows-1252 (Windows-1250 for Polish).
+ * decision 0013, the same as the WooCommerce (Shopproof_Pdf) and Shopify writers. Text is drawn in
+ * Noto Sans, shipped in Resources/fonts (cut down to Latin, Greek and Cyrillic, packages/pdf-fonts),
+ * so names in Polish, Romanian, Greek or Bulgarian print as written; without those files it falls
+ * back to Helvetica in Windows-1252 (Windows-1250 for Polish). Hashes and links stay in Courier.
  *
  * @phpstan-type Image array{width: int, height: int, dict: string, data: string, smask: string}
  * @phpstan-type Cells array{lines: array<int, list<string>>, mono: array<int, bool>, size: float, height: float}
@@ -119,6 +121,12 @@ final class Pdf
 
     /** @var list<string> every text drawn, by number; page streams hold the number until output() picks the character set */
     private array $texts = [];
+
+    /** @var list<string> the font resource of each text, by number (F1 regular, F2 bold, F3 Courier) */
+    private array $textFonts = [];
+
+    /** @var array<string, array<int, int>> glyphs drawn in Noto Sans, by font resource: glyph number to the code point it shows */
+    private array $glyphs = ['F1' => [], 'F2' => []];
 
     /** @var array<string, int> widths already looked up, by face and character */
     private static array $widths = [];
@@ -505,8 +513,9 @@ final class Pdf
     private function textOp(float $x, float $y, float $size, string $text, string $font, string $color): string
     {
         $this->texts[] = $text;
+        $this->textFonts[] = $font;
 
-        return \sprintf("%s rg BT /%s %.2F Tf %.2F %.2F Td (\x01%d\x02) Tj ET\n", self::rgb($color), $font, $size, $x, $y, \count($this->texts) - 1);
+        return \sprintf("%s rg BT /%s %.2F Tf %.2F %.2F Td \x01%d\x02 Tj ET\n", self::rgb($color), $font, $size, $x, $y, \count($this->texts) - 1);
     }
 
     /** Six hex digits as PDF colour numbers. */
@@ -616,6 +625,10 @@ final class Pdf
     {
         $key = ($bold ? 'b' : 'r') . $c;
         if (!isset(self::$widths[$key])) {
+            $noto = self::noto();
+            if ($noto !== null) {
+                return self::$widths[$key] = (int) $noto['widths'][$bold ? 'bold' : 'regular'][self::glyph($c, $noto)];
+            }
             $code = mb_ord($c);
             if (isset(self::CP1250_WIDTHS[$code])) {
                 $width = self::CP1250_WIDTHS[$code][$bold ? 1 : 0];
@@ -631,7 +644,8 @@ final class Pdf
     }
 
     /**
-     * Width of text in points, from Helvetica's metrics (Courier is 600 units for every glyph).
+     * Width of text in points, from Noto Sans's metrics (Helvetica's without the font files; Courier
+     * is 600 units for every glyph).
      */
     public static function textWidth(string $text, float $size, bool $bold = false, bool $mono = false): float
     {
@@ -749,6 +763,113 @@ final class Pdf
         return $ops;
     }
 
+    /**
+     * The Noto Sans metrics shipped in Resources/fonts (glyph numbers by code point, widths by
+     * glyph), or null when the font files are missing, so the writer falls back to Helvetica.
+     *
+     * @return array{ascent: int, descent: int, capHeight: int, bbox: array<string, list<int>>, cmap: array<int|string, int>, widths: array<string, list<int>>, dir: string}|null
+     */
+    public static function noto(): ?array
+    {
+        /** @var array<string, mixed>|false|null $metrics loaded once: false before the first look */
+        static $metrics = false;
+        if ($metrics === false) {
+            $metrics = null;
+            $dir = \dirname(__DIR__) . '/Resources/fonts/';
+            $file = $dir . 'noto-sans-metrics.json';
+            if (is_readable($file) && is_readable($dir . 'NotoSans-Regular.ttf') && is_readable($dir . 'NotoSans-Bold.ttf')) {
+                $data = json_decode((string) file_get_contents($file), true);
+                $cmap = \is_array($data) ? ($data['cmap'] ?? null) : null;
+                $widths = \is_array($data) ? ($data['widths'] ?? null) : null;
+                if (\is_array($data) && \is_array($cmap) && isset($cmap[63]) && \is_array($widths) && isset($widths['regular'], $widths['bold'])) {
+                    $data['dir'] = $dir;
+                    $metrics = $data;
+                }
+            }
+        }
+
+        /** @var array{ascent: int, descent: int, capHeight: int, bbox: array<string, list<int>>, cmap: array<int|string, int>, widths: array<string, list<int>>, dir: string}|null $metrics */
+        return $metrics;
+    }
+
+    /**
+     * The Noto Sans glyph number of one character: spaces and line breaks draw as a space, a letter
+     * the font lacks (Chinese, Arabic, emoji) as "?".
+     *
+     * @param array{cmap: array<int|string, int>} $noto
+     */
+    private static function glyph(string $c, array $noto): int
+    {
+        $code = preg_match('/^\s$/u', $c) === 1 ? 32 : mb_ord($c);
+
+        return (int) ($noto['cmap'][$code] ?? $noto['cmap'][63]);
+    }
+
+    /**
+     * One text as Noto Sans glyph numbers in hex, two bytes each, noting each glyph for the font's
+     * width list and its text map (so the PDF can be searched and copied).
+     *
+     * @param array{cmap: array<int|string, int>} $noto
+     */
+    private function glyphHex(string $text, string $font, array $noto): string
+    {
+        if (class_exists(\Normalizer::class)) {
+            $text = \Normalizer::normalize($text, \Normalizer::FORM_C) ?: $text;
+        }
+        $hex = '';
+        foreach (mb_str_split($text) as $c) {
+            $gid = self::glyph($c, $noto);
+            if (!isset($this->glyphs[$font][$gid])) {
+                $code = (int) mb_ord($c);
+                $this->glyphs[$font][$gid] = isset($noto['cmap'][$code]) ? $code : (preg_match('/^\s$/u', $c) === 1 ? 32 : 63);
+            }
+            $hex .= \sprintf('%04X', $gid);
+        }
+
+        return $hex;
+    }
+
+    /**
+     * The PDF objects of one embedded Noto Sans face: the Type0 font (key 0) and, from $next on,
+     * its CID font, descriptor, font file and text map.
+     *
+     * @param array{ascent: int, descent: int, capHeight: int, bbox: array<string, list<int>>, widths: array<string, list<int>>, dir: string} $noto
+     *
+     * @return array<int, string>
+     */
+    private function notoObjects(int $next, string $font, array $noto): array
+    {
+        $bold = $font === 'F2';
+        $face = $bold ? 'bold' : 'regular';
+        $name = $bold ? 'NotoSans-Bold' : 'NotoSans-Regular';
+        $glyphs = $this->glyphs[$font];
+        ksort($glyphs);
+        $widths = '';
+        $map = [];
+        foreach ($glyphs as $gid => $code) {
+            $widths .= \sprintf('%d [%d] ', $gid, $noto['widths'][$face][$gid]);
+            $map[] = \sprintf('<%04X> <%s>', $gid, strtoupper(bin2hex((string) mb_convert_encoding(mb_chr($code, 'UTF-8'), 'UTF-16BE', 'UTF-8'))));
+        }
+        $cmap = "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n";
+        foreach (array_chunk($map, 100) as $chunk) {
+            $cmap .= \count($chunk) . " beginbfchar\n" . implode("\n", $chunk) . "\nendbfchar\n";
+        }
+        $cmap .= "endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend";
+        $file = (string) file_get_contents($noto['dir'] . $name . '.ttf');
+        $data = \function_exists('gzcompress') ? gzcompress($file) : false;
+        $flate = \is_string($data) ? ' /Filter /FlateDecode' : '';
+        $data = \is_string($data) ? $data : $file;
+        $box = $noto['bbox'][$face];
+
+        return [
+            0 => \sprintf('<< /Type /Font /Subtype /Type0 /BaseFont /%s /Encoding /Identity-H /DescendantFonts [%d 0 R] /ToUnicode %d 0 R >>', $name, $next, $next + 3),
+            $next => \sprintf('<< /Type /Font /Subtype /CIDFontType2 /BaseFont /%s /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor %d 0 R /DW 600 /W [%s] /CIDToGIDMap /Identity >>', $name, $next + 1, trim($widths)),
+            $next + 1 => \sprintf('<< /Type /FontDescriptor /FontName /%s /Flags 32 /FontBBox [%d %d %d %d] /ItalicAngle 0 /Ascent %d /Descent %d /CapHeight %d /StemV %d /FontFile2 %d 0 R >>', $name, $box[0], $box[1], $box[2], $box[3], $noto['ascent'], $noto['descent'], $noto['capHeight'], $bold ? 140 : 80, $next + 2),
+            $next + 2 => '<< /Length ' . \strlen($data) . ' /Length1 ' . \strlen($file) . $flate . " >>\nstream\n" . $data . "\nendstream",
+            $next + 3 => '<< /Length ' . \strlen($cmap) . " >>\nstream\n" . $cmap . "\nendstream",
+        ];
+    }
+
     /** A text for the document properties: Windows-1252 when it holds every character, else UTF-16. */
     private static function infoString(string $text): string
     {
@@ -777,7 +898,8 @@ final class Pdf
             $streams[$i] = $content . $this->decoration($i, $count);
         }
         $charset = self::charset([...$this->texts, $this->title]);
-        $encoding = $charset === 'cp1250'
+        $noto = self::noto();
+        $encoding = $charset === 'cp1250' && $noto === null
             ? '<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [128 /' . implode(' /', self::CP1250_GLYPHS) . '] >>'
             : '/WinAnsiEncoding';
         $objects = [
@@ -811,11 +933,29 @@ final class Pdf
                 $annots[] = $number . ' 0 R';
                 $objects[$number] = \sprintf('<< /Type /Annot /Subtype /Link /Rect [%.2F %.2F %.2F %.2F] /Border [0 0 0] /A << /S /URI /URI (%s) >> >>', $link[0], $link[1], $link[2], $link[3], self::escape($link[4]));
             }
-            $texts = $this->texts;
-            $stream = (string) preg_replace_callback('/\x01(\d+)\x02/', static fn (array $m): string => self::escape($texts[(int) $m[1]] ?? '', $charset), $raw);
+            $stream = (string) preg_replace_callback('/\x01(\d+)\x02/', function (array $m) use ($charset, $noto): string {
+                $n = (int) $m[1];
+                $text = $this->texts[$n] ?? '';
+                $font = $this->textFonts[$n] ?? 'F1';
+                if ($noto === null || $font === 'F3') {
+                    return '(' . self::escape($text, $noto === null ? $charset : 'cp1252') . ')';
+                }
+
+                return '<' . $this->glyphHex($text, $font, $noto) . '>';
+            }, $raw);
             $page = 7 + 2 * $i;
             $objects[$page] = \sprintf('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %.2F %.2F] /Resources << %s >>%s /Contents %d 0 R >>', self::WIDTH, self::HEIGHT, $resources, $annots !== [] ? ' /Annots [' . implode(' ', $annots) . ']' : '', $page + 1);
             $objects[$page + 1] = '<< /Length ' . \strlen($stream) . " >>\nstream\n" . $stream . 'endstream';
+        }
+        if ($noto !== null) {
+            // Objects 3 and 4 become the Noto Sans faces; their parts follow everything else.
+            foreach ([3 => 'F1', 4 => 'F2'] as $number => $font) {
+                $parts = $this->notoObjects($next, $font, $noto);
+                $objects[$number] = $parts[0];
+                unset($parts[0]);
+                $objects += $parts;
+                $next += 4;
+            }
         }
         $objects += $imageObjects;
         ksort($objects);
