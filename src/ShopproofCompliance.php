@@ -13,7 +13,7 @@ use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Shopware\Core\Framework\Plugin\Context\UpdateContext;
 
 /**
- * Shopproof EU Compliance for Shopware 6.7.
+ * EU Compliance by Shopproof for Shopware 6.7.
  *
  * Runs entirely on the shop's own server. The only outside request is the daily download of the
  * public Shopproof rules file, and only when the merchant asks for it. Withdrawal records and the

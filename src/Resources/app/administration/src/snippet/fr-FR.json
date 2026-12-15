@@ -10,7 +10,7 @@
             "loadFailed": "Les règles n'ont pas pu être chargées. Rechargez la page et réessayez.",
             "notYet": "La liste des règles fournie avec l'extension est manquante. Réinstallez l'extension ou cliquez sur « Rechercher les mises à jour des règles maintenant ».",
             "version": "Version des règles {version}, téléchargée le {date}.",
-            "countriesHint": "Choisissez les pays où vous vendez sous Extensions > Mes extensions > Shopproof EU Compliance > Configure. Les règles valables dans toute l'UE sont toujours affichées.",
+            "countriesHint": "Choisissez les pays où vous vendez sous Extensions > Mes extensions > EU Compliance by Shopproof > Configure. Les règles valables dans toute l'UE sont toujours affichées.",
             "groupTitle": "{country} : {count} règles",
             "effectiveFrom": "En vigueur depuis le",
             "whereInShop": "Où dans la boutique",
@@ -166,7 +166,7 @@
             "label": "Informations produit Shopproof",
             "previewText": "Étiquette de durabilité, sécurité des produits, mention de garantie",
             "elementText": "Sur la page produit, ce bloc affiche l'étiquette de durabilité, les informations de sécurité des produits et la mention européenne de garantie légale, chacune là où elle s'applique. Un bloc que la zone d'achat ou la description affiche déjà sur la page n'est pas répété.",
-            "configText": "Rien à régler ici. Le contenu provient de chaque produit et des réglages Shopproof sous Extensions > Mes extensions > Shopproof EU Compliance > Configure."
+            "configText": "Rien à régler ici. Le contenu provient de chaque produit et des réglages Shopproof sous Extensions > Mes extensions > EU Compliance by Shopproof > Configure."
         },
         "layouts": {
             "title": "Pages produit",

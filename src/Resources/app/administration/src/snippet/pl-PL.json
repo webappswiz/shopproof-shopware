@@ -10,7 +10,7 @@
             "loadFailed": "Nie udało się wczytać przepisów. Odśwież stronę i spróbuj ponownie.",
             "notYet": "Brakuje listy przepisów dostarczanej z wtyczką. Zainstaluj wtyczkę ponownie lub kliknij „Sprawdź aktualizacje przepisów teraz”.",
             "version": "Wersja przepisów {version}, pobrana {date}.",
-            "countriesHint": "Wybierz kraje, do których sprzedajesz, w sekcji Rozszerzenia > Moje rozszerzenia > Shopproof EU Compliance > „Configure”. Przepisy obowiązujące w całej UE są zawsze wyświetlane.",
+            "countriesHint": "Wybierz kraje, do których sprzedajesz, w sekcji Rozszerzenia > Moje rozszerzenia > EU Compliance by Shopproof > „Configure”. Przepisy obowiązujące w całej UE są zawsze wyświetlane.",
             "groupTitle": "{country}: przepisy ({count})",
             "effectiveFrom": "Obowiązuje od",
             "whereInShop": "Gdzie w sklepie",
@@ -166,7 +166,7 @@
             "label": "Informacje o produkcie Shopproof",
             "previewText": "Etykieta trwałości, bezpieczeństwo produktów, informacja o rękojmi",
             "elementText": "Na stronie produktu ten element pokazuje etykietę trwałości, informacje o bezpieczeństwie produktu i unijną informację o rękojmi, każdą tam, gdzie ma zastosowanie. Blok, który pole zakupu lub opis już pokazuje na stronie, nie jest powtarzany.",
-            "configText": "Nie ma tu nic do ustawienia. Treść pochodzi z każdego produktu oraz z ustawień Shopproof w sekcji Rozszerzenia > Moje rozszerzenia > Shopproof EU Compliance > „Configure”."
+            "configText": "Nie ma tu nic do ustawienia. Treść pochodzi z każdego produktu oraz z ustawień Shopproof w sekcji Rozszerzenia > Moje rozszerzenia > EU Compliance by Shopproof > „Configure”."
         },
         "layouts": {
             "title": "Strony produktów",

@@ -10,7 +10,7 @@
             "loadFailed": "De regels konden niet worden geladen. Laad de pagina opnieuw en probeer het nog eens.",
             "notYet": "De regellijst die met de plugin wordt meegeleverd, ontbreekt. Installeer de plugin opnieuw of klik op “Nu op regelupdates controleren”.",
             "version": "Regelversie {version}, gedownload op {date}.",
-            "countriesHint": "Kies de landen waar u naar verkoopt onder Extensies > Mijn extensies > Shopproof EU Compliance > Configure. EU-brede regels worden altijd getoond.",
+            "countriesHint": "Kies de landen waar u naar verkoopt onder Extensies > Mijn extensies > EU Compliance by Shopproof > Configure. EU-brede regels worden altijd getoond.",
             "groupTitle": "{country}: {count} regels",
             "effectiveFrom": "Van kracht vanaf",
             "whereInShop": "Waar in de winkel",
@@ -166,7 +166,7 @@
             "label": "Shopproof-productinformatie",
             "previewText": "Duurzaamheidslabel, productveiligheid, garantievermelding",
             "elementText": "Op de productpagina toont dit het duurzaamheidslabel, de informatie over productveiligheid en de EU-garantievermelding over de wettelijke garantie, elk waar dat van toepassing is. Een blok dat het koopvak of de beschrijving al op de pagina toont, wordt niet herhaald.",
-            "configText": "Hier valt niets in te stellen. De inhoud komt van elk product en van de Shopproof-instellingen onder Extensies > Mijn extensies > Shopproof EU Compliance > Configure."
+            "configText": "Hier valt niets in te stellen. De inhoud komt van elk product en van de Shopproof-instellingen onder Extensies > Mijn extensies > EU Compliance by Shopproof > Configure."
         },
         "layouts": {
             "title": "Productpagina’s",

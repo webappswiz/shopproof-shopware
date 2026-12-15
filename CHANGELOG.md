@@ -1,3 +1,6 @@
+# 0.9.18
+- New name: the plugin is now called EU Compliance by Shopproof, the same name as our Shopify app. You find it under Extensions, My extensions, EU Compliance by Shopproof. Nothing else changes: your settings, records and storefront parts stay as they are.
+
 # 0.9.17
 - Withdrawal report (PDF): names and items in Polish, Romanian, Greek, Bulgarian and other EU languages now print as written. The report uses Noto Sans, which ships with the plugin (Latin, Greek and Cyrillic letters, SIL Open Font License 1.1); before, letters outside Western and Central European sets became "?". Nothing is downloaded.
 

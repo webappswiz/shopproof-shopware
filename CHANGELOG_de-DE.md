@@ -1,3 +1,6 @@
+# 0.9.18
+- Neuer Name: Das Plugin heißt jetzt EU Compliance by Shopproof, so wie unsere Shopify-App. Sie finden es unter Erweiterungen, Meine Erweiterungen, EU Compliance by Shopproof. Sonst ändert sich nichts: Ihre Einstellungen, Einträge und die Teile im Shop bleiben, wie sie sind.
+
 # 0.9.17
 - Widerrufsbericht (PDF): Namen und Artikel auf Polnisch, Rumänisch, Griechisch, Bulgarisch und in anderen EU-Sprachen erscheinen jetzt so, wie sie geschrieben sind. Der Bericht nutzt Noto Sans, das mit dem Plugin kommt (lateinische, griechische und kyrillische Buchstaben, SIL Open Font License 1.1); vorher wurden Buchstaben außerhalb der west- und mitteleuropäischen Zeichensätze zu „?“. Es wird nichts heruntergeladen.
 

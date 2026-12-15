@@ -10,7 +10,7 @@
             "loadFailed": "The rules could not be loaded. Reload the page and try again.",
             "notYet": "The rules list that ships with the plugin is missing. Reinstall the plugin, or press \"Check for rule updates now\".",
             "version": "Rules version {version}, downloaded {date}.",
-            "countriesHint": "Choose the countries you sell to under Extensions > My extensions > Shopproof EU Compliance > Configure. EU-wide rules are always shown.",
+            "countriesHint": "Choose the countries you sell to under Extensions > My extensions > EU Compliance by Shopproof > Configure. EU-wide rules are always shown.",
             "groupTitle": "{country}: {count} rules",
             "effectiveFrom": "In force from",
             "whereInShop": "Where in the shop",
@@ -166,7 +166,7 @@
             "label": "Shopproof product information",
             "previewText": "Durability label, product safety, guarantee notice",
             "elementText": "On the product page this shows the durability label, the product safety information and the EU legal guarantee notice, each where it applies. A block the buy box or the description already shows on the page is not repeated.",
-            "configText": "Nothing to set here. The content comes from each product and from the Shopproof settings under Extensions > My extensions > Shopproof EU Compliance > Configure."
+            "configText": "Nothing to set here. The content comes from each product and from the Shopproof settings under Extensions > My extensions > EU Compliance by Shopproof > Configure."
         },
         "layouts": {
             "title": "Product pages",

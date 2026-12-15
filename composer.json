@@ -1,7 +1,7 @@
 {
     "name": "shopproof/compliance",
     "description": "EU compliance help for Shopware shops: withdrawal button, product safety (GPSR) with hazard labels, guarantee notice, durability label, take-back, proof log. Not legal advice.",
-    "version": "0.9.17",
+    "version": "0.9.18",
     "type": "shopware-platform-plugin",
     "license": "MIT",
     "keywords": [
@@ -39,8 +39,8 @@
     "extra": {
         "shopware-plugin-class": "Shopproof\\Compliance\\ShopproofCompliance",
         "label": {
-            "en-GB": "Shopproof EU Compliance",
-            "de-DE": "Shopproof EU-Compliance"
+            "en-GB": "EU Compliance by Shopproof",
+            "de-DE": "EU Compliance by Shopproof"
         },
         "description": {
             "en-GB": "Technical help with EU shop rules: withdrawal button, product safety (GPSR) and hazard labels, guarantee notice, durability label, take-back, proof log. Not legal advice.",

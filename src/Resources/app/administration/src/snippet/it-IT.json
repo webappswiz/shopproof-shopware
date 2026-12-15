@@ -10,7 +10,7 @@
             "loadFailed": "Non è stato possibile caricare le regole. Ricarichi la pagina e riprovi.",
             "notYet": "Manca l'elenco delle regole fornito con il plugin. Reinstalli il plugin oppure clicchi su «Controlla ora gli aggiornamenti delle regole».",
             "version": "Versione delle regole {version}, scaricata il {date}.",
-            "countriesHint": "Scelga i paesi in cui vende in Estensioni > Le mie estensioni > Shopproof EU Compliance > Configure. Le regole valide in tutta l'UE vengono sempre mostrate.",
+            "countriesHint": "Scelga i paesi in cui vende in Estensioni > Le mie estensioni > EU Compliance by Shopproof > Configure. Le regole valide in tutta l'UE vengono sempre mostrate.",
             "groupTitle": "{country}: {count} regole",
             "effectiveFrom": "In vigore dal",
             "whereInShop": "Dove nel negozio",
@@ -166,7 +166,7 @@
             "label": "Informazioni prodotto Shopproof",
             "previewText": "Etichetta di durabilità, sicurezza dei prodotti, avviso sulla garanzia",
             "elementText": "Nella pagina prodotto questo blocco mostra l'etichetta di durabilità, le informazioni sulla sicurezza dei prodotti e l'avviso UE sulla garanzia legale, ciascuno dove serve. Un blocco già mostrato nella pagina dal riquadro di acquisto o dalla descrizione non viene ripetuto.",
-            "configText": "Qui non c'è nulla da impostare. Il contenuto proviene da ogni prodotto e dalle impostazioni di Shopproof in Estensioni > Le mie estensioni > Shopproof EU Compliance > Configure."
+            "configText": "Qui non c'è nulla da impostare. Il contenuto proviene da ogni prodotto e dalle impostazioni di Shopproof in Estensioni > Le mie estensioni > EU Compliance by Shopproof > Configure."
         },
         "layouts": {
             "title": "Pagine prodotto",

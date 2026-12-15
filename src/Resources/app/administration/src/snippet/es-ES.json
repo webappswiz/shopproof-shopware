@@ -10,7 +10,7 @@
             "loadFailed": "No se han podido cargar las normas. Vuelva a cargar la página e inténtelo de nuevo.",
             "notYet": "Falta la lista de normas que viene con el plugin. Reinstale el plugin o pulse «Buscar actualizaciones de normas ahora».",
             "version": "Versión de las normas {version}, descargada el {date}.",
-            "countriesHint": "Elija los países a los que vende en Extensiones > Mis extensiones > Shopproof EU Compliance > Configure. Las normas de toda la UE se muestran siempre.",
+            "countriesHint": "Elija los países a los que vende en Extensiones > Mis extensiones > EU Compliance by Shopproof > Configure. Las normas de toda la UE se muestran siempre.",
             "groupTitle": "{country}: {count} normas",
             "effectiveFrom": "En vigor desde",
             "whereInShop": "Dónde en la tienda",
@@ -166,7 +166,7 @@
             "label": "Información de producto de Shopproof",
             "previewText": "Etiqueta de durabilidad, seguridad de productos, aviso de garantía",
             "elementText": "En la página de producto muestra la etiqueta de durabilidad, la información de seguridad de productos y el aviso de garantía legal de la UE, cada uno donde corresponda. Un bloque que la zona de compra o la descripción ya muestran en la página no se repite.",
-            "configText": "Aquí no hay nada que configurar. El contenido viene de cada producto y de los ajustes de Shopproof en Extensiones > Mis extensiones > Shopproof EU Compliance > Configure."
+            "configText": "Aquí no hay nada que configurar. El contenido viene de cada producto y de los ajustes de Shopproof en Extensiones > Mis extensiones > EU Compliance by Shopproof > Configure."
         },
         "layouts": {
             "title": "Páginas de producto",
