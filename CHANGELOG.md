@@ -1,3 +1,6 @@
+# 0.9.20
+- EU deforestation rules (EUDR): the help text for the reference number no longer gives leather goods as an example, because leather is not on the EU list (Delegated Regulation (EU) 2026/2102). Technical help, not legal advice.
+
 # 0.9.19
 - EU deforestation rules (EUDR): the rule text now follows the EU list as amended by Delegated Regulation (EU) 2026/2102. Cattle hides and leather are no longer on it; leather goods such as bags and shoes never were. Nothing else changes. Technical help, not legal advice.
 - Cancel button: nobody can close the cancel form for your customers any more by sending many fake cancellations. Before, after 100 in an hour from all connections together, the form refused everyone. Now cancellations are still kept and your copy still arrives; above 100 an hour, or past 3 an hour to one email address, only the confirmation email to the customer pauses (the page shows the details to keep instead), and only a flood of 500 an hour is refused. One IPv6 connection (a /64 network) counts as one visitor.
