@@ -5,6 +5,7 @@
 {% if shopproofNotice %}
     {% set pageLang = context.languageInfo.localeCode|slice(0, 2)|lower %}
     <figure class="shopproof shopproof-guarantee mt-4"{% if pageLang != shopproofNotice.lang %} lang="{{ shopproofNotice.lang }}"{% endif %}>
+        {% if shopproofNotice.fold %}<style>figure.shopproof-guarantee{margin:0}.shopproof-guarantee-fold>summary{cursor:pointer;list-style:none}.shopproof-guarantee-fold>summary::-webkit-details-marker{display:none}.shopproof-guarantee-fold>summary::after{content:"";display:inline-block;inline-size:0.45em;block-size:0.45em;margin-inline-start:0.5em;border-inline-end:2px solid currentColor;border-block-end:2px solid currentColor;transform:translateY(-0.2em) rotate(45deg)}.shopproof-guarantee-fold[open]>summary::after{transform:translateY(0.1em) rotate(-135deg)}.shopproof-guarantee-fold[open]>summary{margin-block-end:0.5em}</style><details class="shopproof-guarantee-fold"><summary>{{ shopproofNotice.title }}</summary>{% endif %}
         <img src="{{ asset('bundles/shopproofcompliance/storefront/guarantee/' ~ shopproofNotice.file, 'asset') }}"
              alt="{{ shopproofNotice.alt }}"
              width="400"
@@ -19,5 +20,6 @@
                 {% endfor %}
             </details>
         </figcaption>
+        {% if shopproofNotice.fold %}</details>{% endif %}
     </figure>
 {% endif %}

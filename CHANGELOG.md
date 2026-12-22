@@ -1,3 +1,8 @@
+# 0.9.19
+- EU deforestation rules (EUDR): the rule text now follows the EU list as amended by Delegated Regulation (EU) 2026/2102. Cattle hides and leather are no longer on it; leather goods such as bags and shoes never were. Nothing else changes. Technical help, not legal advice.
+- Cancel button: nobody can close the cancel form for your customers any more by sending many fake cancellations. Before, after 100 in an hour from all connections together, the form refused everyone. Now cancellations are still kept and your copy still arrives; above 100 an hour, or past 3 an hour to one email address, only the confirmation email to the customer pauses (the page shows the details to keep instead), and only a flood of 500 an hour is refused. One IPv6 connection (a /64 network) counts as one visitor.
+- Cancel button: the customer's confirmation email no longer puts what the visitor typed in its subject (it names the reference instead), and leaves out web addresses, email addresses and phone numbers typed into the form. Your copy keeps exactly what was typed. This stops the form from being used to send messages to other people. The error text no longer says "in a few minutes".
+
 # 0.9.18
 - New name: the plugin is now called EU Compliance by Shopproof, the same name as our Shopify app. You find it under Extensions, My extensions, EU Compliance by Shopproof. Nothing else changes: your settings, records and storefront parts stay as they are.
 

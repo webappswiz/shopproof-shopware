@@ -20,9 +20,15 @@ final class CancelForm
     /** A hidden field that people leave empty and bots fill in. */
     public const HONEYPOT = 'website';
 
-    /** Cancellations per connection and per shop in an hour. */
+    /**
+     * Cancellations per connection an hour (refused above), customer confirmations per email
+     * address and per shop an hour (above them only the confirmation pauses), and the shop-wide
+     * flood limit (refused above). See CancelService.
+     */
     public const RATE_LIMIT = 5;
+    public const ADDRESS_LIMIT = 3;
     public const SITE_LIMIT = 100;
+    public const SITE_HARD = 500;
 
     public const LANGUAGES = ['en', 'de', 'fr', 'it', 'nl'];
 
@@ -225,6 +231,38 @@ final class CancelForm
     }
 
     /**
+     * Text a visitor typed, made safe to put in an email to an address they gave: web addresses,
+     * email addresses, bare IP addresses and phone numbers become [...]. Initials such as "J.Doe"
+     * and numbers such as "12.5 kg" stay. Same rules as the WordPress plugins.
+     *
+     * @param string $kind 'reference' keeps long numbers written without spaces (contract numbers)
+     */
+    public static function unlink(string $text, string $kind = 'text'): string
+    {
+        $dot = '[.\x{3002}\x{FF0E}\x{FF61}\x{2024}\x{FE52}]';
+        $text = (string) preg_replace('#(?:\b[a-z][a-z0-9+.-]*://|\bwww' . $dot . ')\S*#iu', '[...]', $text);
+        $text = (string) preg_replace('#\S*[@\x{FF20}]\S*#u', '[...]', $text);
+        $text = (string) preg_replace('#(?<![\p{N}.])\d{1,3}(?:' . $dot . '\d{1,3}){3}(?::\d+)?(?:/\S*)?#u', '[...]', $text);
+        $text = (string) preg_replace_callback(
+            '#(?<![\p{L}\p{N}-])[\p{L}\p{N}-]+(?:' . $dot . '[\p{L}\p{N}-]+)*' . $dot . '(?:\p{L}{2,}|xn--[a-z0-9-]+)(?![\p{L}\p{N}-])(?:/\S*)?#iu',
+            static fn (array $m): string => preg_match('#^(?:\p{Lu}' . $dot . ')+\p{Lu}\p{Ll}+$#u', $m[0]) === 1 ? $m[0] : '[...]',
+            $text
+        );
+
+        return (string) preg_replace_callback(
+            '#\+?\(?\d[\d\s()./-]{5,}\d#u',
+            static function (array $m) use ($kind): string {
+                $digits = preg_match_all('/\d/', $m[0]);
+                $date = preg_match('#^\d{1,4}[./-]\d{1,2}[./-]\d{2,4}$#', $m[0]) === 1;
+                $spaced = $kind !== 'reference' || preg_match('#^\+|[\s()]#', $m[0]) === 1;
+
+                return $digits >= 7 && !$date && $spaced ? '[...]' : $m[0];
+            },
+            $text
+        );
+    }
+
+    /**
      * @param array<string, string> $record
      */
     public function detailsText(array $record, string $lang): string
@@ -244,10 +282,17 @@ final class CancelForm
         $lang = $record['lang'] ?? 'en';
 
         return [
-            'subject' => $this->text('subject', $lang, ['contract' => $record['contract'] ?? '']),
-            'body' => $this->text('hello', $lang, ['name' => $record['name'] ?? '']) . "\n\n"
+            // Nothing typed by the visitor in the subject, and no links, email addresses or phone
+            // numbers in the body: the confirmation goes to an address the visitor typed, so it
+            // must not carry their words to someone else (audit of 21 Dec 2026).
+            'subject' => $this->text('subject', $lang, ['reference' => $record['reference'] ?? '', 'contract' => $record['reference'] ?? '']),
+            'body' => $this->text('hello', $lang, ['name' => self::unlink($record['name'] ?? '')]) . "\n\n"
                 . $this->text('received', $lang, ['date' => $date, 'time' => $time]) . "\n\n"
-                . $this->detailsText($record, $lang) . "\n\n"
+                . $this->detailsText(array_merge($record, [
+                    'name' => self::unlink($record['name'] ?? ''),
+                    'contract' => self::unlink($record['contract'] ?? '', 'reference'),
+                    'reason' => self::unlink($record['reason'] ?? ''),
+                ]), $lang) . "\n\n"
                 . $this->text('keep', $lang) . "\n\n"
                 . $this->text('sentBy', $lang, ['shop' => $shop]),
         ];

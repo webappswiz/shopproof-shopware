@@ -203,7 +203,17 @@ final class ShopproofExtension extends AbstractExtension implements ResetInterfa
         if (!$this->config->getBool(self::CONFIG . 'showGuaranteeNotice', $salesChannelId)) {
             return null;
         }
-        return $this->guarantee->forPage((string) $localeCode, $this->shopCountry($salesChannelId));
+        $notice = $this->guarantee->forPage((string) $localeCode, $this->shopCountry($salesChannelId));
+        if ($notice === null) {
+            return null;
+        }
+        // Decision 0064: automatic folds the notice into one line with its official title, as in
+        // the European Commission's guidelines, except for shops based in Germany.
+        $display = $this->config->getString(self::CONFIG . 'guaranteeNoticeDisplay', $salesChannelId);
+        $fold = $display === 'folded'
+            || ($display !== 'open' && strtoupper($this->shopCountry($salesChannelId)) !== 'DE');
+
+        return [...$notice, 'fold' => $fold && $notice['title'] !== ''];
     }
 
     /**

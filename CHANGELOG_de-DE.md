@@ -1,3 +1,8 @@
+# 0.9.19
+- EU-Entwaldungsverordnung (EUDR): Der Regeltext folgt jetzt der EU-Liste in der Fassung der Delegierten Verordnung (EU) 2026/2102. Häute und Leder von Rindern stehen nicht mehr darauf; Lederwaren wie Taschen und Schuhe standen nie darauf. Sonst ändert sich nichts. Technische Hilfe, keine Rechtsberatung.
+- Kündigungsbutton: Niemand kann das Kündigungsformular mehr für Ihre Kunden schließen, indem er viele falsche Kündigungen sendet. Bisher lehnte das Formular nach 100 Kündigungen in einer Stunde über alle Verbindungen alle ab. Jetzt werden Kündigungen weiter gespeichert und Ihre Kopie kommt weiter an; über 100 in einer Stunde, oder nach 3 in einer Stunde an eine E-Mail-Adresse, pausiert nur die Bestätigung an den Kunden (die Seite zeigt die Angaben zum Aufbewahren), und erst eine Flut von 500 in einer Stunde wird abgelehnt. Eine IPv6-Verbindung (ein /64-Netz) zählt als ein Besucher.
+- Kündigungsbutton: Die Bestätigung an den Kunden setzt nicht mehr, was der Besucher eingegeben hat, in den Betreff (dort steht jetzt die Referenz), und lässt eingegebene Webadressen, E-Mail-Adressen und Telefonnummern weg. Ihre Kopie enthält genau, was eingegeben wurde. So lässt sich das Formular nicht nutzen, um anderen Menschen Nachrichten zu schicken. Der Fehlertext sagt nicht mehr „in einigen Minuten“.
+
 # 0.9.18
 - Neuer Name: Das Plugin heißt jetzt EU Compliance by Shopproof, so wie unsere Shopify-App. Sie finden es unter Erweiterungen, Meine Erweiterungen, EU Compliance by Shopproof. Sonst ändert sich nichts: Ihre Einstellungen, Einträge und die Teile im Shop bleiben, wie sie sind.
 

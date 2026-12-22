@@ -16,8 +16,13 @@ use Shopware\Core\System\SystemConfig\SystemConfigService;
 
 /**
  * Keeps a cancellation and sends the confirmation to the customer and the copy to the shop,
- * through the shop's own Shopware mail setup. Five per connection and a hundred per shop in an
- * hour; the IP address only as a keyed hash in the shop's cache for that hour.
+ * through the shop's own Shopware mail setup. Five per connection an hour (an IPv6 connection
+ * counts by its /64). Past three confirmations an hour to one email address, or a hundred for the
+ * shop, the cancellation is still kept and the shop gets its copy, but the customer email pauses
+ * (the page shows the details to keep), so nobody can close the cancel button for real customers
+ * or use it to send mail to strangers (audit of 21 Dec 2026); only above five hundred an hour for
+ * the shop (a flood) are cancellations refused. The IP and email addresses only as keyed hashes
+ * in the shop's cache for that hour.
  */
 final class CancelService
 {
@@ -64,12 +69,16 @@ final class CancelService
             if ($first !== null) {
                 return $this->store->find($first);
             }
-            $hash = substr(hash_hmac('sha256', $ip, $this->link->token('cancel', 'limit')), 0, 32);
+            $secret = $this->link->token('cancel', 'limit');
+            $hash = substr(hash_hmac('sha256', self::visitor($ip), $secret), 0, 32);
             $now = time();
             if (!LookupLimit::allow($this->cache, 'shopproof_cancel_' . $hash, $now, CancelForm::RATE_LIMIT)
-                || !LookupLimit::allow($this->cache, 'shopproof_cancel_shop', $now, CancelForm::SITE_LIMIT)) {
+                || !LookupLimit::allow($this->cache, 'shopproof_cancel_shop', $now, CancelForm::SITE_HARD)) {
                 return null;
             }
+            $to = strtolower((string) preg_replace('/\+[^@]*@/', '@', $data['email']));
+            $quiet = !LookupLimit::allow($this->cache, 'shopproof_cancel_to_' . substr(hash_hmac('sha256', $to, $secret), 0, 32), $now, CancelForm::ADDRESS_LIMIT)
+                || !LookupLimit::allow($this->cache, 'shopproof_cancel_receipts', $now, CancelForm::SITE_LIMIT);
             $id = $this->store->add($data, $salesChannelId, CancelForm::reference(), $lang, $print, new \DateTimeImmutable());
             $record = $this->store->find($id);
         } catch (\Throwable $e) {
@@ -83,7 +92,7 @@ final class CancelService
         [$date, $time] = self::when($record['receivedAt'], $lang);
         $shopName = $this->config->get('core.basicInformation.shopName', $salesChannelId);
         $receipt = $this->form->receipt($record, $date, $time, \is_string($shopName) ? $shopName : '');
-        $receiptSent = $this->send($record['email'], $record['name'], $receipt, $salesChannelId, $this->shopEmail($salesChannelId));
+        $receiptSent = !$quiet && $this->send($record['email'], CancelForm::unlink($record['name']), $receipt, $salesChannelId, $this->shopEmail($salesChannelId));
         $shopMail = $this->shopEmail($salesChannelId);
         $shopSent = false;
         if ($shopMail !== '') {
@@ -96,6 +105,22 @@ final class CancelService
         $record['shopCopySent'] = $shopSent ? '1' : '0';
 
         return $record;
+    }
+
+    /**
+     * The visitor key for the limits: an IPv4 address as it is, an IPv6 address by its /64 (one
+     * customer line usually holds a whole /64, so each address in it is not a new visitor).
+     */
+    public static function visitor(string $ip): string
+    {
+        if (str_contains($ip, ':')) {
+            $packed = @inet_pton($ip);
+            if (\is_string($packed) && \strlen($packed) === 16) {
+                return bin2hex(substr($packed, 0, 8)) . '::/64';
+            }
+        }
+
+        return $ip;
     }
 
     /**

@@ -247,6 +247,29 @@
             <helpText lang="pl-PL">Zharmonizowana informacja z rozporządzenia wykonawczego (UE) 2025/1960, w języku strony, z wersją tekstową. Wymagana dla towarów od 27 września 2026 r. Pomoc techniczna, nie porada prawna.</helpText>
             <defaultValue>false</defaultValue>
         </input-field>
+        <input-field type="single-select">
+            <name>guaranteeNoticeDisplay</name>
+            <label>How the notice shows</label>
+            <label lang="de-DE">So wird der Hinweis gezeigt</label>
+            <label lang="fr-FR">Affichage de l'avis</label>
+            <label lang="it-IT">Come si mostra l'avviso</label>
+            <label lang="nl-NL">Hoe de kennisgeving wordt getoond</label>
+            <label lang="es-ES">Cómo se muestra el aviso</label>
+            <label lang="pl-PL">Sposób wyświetlania informacji</label>
+            <helpText>Automatic folds the notice into one line with its official title that opens the full notice on the first click, as the European Commission's guidelines show. Shops based in Germany keep it open, as German legal advisers recommend. Technical help, not legal advice.</helpText>
+            <helpText lang="de-DE">Automatisch klappt den Hinweis zu einer Zeile mit seinem offiziellen Titel zusammen, die beim ersten Klick den ganzen Hinweis öffnet, wie es die Leitlinien der Europäischen Kommission zeigen. Shops mit Sitz in Deutschland zeigen ihn offen, wie deutsche Rechtsberater empfehlen. Technische Hilfe, keine Rechtsberatung.</helpText>
+            <helpText lang="fr-FR">Automatique replie l'avis en une ligne avec son titre officiel, qui ouvre l'avis complet au premier clic, comme le montrent les lignes directrices de la Commission européenne. Les boutiques établies en Allemagne le gardent ouvert, comme le conseillent les juristes allemands. Aide technique, pas un conseil juridique.</helpText>
+            <helpText lang="it-IT">Automatico riduce l'avviso a una riga con il suo titolo ufficiale, che apre l'avviso completo al primo clic, come mostrano gli orientamenti della Commissione europea. I negozi con sede in Germania lo tengono aperto, come consigliano i consulenti legali tedeschi. Aiuto tecnico, non consulenza legale.</helpText>
+            <helpText lang="nl-NL">Automatisch klapt de kennisgeving in tot één regel met de officiële titel, die bij de eerste klik de volledige kennisgeving opent, zoals de richtsnoeren van de Europese Commissie laten zien. Winkels in Duitsland tonen hem open, zoals Duitse juristen aanraden. Technische hulp, geen juridisch advies.</helpText>
+            <helpText lang="es-ES">Automático pliega el aviso en una línea con su título oficial, que abre el aviso completo al primer clic, como muestran las directrices de la Comisión Europea. Las tiendas con sede en Alemania lo muestran abierto, como recomiendan los asesores jurídicos alemanes. Ayuda técnica, no asesoramiento jurídico.</helpText>
+            <helpText lang="pl-PL">Automatycznie zwija informację do jednej linii z jej oficjalnym tytułem, która po pierwszym kliknięciu otwiera pełną informację, jak pokazują wytyczne Komisji Europejskiej. Sklepy z siedzibą w Niemczech pokazują ją rozwiniętą, jak zalecają niemieccy prawnicy. Pomoc techniczna, nie porada prawna.</helpText>
+            <defaultValue>auto</defaultValue>
+            <options>
+                <option><id>auto</id><name>Automatic (recommended)</name><name lang="de-DE">Automatisch (empfohlen)</name><name lang="fr-FR">Automatique (recommandé)</name><name lang="it-IT">Automatico (consigliato)</name><name lang="nl-NL">Automatisch (aanbevolen)</name><name lang="es-ES">Automático (recomendado)</name><name lang="pl-PL">Automatycznie (zalecane)</name></option>
+                <option><id>open</id><name>Always open</name><name lang="de-DE">Immer offen</name><name lang="fr-FR">Toujours ouvert</name><name lang="it-IT">Sempre aperto</name><name lang="nl-NL">Altijd open</name><name lang="es-ES">Siempre abierto</name><name lang="pl-PL">Zawsze rozwinięta</name></option>
+                <option><id>folded</id><name>Folded into one line</name><name lang="de-DE">Zu einer Zeile zugeklappt</name><name lang="fr-FR">Replié en une ligne</name><name lang="it-IT">Ridotto a una riga</name><name lang="nl-NL">Ingeklapt tot één regel</name><name lang="es-ES">Plegado en una línea</name><name lang="pl-PL">Zwinięta do jednej linii</name></option>
+            </options>
+        </input-field>
     </card>
     <card>
         <title>Withdrawal button</title>
