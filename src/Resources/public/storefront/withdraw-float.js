@@ -3,6 +3,7 @@
   // src/withdraw-float.mjs
   var ROOT = ".shopproof-float";
   var FORMS = "shopproof-withdrawal-form, .shopproof-withdrawal-form, form.woocommerce-order-withdrawal, [data-shopproof-withdrawal-page]";
+  var FOOTERS = 'footer, [role="contentinfo"], #colophon, #footer, .site-footer, .footer-wrapper, .shopify-section-group-footer-group';
   var GAP = 16;
   var GAP_SMALL = 12;
   function parseColour(value) {
@@ -126,6 +127,29 @@
     }
     return null;
   }
+  function roomHolder(doc, win, root) {
+    const scrollY = win.scrollY || win.pageYOffset || 0;
+    const end = doc.documentElement.scrollHeight || 0;
+    const bodyStyle = win.getComputedStyle(doc.body);
+    const tail = (parseFloat(bodyStyle.paddingBottom) || 0) + (parseFloat(bodyStyle.borderBottomWidth) || 0);
+    let best = null;
+    let bestBottom = -Infinity;
+    for (const el of doc.querySelectorAll(FOOTERS)) {
+      if (root.contains(el) || el.contains(root)) continue;
+      const s = win.getComputedStyle(el);
+      if (s.display === "none" || s.visibility === "hidden" || s.position === "fixed") continue;
+      if (s.position === "sticky") continue;
+      const r = el.getBoundingClientRect();
+      if (!r.height) continue;
+      const bottom = r.bottom + scrollY;
+      if (bottom > bestBottom + 0.5) {
+        best = el;
+        bestBottom = bottom;
+      }
+    }
+    if (best && bestBottom >= end - tail - 4) return best;
+    return doc.body;
+  }
   function floatButton(doc, win) {
     const root = doc.querySelector(ROOT);
     if (!root) return null;
@@ -224,10 +248,11 @@
     if (win.setTimeout) [1500, 4e3, 8e3].forEach((ms) => win.setTimeout(relift, ms));
     const room = () => Math.ceil(root.getBoundingClientRect().height) + gap * 2 + raised;
     const html = doc.documentElement;
-    const before = parseFloat(win.getComputedStyle(doc.body).paddingBottom) || 0;
+    const holder = roomHolder(doc, win, root);
+    const before = parseFloat(win.getComputedStyle(holder).paddingBottom) || 0;
     reserve = () => {
       const r = room();
-      doc.body.style.paddingBottom = `${before + r}px`;
+      holder.style.paddingBottom = `${before + r}px`;
       html.style.scrollPaddingBottom = `${r}px`;
     };
     reserve();

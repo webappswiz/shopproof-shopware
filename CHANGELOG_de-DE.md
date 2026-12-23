@@ -1,3 +1,6 @@
+# 0.9.21
+- Schwebender Widerrufsbutton: Der Platz, den er unten auf der Seite freihält, liegt jetzt in Ihrem Footer, in dessen Farbe. Bisher zeigte er sich als heller Streifen unter einem dunklen Footer.
+
 # 0.9.20
 - EU-Entwaldungsverordnung (EUDR): Der Hilfetext zur Referenznummer nennt Lederwaren nicht mehr als Beispiel, weil Leder nicht auf der EU-Liste steht (Delegierte Verordnung (EU) 2026/2102). Technische Hilfe, keine Rechtsberatung.
 

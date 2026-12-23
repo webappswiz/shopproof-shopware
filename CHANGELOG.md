@@ -1,3 +1,6 @@
+# 0.9.21
+- Floating withdrawal button: the room it keeps at the bottom of the page now sits inside your footer, in the footer's colour. Before, it showed as a light bar under a dark footer.
+
 # 0.9.20
 - EU deforestation rules (EUDR): the help text for the reference number no longer gives leather goods as an example, because leather is not on the EU list (Delegated Regulation (EU) 2026/2102). Technical help, not legal advice.
 
