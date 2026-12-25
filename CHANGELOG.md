@@ -1,3 +1,6 @@
+# 0.9.22
+- Withdrawal form: a customer who types the order number last and then presses the submit button once has withdrawn. Before, the status line and the item list appeared under the pointer and pushed the button away, so the first press was lost.
+
 # 0.9.21
 - Floating withdrawal button: the room it keeps at the bottom of the page now sits inside your footer, in the footer's colour. Before, it showed as a light bar under a dark footer.
 

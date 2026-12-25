@@ -62,6 +62,39 @@
         var last = '';
         var seq = 0;
 
+        // Leaving the order number field by pressing the submit button starts the lookup. If the
+        // status line or the item list appeared between pointer down and up, they pushed the button
+        // away and the press was lost (as in WooCommerce 0.42.1). The status line keeps its height,
+        // and while a pointer is down in the form the list waits for the release and the click.
+        status.style.minHeight = '1.5em';
+        var pressed = false;
+        var waiting = null;
+        function release() {
+            if (!pressed) {
+                return;
+            }
+            pressed = false;
+            window.setTimeout(function () {
+                var run = waiting;
+                waiting = null;
+                if (run) {
+                    run();
+                }
+            }, 0);
+        }
+        form.addEventListener('pointerdown', function () {
+            pressed = true;
+        }, true);
+        window.addEventListener('pointerup', release, true);
+        window.addEventListener('pointercancel', release, true);
+        function whenReleased(fn) {
+            if (pressed) {
+                waiting = fn;
+            } else {
+                fn();
+            }
+        }
+
         function clear() {
             if (list) {
                 list.remove();
@@ -172,16 +205,26 @@
                     };
                 }) : [];
                 if (items.length > 0) {
-                    show(items, data && typeof data.excludedNote === 'string' ? data.excludedNote.trim() : '');
-                    status.textContent = texts.found;
+                    whenReleased(function () {
+                        if (mine !== seq) {
+                            return;
+                        }
+                        show(items, data && typeof data.excludedNote === 'string' ? data.excludedNote.trim() : '');
+                        status.textContent = texts.found;
+                    });
                 } else if (keys) {
                     // A link that no longer fits: try the number and email instead.
                     keys = null;
                     last = '';
                     lookup();
                 } else {
-                    clear();
-                    status.textContent = texts.none;
+                    whenReleased(function () {
+                        if (mine !== seq) {
+                            return;
+                        }
+                        clear();
+                        status.textContent = texts.none;
+                    });
                 }
             });
         }
