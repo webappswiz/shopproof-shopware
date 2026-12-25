@@ -4,6 +4,7 @@ namespace Shopproof\Compliance;
 
 use Doctrine\DBAL\Connection;
 use Shopproof\Compliance\Installer\CustomFieldInstaller;
+use Shopproof\Compliance\Installer\ImportEncoding;
 use Shopproof\Compliance\Installer\ImportExportProfileInstaller;
 use Shopproof\Compliance\Installer\MailTemplateInstaller;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
@@ -32,6 +33,7 @@ class ShopproofCompliance extends Plugin
         $this->customFields()?->install($installContext->getContext());
         $this->mailTemplates()?->install();
         $this->importProfiles()?->install($installContext->getContext());
+        $this->repairImportedText();
     }
 
     public function update(UpdateContext $updateContext): void
@@ -40,6 +42,7 @@ class ShopproofCompliance extends Plugin
         $this->customFields()?->install($updateContext->getContext());
         $this->mailTemplates()?->install();
         $this->importProfiles()?->install($updateContext->getContext());
+        $this->repairImportedText();
     }
 
     public function uninstall(UninstallContext $uninstallContext): void
@@ -68,6 +71,24 @@ class ShopproofCompliance extends Plugin
             'DELETE FROM system_config WHERE configuration_key LIKE :prefix',
             ['prefix' => 'ShopproofCompliance.%']
         );
+    }
+
+    /**
+     * Product safety details imported from a Windows-1252 file before 0.9.24 were stored as bytes
+     * the shop cannot read, and the product page fails until they are repaired. A failure here never
+     * stops the install or update.
+     */
+    private function repairImportedText(): void
+    {
+        $connection = $this->container?->get(Connection::class);
+        if (!$connection instanceof Connection) {
+            return;
+        }
+        try {
+            ImportEncoding::repairStored($connection);
+        } catch (\Throwable) {
+            // The next update tries again; importing the file once more also repairs the product.
+        }
     }
 
     /**

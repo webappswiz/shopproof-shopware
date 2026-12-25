@@ -273,10 +273,10 @@
         "bulk": {
             "title": "Informations de sécurité pour de nombreux produits à la fois",
             "intro": "Remplissez les informations de sécurité de nombreux produits dans un tableur, avec le module Importation/exportation de Shopware :",
-            "step1": "Ouvrez Paramètres > Importation/exportation, onglet Exportation, et exportez avec le profil « Shopproof : sécurité des produits ». Cochez « Exporter des variantes de produit » si vos variantes ont leurs propres informations.",
+            "step1": "Ouvrez Paramètres > Importation/exportation, onglet Exportation, et exportez avec le profil « shopproof_product_safety ». Cochez « Exporter des variantes de produit » si vos variantes ont leurs propres informations.",
             "step2": "Remplissez les colonnes du fichier. Laissez la colonne product_number telle quelle. Les pictogrammes de danger gardent la forme de l'export, par exemple [\"GHS02\",\"GHS07\"].",
             "step3": "Importez le fichier avec le même profil, onglet Importation. Les produits sont associés par numéro de produit, et une cellule vide laisse la valeur inchangée. Une ligne avec un numéro inconnu n'est pas importée : Shopware signale alors l'import comme échoué et propose un fichier avec ces lignes, tandis que les autres lignes sont enregistrées.",
-            "manufacturers": "La plupart des produits reprennent les informations de leur fabricant. Le profil « Shopproof : informations de sécurité des fabricants » fonctionne de la même manière pour les fabricants, associés par la colonne id.",
+            "manufacturers": "La plupart des produits reprennent les informations de leur fabricant. Le profil « shopproof_manufacturer_safety » fonctionne de la même manière pour les fabricants, associés par la colonne id.",
             "bulkEdit": "Pour donner les mêmes informations à quelques produits, sélectionnez-les dans Catalogues > Produits, choisissez Modification en masse et remplissez « Shopproof : sécurité des produits (RSGP) » sous Champs supplémentaires.",
             "openImport": "Ouvrir Importation/exportation",
             "openProducts": "Ouvrir les produits"

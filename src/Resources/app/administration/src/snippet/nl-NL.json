@@ -273,10 +273,10 @@
         "bulk": {
             "title": "Veiligheidsgegevens voor veel producten tegelijk",
             "intro": "Vul de gegevens over productveiligheid van veel producten in een spreadsheet in, met de eigen functie Import/export van Shopware:",
-            "step1": "Open Instellingen > Import/export, tabblad Export, en exporteer met het profiel “Shopproof: productveiligheid”. Vink “Productvarianten exporteren” aan als uw varianten eigen gegevens hebben.",
+            "step1": "Open Instellingen > Import/export, tabblad Export, en exporteer met het profiel “shopproof_product_safety”. Vink “Productvarianten exporteren” aan als uw varianten eigen gegevens hebben.",
             "step2": "Vul de kolommen in het bestand in. Laat de kolom product_number zoals die is. Gevarenpictogrammen houden de vorm van de export, bijvoorbeeld [\"GHS02\",\"GHS07\"].",
             "step3": "Importeer het bestand met hetzelfde profiel, tabblad Import. Producten worden gekoppeld op productnummer, en een lege cel laat de waarde zoals die is. Een rij met een onbekend nummer wordt niet geïmporteerd: Shopware meldt de import dan als mislukt en biedt een bestand met die rijen aan, terwijl de andere rijen worden opgeslagen.",
-            "manufacturers": "De meeste producten nemen hun gegevens over van hun fabrikant. Het profiel “Shopproof: veiligheidsgegevens van fabrikanten” werkt op dezelfde manier voor fabrikanten, gekoppeld op de kolom id.",
+            "manufacturers": "De meeste producten nemen hun gegevens over van hun fabrikant. Het profiel “shopproof_manufacturer_safety” werkt op dezelfde manier voor fabrikanten, gekoppeld op de kolom id.",
             "bulkEdit": "Wilt u een paar producten dezelfde gegevens geven, selecteer ze dan in Catalogus > Producten, kies Bulk bewerken en vul “Shopproof: productveiligheid (GPSR)” in onder Vrije tekstvelden.",
             "openImport": "Import/export openen",
             "openProducts": "Producten openen"

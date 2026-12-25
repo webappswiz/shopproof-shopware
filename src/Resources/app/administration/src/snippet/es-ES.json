@@ -273,10 +273,10 @@
         "bulk": {
             "title": "Datos de seguridad para muchos productos a la vez",
             "intro": "Rellene los datos de seguridad de productos de muchos productos en una hoja de cálculo, con la función Importación/exportación de Shopware:",
-            "step1": "Abra Ajustes > Importación/exportación, pestaña Exportar, y exporte con el perfil «Shopproof: seguridad de productos». Marque «Exportar variantes de producto» si sus variantes tienen datos propios.",
+            "step1": "Abra Ajustes > Importación/exportación, pestaña Exportar, y exporte con el perfil «shopproof_product_safety». Marque «Exportar variantes de producto» si sus variantes tienen datos propios.",
             "step2": "Rellene las columnas del archivo. Deje la columna product_number como está. Los pictogramas de peligro mantienen el formato de la exportación, por ejemplo [\"GHS02\",\"GHS07\"].",
             "step3": "Importe el archivo con el mismo perfil, pestaña Importar. Los productos se asignan por número de producto y una celda vacía deja el valor como está. Una fila con un número desconocido no se importa: Shopware indica entonces que la importación ha fallado y ofrece un archivo con esas filas, mientras que las demás filas se guardan.",
-            "manufacturers": "La mayoría de los productos toman sus datos de su fabricante. El perfil «Shopproof: datos de seguridad del fabricante» funciona igual para los fabricantes, que se asignan por la columna id.",
+            "manufacturers": "La mayoría de los productos toman sus datos de su fabricante. El perfil «shopproof_manufacturer_safety» funciona igual para los fabricantes, que se asignan por la columna id.",
             "bulkEdit": "Para dar los mismos datos a unos pocos productos, selecciónelos en Catálogos > Productos, elija Edición masiva y rellene «Shopproof: seguridad de productos (GPSR)» en Campos adicionales.",
             "openImport": "Abrir Importación/exportación",
             "openProducts": "Abrir productos"

@@ -273,10 +273,10 @@
         "bulk": {
             "title": "Dane o bezpieczeństwie wielu produktów naraz",
             "intro": "Uzupełnij dane o bezpieczeństwie wielu produktów w arkuszu kalkulacyjnym, korzystając z własnego narzędzia Import/eksport Shopware:",
-            "step1": "Otwórz Ustawienia > Import/eksport, kartę Eksportuj, i wyeksportuj z profilem „Shopproof: bezpieczeństwo produktów”. Zaznacz „Eksportuj warianty produktów”, jeśli Twoje warianty mają własne dane.",
+            "step1": "Otwórz Ustawienia > Import/eksport, kartę Eksportuj, i wyeksportuj z profilem „shopproof_product_safety”. Zaznacz „Eksportuj warianty produktów”, jeśli Twoje warianty mają własne dane.",
             "step2": "Uzupełnij kolumny w pliku. Kolumnę product_number pozostaw bez zmian. Piktogramy określające rodzaj zagrożenia zachowują format z eksportu, na przykład [\"GHS02\",\"GHS07\"].",
             "step3": "Zaimportuj plik z tym samym profilem na karcie Importuj. Produkty są dopasowywane według numeru produktu, a pusta komórka pozostawia wartość bez zmian. Wiersz z nieznanym numerem nie jest importowany: Shopware zgłasza wtedy import jako nieudany i oferuje plik z tymi wierszami, a pozostałe wiersze zostają zapisane.",
-            "manufacturers": "Większość produktów przejmuje dane od swojego producenta. Profil „Shopproof: dane o bezpieczeństwie producenta” działa tak samo dla producentów, dopasowywanych według kolumny id.",
+            "manufacturers": "Większość produktów przejmuje dane od swojego producenta. Profil „shopproof_manufacturer_safety” działa tak samo dla producentów, dopasowywanych według kolumny id.",
             "bulkEdit": "Aby nadać kilku produktom te same dane, zaznacz je w sekcji Katalogi > Produkty, wybierz „Edycja zbiorcza” i uzupełnij „Shopproof: bezpieczeństwo produktów (GPSR)” w karcie „Dodatkowe pole”.",
             "openImport": "Otwórz Import/eksport",
             "openProducts": "Otwórz produkty"

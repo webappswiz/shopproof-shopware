@@ -58,6 +58,7 @@ use Shopproof\Compliance\Notes\NotesTexts;
 use Shopproof\Compliance\ProofLog\ProofLog;
 use Shopproof\Compliance\Notes\PriceHistory;
 use Shopproof\Compliance\Notes\PriceHistorySubscriber;
+use Shopproof\Compliance\Installer\ImportEncoding;
 use Shopproof\Compliance\ProofLog\ProofSnapshot;
 use Shopproof\Compliance\Placement\PlacementPages;
 use Shopproof\Compliance\Placement\WeeklyLinkCheck;
@@ -454,6 +455,9 @@ return static function (ContainerConfigurator $container): void {
 
     $services->set(PriceHistorySubscriber::class)
         ->arg('$logger', service('logger'))
+        ->tag('kernel.event_subscriber');
+
+    $services->set(ImportEncoding::class)
         ->tag('kernel.event_subscriber');
 
     $services->set(DepositCacheSubscriber::class)

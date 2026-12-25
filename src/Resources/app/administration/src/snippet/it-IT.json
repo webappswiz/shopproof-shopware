@@ -273,10 +273,10 @@
         "bulk": {
             "title": "Dati di sicurezza per molti prodotti insieme",
             "intro": "Compili i dati sulla sicurezza di molti prodotti in un foglio di calcolo, con la funzione Importazione/esportazione di Shopware:",
-            "step1": "Apra Impostazioni > Importazione/esportazione, scheda Esporta, ed esporti con il profilo «Shopproof: sicurezza dei prodotti». Spunti «Esporta varianti prodotto» se le sue varianti hanno dati propri.",
+            "step1": "Apra Impostazioni > Importazione/esportazione, scheda Esporta, ed esporti con il profilo «shopproof_product_safety». Spunti «Esporta varianti prodotto» se le sue varianti hanno dati propri.",
             "step2": "Compili le colonne nel file. Lasci la colonna product_number così com'è. I pittogrammi di pericolo mantengono il formato dell'esportazione, per esempio [\"GHS02\",\"GHS07\"].",
             "step3": "Importi il file con lo stesso profilo, scheda Importa. I prodotti vengono abbinati in base al numero prodotto e una cella vuota lascia il valore invariato. Una riga con un numero sconosciuto non viene importata: Shopware segnala allora l'importazione come non riuscita e offre un file con quelle righe, mentre le altre righe vengono salvate.",
-            "manufacturers": "La maggior parte dei prodotti riprende i dati dal proprio produttore. Il profilo «Shopproof: dati del produttore sulla sicurezza dei prodotti» funziona allo stesso modo per i produttori, abbinati in base alla colonna id.",
+            "manufacturers": "La maggior parte dei prodotti riprende i dati dal proprio produttore. Il profilo «shopproof_manufacturer_safety» funziona allo stesso modo per i produttori, abbinati in base alla colonna id.",
             "bulkEdit": "Per dare gli stessi dati ad alcuni prodotti, li selezioni in Cataloghi > Prodotti, scelga Modifica in massa e compili «Shopproof: sicurezza dei prodotti (GPSR)» in Campi aggiuntivi.",
             "openImport": "Apri Importazione/esportazione",
             "openProducts": "Apri i prodotti"

@@ -273,10 +273,10 @@
         "bulk": {
             "title": "Sicherheitsangaben für viele Produkte auf einmal",
             "intro": "Tragen Sie die Angaben zur Produktsicherheit für viele Produkte in einer Tabelle ein, mit dem Import/Export von Shopware:",
-            "step1": "Öffnen Sie Einstellungen > Import/Export, Reiter Export, und exportieren Sie mit dem Profil \"Shopproof: Produktsicherheit\". Haken Sie \"Produktvarianten exportieren\" an, wenn Ihre Varianten eigene Angaben haben.",
+            "step1": "Öffnen Sie Einstellungen > Import/Export, Reiter Export, und exportieren Sie mit dem Profil \"shopproof_product_safety\". Haken Sie \"Produktvarianten exportieren\" an, wenn Ihre Varianten eigene Angaben haben.",
             "step2": "Füllen Sie die Spalten in der Datei aus. Lassen Sie die Spalte product_number unverändert. Gefahrenpiktogramme behalten die Form aus dem Export, zum Beispiel [\"GHS02\",\"GHS07\"].",
             "step3": "Importieren Sie die Datei mit demselben Profil, Reiter Import. Produkte werden über die Produktnummer zugeordnet, und eine leere Zelle lässt den Wert, wie er ist. Eine Zeile mit unbekannter Nummer wird nicht importiert: Shopware meldet den Import dann als fehlgeschlagen und bietet eine Datei mit diesen Zeilen an, die übrigen Zeilen werden gespeichert.",
-            "manufacturers": "Die meisten Produkte übernehmen die Angaben ihres Herstellers. Das Profil \"Shopproof: Herstellerangaben zur Produktsicherheit\" funktioniert genauso für Hersteller, zugeordnet über die Spalte id.",
+            "manufacturers": "Die meisten Produkte übernehmen die Angaben ihres Herstellers. Das Profil \"shopproof_manufacturer_safety\" funktioniert genauso für Hersteller, zugeordnet über die Spalte id.",
             "bulkEdit": "Um wenigen Produkten dieselben Angaben zu geben, wählen Sie sie unter Kataloge > Produkte aus, wählen Sie Mehrfachänderung und füllen Sie \"Shopproof: Produktsicherheit (GPSR)\" unter Zusatzfelder aus.",
             "openImport": "Import/Export öffnen",
             "openProducts": "Produkte öffnen"

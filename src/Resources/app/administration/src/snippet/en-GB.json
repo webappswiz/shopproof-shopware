@@ -273,10 +273,10 @@
         "bulk": {
             "title": "Safety details for many products at once",
             "intro": "Fill in the product safety details of many products in a spreadsheet, with Shopware's own Import/Export:",
-            "step1": "Open Settings > Import/Export, tab Export, and export with the profile \"Shopproof: product safety\". Tick \"Export product variants\" if your variants have their own details.",
+            "step1": "Open Settings > Import/Export, tab Export, and export with the profile \"shopproof_product_safety\". Tick \"Export product variants\" if your variants have their own details.",
             "step2": "Fill in the columns in the file. Leave the product_number column as it is. Hazard pictograms keep the form of the export, for example [\"GHS02\",\"GHS07\"].",
             "step3": "Import the file with the same profile, tab Import. Products are matched by product number, and an empty cell leaves the value as it is. A row with an unknown number is not imported: Shopware then reports the import as failed and offers a file with those rows, while the other rows are saved.",
-            "manufacturers": "Most products take their details from their manufacturer. The profile \"Shopproof: manufacturer safety details\" works the same way for manufacturers, matched by the id column.",
+            "manufacturers": "Most products take their details from their manufacturer. The profile \"shopproof_manufacturer_safety\" works the same way for manufacturers, matched by the id column.",
             "bulkEdit": "To give a few products the same details, select them in Catalogues > Products, choose Bulk edit and fill in \"Shopproof: product safety (GPSR)\" under Custom fields.",
             "openImport": "Open Import/Export",
             "openProducts": "Open products"
