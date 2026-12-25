@@ -4,6 +4,7 @@ namespace Shopproof\Compliance\Controller;
 
 use Shopproof\Compliance\Cancel\CancelForm;
 use Shopproof\Compliance\Cancel\CancelService;
+use Shopproof\Compliance\Withdrawal\VisitorAddress;
 use Shopware\Core\PlatformRequest;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Shopware\Storefront\Controller\StorefrontController;
@@ -86,7 +87,7 @@ final class CancelController extends StorefrontController
 
             return $view;
         }
-        $record = $this->cancel->submit($data, $lang, $channel, (string) $request->getClientIp());
+        $record = $this->cancel->submit($data, $lang, $channel, VisitorAddress::of($request));
         if ($record === null) {
             $view['errors'] = ['_form' => 'failed'];
 

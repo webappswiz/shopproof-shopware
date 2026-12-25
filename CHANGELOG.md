@@ -1,3 +1,8 @@
+# 0.9.23
+- Withdrawal form: on themes that hide empty lines of text, one press on the submit button right after typing the order number sends the withdrawal again. The "Looking up the items of your order" line appeared under the pointer and pushed the button down, so that first press was lost.
+- Withdrawal form, item picker: nobody can find out what a customer ordered by trying many order numbers with that customer's email address any more. Before, the lookup was limited only per connection, so someone with many connections could try numbers in bulk. Now one email address gets 10 lookups by order number an hour from all connections together, and after 200 lookups that found nothing in an hour the shop pauses lookups by number until the hour is over (the form itself and the links in your order emails keep working). One IPv6 connection (a /64 network) counts as one visitor.
+- Shops behind Cloudflare or their host's own proxy: the item picker and the cancel form now count each customer by the address that proxy forwards. Before, every customer arrived from the proxy's address and counted as the same visitor, so after 20 item lookups an hour no customer saw their items, and after 5 cancellations an hour nobody could cancel. Forwarded addresses count only from Cloudflare (not for requests from Cloudflare Workers), a private or local proxy, or the proxies you named in Shopware's TRUSTED_PROXIES. The limits per email address and for the whole shop do not depend on these headers.
+
 # 0.9.22
 - Withdrawal form: a customer who types the order number last and then presses the submit button once has withdrawn. Before, the status line and the item list appeared under the pointer and pushed the button away, so the first press was lost.
 

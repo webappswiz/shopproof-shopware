@@ -2,6 +2,7 @@
 
 namespace Shopproof\Compliance\Controller;
 
+use Shopproof\Compliance\Withdrawal\VisitorAddress;
 use Shopproof\Compliance\Withdrawal\WithdrawalItems;
 use Shopware\Core\PlatformRequest;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
@@ -12,8 +13,8 @@ use Symfony\Component\Routing\Attribute\Route;
 
 /**
  * The item picker asks here for the items of the order the customer named on Shopware's
- * withdrawal form. Public like the form, never cached, a few lookups per connection an hour, and
- * the same 404 for every order that does not fit.
+ * withdrawal form. Public like the form, never cached, a few lookups per connection and per email
+ * an hour, a cap on misses for the whole shop, and the same 404 for every order that does not fit.
  */
 #[Route(defaults: [PlatformRequest::ATTRIBUTE_ROUTE_SCOPE => ['storefront']])]
 final class WithdrawalItemsController
@@ -34,11 +35,14 @@ final class WithdrawalItemsController
         if (!$this->items->pickerOn($channel)) {
             return self::answer(['items' => []], Response::HTTP_NOT_FOUND);
         }
-        if (!$this->items->withinRateLimit((string) $request->getClientIp())) {
+        if (!$this->items->withinRateLimit(VisitorAddress::of($request))) {
             return self::answer(['items' => []], Response::HTTP_TOO_MANY_REQUESTS);
         }
         $input = json_decode($request->getContent(), true);
         $order = \is_array($input) ? $this->items->orderFor($input, $channel) : '';
+        if ($order === null) {
+            return self::answer(['items' => []], Response::HTTP_TOO_MANY_REQUESTS);
+        }
         $list = $order !== '' ? $this->items->items($order, $channel, $context->getContext()) : [];
         if ($list === []) {
             return self::answer(['items' => []], Response::HTTP_NOT_FOUND);

@@ -34,4 +34,19 @@ final class LookupLimit
 
         return true;
     }
+
+    /**
+     * Tries counted for the key in the hour that is running now, without counting one more.
+     */
+    public static function used(CacheItemPoolInterface $cache, string $key, int $now, int $window = self::WINDOW): int
+    {
+        $item = $cache->getItem($key);
+        $value = $item->isHit() ? $item->get() : null;
+        $start = \is_array($value) && \is_int($value['start'] ?? null) ? $value['start'] : null;
+        if ($start === null || $now >= $start + $window || $start > $now) {
+            return 0;
+        }
+
+        return \is_int($value['count'] ?? null) ? $value['count'] : 0;
+    }
 }

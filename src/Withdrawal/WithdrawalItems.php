@@ -30,11 +30,13 @@ use Shopware\Core\System\SystemConfig\SystemConfigService;
 class WithdrawalItems
 {
     public const MAX_ITEMS = 100;
-    public const RATE_LIMIT = 20;
+    public const RATE_LIMIT = ItemLookupLimits::CONNECTION_LIMIT;
 
     private const CONFIG = 'ShopproofCompliance.config.';
 
     private ?bool $hasType = null;
+
+    private ?ItemLookupLimits $limits = null;
 
     /**
      * @param EntityRepository<OrderLineItemCollection> $lineItems
@@ -55,11 +57,12 @@ class WithdrawalItems
     }
 
     /**
-     * The order for a lookup: the signed link first, else number and email. '' when none fits.
+     * The order for a lookup: the signed link first, else number and email. '' when none fits,
+     * null when lookups by number are paused for this email or the shop (see ItemLookupLimits).
      *
      * @param array<mixed> $input
      */
-    public function orderFor(array $input, string $channel): string
+    public function orderFor(array $input, string $channel, ?int $now = null): ?string
     {
         $keys = OrderLink::fromQuery($input);
         if ($keys !== null) {
@@ -79,8 +82,16 @@ class WithdrawalItems
         if ($number === '' || filter_var($email, \FILTER_VALIDATE_EMAIL) === false) {
             return '';
         }
+        $now ??= time();
+        if (!$this->limits()->byNumber($email, $now)) {
+            return null;
+        }
+        $order = $this->store->orderFor($number, $email, $channel);
+        if ($order === '') {
+            $this->limits()->miss($now);
+        }
 
-        return $this->store->orderFor($number, $email, $channel);
+        return $order;
     }
 
     /**
@@ -152,12 +163,17 @@ class WithdrawalItems
     }
 
     /**
-     * Allows a few lookups per connection per hour, so order numbers cannot be tried in bulk. The
-     * address is kept only as a keyed hash in the shop's cache, until the hour is over.
+     * Allows a few lookups per connection per hour (an IPv6 connection counts by its /64). Lookups
+     * by order number have their own limits per email and per shop in orderFor().
      */
     public function withinRateLimit(string $ip): bool
     {
-        return LookupLimit::allow($this->cache, 'shopproof_items_' . substr(hash_hmac('sha256', $ip, $this->link->token('rate', 'limit')), 0, 32), time(), self::RATE_LIMIT);
+        return $this->limits()->connection($ip, time());
+    }
+
+    private function limits(): ItemLookupLimits
+    {
+        return $this->limits ??= new ItemLookupLimits($this->cache, $this->link->token('rate', 'limit'));
     }
 
     /**

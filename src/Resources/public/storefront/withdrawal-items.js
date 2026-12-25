@@ -67,6 +67,11 @@
         // away and the press was lost (as in WooCommerce 0.42.1). The status line keeps its height,
         // and while a pointer is down in the form the list waits for the release and the click.
         status.style.minHeight = '1.5em';
+        // Never empty: some themes hide empty paragraphs (p:empty { display: none }), which took
+        // the reserved height away (found on Shopify's dev store theme, 25 Dec 2026).
+        if (status.textContent.trim() === '') {
+            status.textContent = '\u00a0';
+        }
         var pressed = false;
         var waiting = null;
         function release() {
@@ -175,7 +180,12 @@
             }
             last = key;
             var mine = ++seq;
-            status.textContent = texts.looking;
+            // Not while the button is pressed: new text could move it from under the pointer.
+            whenReleased(function () {
+                if (mine === seq) {
+                    status.textContent = texts.looking;
+                }
+            });
             var body = { contractNumber: number, email: mail };
             if (keys) {
                 body.spOrder = keys.spOrder;
